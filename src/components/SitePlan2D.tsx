@@ -3,7 +3,6 @@ import { zones } from '../data'
 const SIDE = 110.184
 const CLEAR = 3
 const INNER = SIDE - CLEAR * 2
-const ORIGIN = -SIDE / 2
 const zones2d = [
   { id: 'cultivation', x: 0, y: 0, w: 70, h: 40, label: 'Fodder & cultivation', dims: '70 × 40 m' },
   { id: 'campus', x: 0, y: 40, w: 40, h: 40, label: 'Circular campus', dims: '40 × 40 m' },
