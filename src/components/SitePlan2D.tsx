@@ -59,7 +59,18 @@ export default function SitePlan2D() {
       <div><strong>{remainingInterior.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Unallocated interior remainder</small></div>
       <div><strong>{boundaryClearanceArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>3 m perimeter clearance band</small></div>
     </div>
-    <div className="plan2d-warning"><strong>Geometry validation status: partial.</strong> The seven rectangular envelopes are inside the 3 m clearance line and do not overlap. The remaining interior is not yet a validated 1,200 m² connected road network plus a separately polygonised landscape reserve. Do not interpret the hatched remainder as approved road or buffer geometry. The original 1,640.6 m² buffer allocation includes the perimeter clearance allowance; it must not be double-counted.</div>
+    <div className="plan2d-audit">
+      <div className="plan2d-audit-head"><strong>Batch 05 · Circulation & landscape audit</strong><span>GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-grid">
+        <div><b>1,200 m²</b><small>Roads & parking target</small></div>
+        <div><b>354.3 m²</b><small>Interior landscape reserve target</small></div>
+        <div><b>1,504.3 m²</b><small>Largest connected residual component</small></div>
+        <div><b>50 m²</b><small>Isolated residual pocket</small></div>
+      </div>
+      <div className="plan2d-warning"><strong>Access feasibility: not passed.</strong> The current zone arrangement leaves a 1 m north-side pinch point and a 2.184 m top strip between the interior zone envelopes and the clearance line. The 50 m² gap between pond and livestock is a separate pocket. These residual spaces do not yet form a verified, continuous, adequately wide route to every zone. A 4 m corridor-width test would fail for the west-side zones without repositioning or reshaping allocations.</div>
+      <div className="plan2d-warning plan2d-neutral"><strong>Area reconciliation:</strong> The 3 m perimeter band is approximately 1,286.2 m². The interior remainder after the seven zones is approximately 1,554.3 m². After reserving 1,200 m² for mobility, approximately 354.3 m² remains for interior landscape. Together these are approximately 1,640.5 m², within 0.1 m² of the 1,640.6 m² schedule because the reference side is rounded to 3 decimals.</div>
+      <div className="plan2d-audit-foot">The hatched remainder is unallocated space, not a road drawing. The next layout revision must create connected route polygons, gate access, turning areas and buffer polygons while retaining the agreed programme areas.</div>
+    </div>
     <div className="plan2d-zone-list">{zones.map(z => <div key={z.id}><span style={{background:palette[z.id] || '#d5d9d0'}}/><b>{z.name}</b><small>{z.area} · {z.dimensions}</small></div>)}</div>
   </div>
 }
