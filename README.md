@@ -55,3 +55,34 @@ Use `pnpm install`, `pnpm dev`, `pnpm typecheck` and `pnpm build`.
 
 Production: https://greenhabitat-omega.vercel.app/
 Repository: https://github.com/senthilkumar979/greenhabitat
+
+
+## Batch 05 — circulation and landscape feasibility audit
+
+Batch 05 adds a quantitative audit to the 2D plan. It deliberately does not draw unverified roads as if they were approved routes.
+
+### Residual-area calculation
+
+Using the rounded 110.184 m square reference side and 3 m perimeter clearance:
+- Total square area: 12,140.514 m² (the project schedule uses 12,140.6 m², a 0.086 m² rounding difference).
+- Interior after the 3 m perimeter band: 10,854.306 m².
+- Seven zone envelopes: 9,300 m².
+- Residual interior: 1,554.306 m².
+- Mobility allocation target: 1,200 m².
+- Remaining interior landscape reserve: approximately 354.306 m².
+- Perimeter band: approximately 1,286.208 m².
+- Combined interior reserve and perimeter band: approximately 1,640.514 m², consistent with the 1,640.6 m² schedule within rounding.
+
+### Connectivity findings
+
+A rectangular-cell decomposition of the current seven zone envelopes yields:
+- One connected residual component of approximately 1,504.306 m².
+- One isolated 50 m² residual pocket between the pond and livestock blocks.
+- The connected residual component includes narrow strips: a 1 m pinch and a 2.184 m top strip.
+- Under a provisional 4 m corridor-width test, the current layout does not provide a continuous route to every zone. This 4 m test is a design-screening assumption, not a statutory road-width determination.
+
+### Batch 05 status
+
+The app now shows the mobility and landscape area reconciliation and explicitly flags the access-layout failure. It does not claim that a 1,200 m² connected road network, vehicle turning areas, gate approach, emergency access or final landscape polygons have been designed. A subsequent spatial revision must move or reshape zone envelopes to introduce continuous routes while preserving required programme areas, then verify route connectivity and area totals computationally.
+
+The 3 m perimeter clearance remains a provisional planning assumption, not a confirmed legal setback. No surveyed plot or entrance location is available.
