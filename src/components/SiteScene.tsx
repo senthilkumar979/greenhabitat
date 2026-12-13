@@ -315,8 +315,8 @@ function Site({
               <meshStandardMaterial color="#6e7567" />
             </mesh>
           )))}
-          <mesh position={[-11.8, 1.0, 25]} rotation={[0, 0, -0.13]}>
-            <boxGeometry args={[14.5, 0.18, 2.2]} />
+          <mesh position={[-10, 1.0, 25]} rotation={[0, 0, -0.13]}>
+            <boxGeometry args={[16.5, 0.18, 2.2]} />
             <meshStandardMaterial color="#a18c6b" />
           </mesh>
           <mesh position={[-3, 0.18, 25]}>
