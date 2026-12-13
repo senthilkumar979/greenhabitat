@@ -1,7 +1,7 @@
 export type ZoneId = 'campus' | 'villa' | 'pond' | 'poultry' | 'livestock' | 'cultivation' | 'utilities' | 'mobility' | 'buffer'
 export type Zone = { id: ZoneId; name: string; subtitle: string; area: string; detail: string; position: [number, number, number] }
 export const zones: Zone[] = [
-  { id:'campus', name:'Circular ODC & MentorBridge', subtitle:'Learning + technology hub', area:'1,600 m² zone', detail:'A single-storey circular campus with a central open courtyard, two training classrooms, a 25–30 seat ODC, conference rooms and shared amenities.', position:[-13,0,-13] },
+  { id:'campus', name:'Circular ODC & MentorBridge', subtitle:'Learning + technology hub', area:'1,600 m² zone', detail:'A single-storey circular campus with a central open courtyard, two training classrooms, a 25–30 seat ODC, conference rooms and shared amenities.', position:[-13,0,-20.5] },
   { id:'villa', name:'Private family villa', subtitle:'Quiet residential garden', area:'650 m² zone', detail:'A separate single-storey family residence with a private garden, its own access and a buffer from farm operations.', position:[35,0,-35] },
   { id:'pond', name:'Aquaculture pond', subtitle:'Year-round fish habitat concept', area:'1,800 m²', detail:'A 30 × 60 m concept pond for an initial 500-fish scenario. Water balance and pond engineering remain provisional.', position:[-32,0,29] },
   { id:'poultry', name:'Elevated poultry + paddocks', subtitle:'Integrated pond-edge system', area:'1,100 m² zone', detail:'An elevated poultry shelter over part of the pond edge, a protected access ramp, enclosed central walkway and multiple rotational grazing paddocks.', position:[-5,0,35] },
