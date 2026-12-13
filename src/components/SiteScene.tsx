@@ -87,7 +87,7 @@ function Campus({
   );
   return (
     <group
-      position={[-13, 0, -13]}
+      position={[-13, 0, -20.5]}
       onClick={(e) => {
         e.stopPropagation();
         onSelect();
@@ -229,7 +229,7 @@ function Barn({
   );
 }
 function Site({
-  selected = "campus",
+  selected,
   onSelect,
 }: {
   selected: ZoneId;
@@ -249,10 +249,10 @@ function Site({
     [],
   );
   const paddocks = [
-    [-3, 0, 24],
-    [7, 0, 25],
-    [-3, 0, 38],
-    [7, 0, 39],
+    [-8, 0, 15],
+    [2, 0, 15],
+    [-8, 0, 35],
+    [2, 0, 35],
   ] as [number, number, number][];
   return (
     <>
@@ -261,23 +261,23 @@ function Site({
         position={[0, -0.22, 0]}
         receiveShadow
       >
-        <planeGeometry args={[116, 116]} />
+        <planeGeometry args={[110.2, 110.2]} />
         <meshStandardMaterial color="#78936b" roughness={1} />
       </mesh>
       <mesh position={[0, -0.12, 0]}>
-        <boxGeometry args={[112, 0.25, 112]} />
+        <boxGeometry args={[110.2, 0.25, 110.2]} />
         <meshStandardMaterial color="#b3a17d" />
       </mesh>
       <mesh position={[0, 0.02, 0]}>
-        <boxGeometry args={[108, 0.12, 108]} />
+        <boxGeometry args={[106.2, 0.12, 106.2]} />
         <meshStandardMaterial color="#8fa27a" />
       </mesh>
       <mesh position={[0, 0.08, 0]}>
-        <boxGeometry args={[1, 0.08, 108]} />
+        <boxGeometry args={[1, 0.08, 106.2]} />
         <meshStandardMaterial color="#c1b89f" />
       </mesh>
       <mesh position={[0, 0.08, 0]}>
-        <boxGeometry args={[108, 0.08, 1]} />
+        <boxGeometry args={[106.2, 0.08, 1]} />
         <meshStandardMaterial color="#c1b89f" />
       </mesh>
       {trees.map((p, i) => (
@@ -308,7 +308,21 @@ function Site({
       </Selectable>
       <Selectable id="poultry" onSelect={onSelect}>
         <group>
-          <Barn position={[-5, 1.2, 25]} color="#c8b99a" width={10} depth={7} />
+          <Barn position={[-19, 1.8, 25]} color="#c8b99a" width={10} depth={7} />
+          {[-23, -15].flatMap((x) => [21.5, 28.5].map((z) => (
+            <mesh key={String(x) + "-" + String(z)} position={[x, 0.9, z]}>
+              <cylinderGeometry args={[0.16, 0.2, 1.8, 8]} />
+              <meshStandardMaterial color="#6e7567" />
+            </mesh>
+          )))}
+          <mesh position={[-10, 1.0, 25]} rotation={[0, 0, -0.13]}>
+            <boxGeometry args={[16.5, 0.18, 2.2]} />
+            <meshStandardMaterial color="#a18c6b" />
+          </mesh>
+          <mesh position={[-3, 0.18, 25]}>
+            <boxGeometry args={[1.2, 0.22, 24]} />
+            <meshStandardMaterial color="#c2b79c" />
+          </mesh>
           {paddocks.map((p, i) => (
             <mesh key={i} position={p}>
               <boxGeometry args={[8, 0.16, 10]} />
@@ -406,14 +420,26 @@ function Site({
           <Label active={selected === "mobility"}>ARRIVAL + PARKING</Label>
         </group>
       </Selectable>
+      <Selectable id="buffer" onSelect={onSelect}>
+        <group position={[0, 0, 49]}>
+          <mesh position={[0, 0.08, 0]}>
+            <boxGeometry args={[36, 0.12, 8]} />
+            <meshStandardMaterial color="#78966a" />
+          </mesh>
+          {Array.from({ length: 7 }, (_, i) => (
+            <Tree key={i} position={[-16 + i * 5.3, 0.1, 0]} scale={0.55} />
+          ))}
+          <Label active={selected === "buffer"}>GREEN BUFFER + EXPANSION</Label>
+        </group>
+      </Selectable>
       <mesh position={[0, 0.05, -55]}>
-        <boxGeometry args={[112, 0.2, 1]} />
+        <boxGeometry args={[110.2, 0.2, 1]} />
         <meshStandardMaterial color="#5c6e57" />
       </mesh>
     </>
   );
 }
-export default function SiteScene({ onSelect, view }: Props) {
+export default function SiteScene({ selected, onSelect, view }: Props) {
   const controls = useRef<any>(null);
   useEffect(() => {
     const handleZoom = (event: Event) => {
@@ -434,7 +460,7 @@ export default function SiteScene({ onSelect, view }: Props) {
         : [82, 88, 102];
   return (
     <div className="scene-wrap">
-      <Canvas key={view} shadows dpr={[1, 1.7]} gl={{ antialias: true }}>
+      <Canvas shadows dpr={[1, 1.7]} gl={{ antialias: true }}>
         <PerspectiveCamera
           makeDefault
           position={camera as [number, number, number]}
@@ -456,7 +482,7 @@ export default function SiteScene({ onSelect, view }: Props) {
           shadow-camera-top={80}
           shadow-camera-bottom={-80}
         />
-        <Site selected="campus" onSelect={onSelect} />
+        <Site selected={selected} onSelect={onSelect} />
         <OrbitControls
           ref={controls}
           makeDefault
@@ -473,7 +499,7 @@ export default function SiteScene({ onSelect, view }: Props) {
         <div className="compass-arrow" />
       </div>
       <div className="scene-scale">
-        Conceptual site envelope · approx. 110 × 110 m
+        Equivalent-area reference envelope · 110.2 × 110.2 m
       </div>
     </div>
   );
