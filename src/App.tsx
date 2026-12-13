@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2, Home, Layers3, Leaf, MapPin, Maximize2, Menu, PawPrint, RotateCcw, Sun, Trees, Users, X } from 'lucide-react'
+import { Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2, Home, Layers3, Leaf, MapPin, Maximize2, Menu, PawPrint, RotateCcw, Sun, Trees, Users, X, Sprout } from 'lucide-react'
 import SiteScene from './components/SiteScene'
 import { metrics, zones, type ZoneId } from './data'
 
-const icons: Record<ZoneId, typeof Building2> = { campus:Building2, villa:Home, pond:Fish, poultry:Leaf, livestock:PawPrint, cultivation:Flower2, utilities:Sun, mobility:Compass }
-const zoneColors: Record<ZoneId,string> = { campus:'#d8cdb5',villa:'#c5ad8a',pond:'#5babb2',poultry:'#c7a46d',livestock:'#9aaf83',cultivation:'#7e9f63',utilities:'#7895a0',mobility:'#b4a991' }
+const icons: Record<ZoneId, typeof Building2> = { campus:Building2, villa:Home, pond:Fish, poultry:Leaf, livestock:PawPrint, cultivation:Flower2, utilities:Sun, mobility:Compass, buffer:Sprout }
+const zoneColors: Record<ZoneId,string> = { campus:'#d8cdb5',villa:'#c5ad8a',pond:'#5babb2',poultry:'#c7a46d',livestock:'#9aaf83',cultivation:'#7e9f63',utilities:'#7895a0',mobility:'#b4a991',buffer:'#6f9567' }
 export default function App() {
   const [selected,setSelected] = useState<ZoneId>('campus')
   const [view,setView] = useState<'drone'|'top'|'walk'>('drone')
@@ -37,7 +37,7 @@ export default function App() {
           <div className="scene-hint"><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom <b>·</b> <span>CLICK</span> explore zones</div>
         </div>
         <div className="metrics-grid">{metrics.map((m,i)=><div className="metric-card" key={m.label}><div className="metric-top"><span>{m.label}</span>{i===0?<MapPin size={16}/>:i===1?<Fish size={16}/>:i===2?<PawPrint size={16}/>:<Users size={16}/>}</div><div className="metric-value">{m.value}</div><div className="metric-note">{m.note}</div></div>)}</div>
-        <div className="bottom-note"><span><Activity size={14}/> CONCEPT MODEL</span><span>All dimensions and allocations are provisional planning assumptions.</span></div>
+        <div className="bottom-note"><span><Activity size={14}/> CONCEPT MODEL</span><span>Area schedule totals 12,140 m²; visual footprints are illustrative, not area-scaled.</span></div>
       </section>
       {panel&&<aside className="detail-panel">
         <div className="panel-header"><div><div className="eyebrow">SELECTED LOCATION</div><h2>Site explorer</h2></div><button className="icon-btn" onClick={()=>setPanel(false)}><X size={17}/></button></div>
