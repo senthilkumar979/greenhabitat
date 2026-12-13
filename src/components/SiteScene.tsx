@@ -439,7 +439,7 @@ function Site({
     </>
   );
 }
-export default function SiteScene({ onSelect, view }: Props) {
+export default function SiteScene({ selected, onSelect, view }: Props) {
   const controls = useRef<any>(null);
   useEffect(() => {
     const handleZoom = (event: Event) => {
