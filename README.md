@@ -1,70 +1,55 @@
 # GreenHabitat — Interactive 3D Digital Twin
 
-Browser-based 3D concept model for a proposed three-acre integrated farm, learning and technology campus in Tamil Nadu, India.
+Batch 03 adds a dimension-based 3D reference model for the proposed three-acre integrated farm, learning and technology campus in Tamil Nadu.
 
-> **Status:** Batch 01 visual prototype. Production deployment: https://greenhabitat-omega.vercel.app/ . This is a concept communication and early spatial exploration tool, not a surveyed site plan, statutory submission, engineering design, construction document or validated agricultural simulation.
+## Batch 03
 
-## Batch 01 features
-
-- Interactive Three.js scene with orbit, pan and zoom.
+- 110.184 × 110.184 m square reference envelope; 1 scene unit represents 1 metre.
 - Drone, top-down and ground-perspective camera presets.
-- Selectable zones, details panel and zone legend.
-- Circular ODC / MentorBridge building concept with central courtyard.
-- Separate private villa, aquaculture pond, elevated poultry concept and rotational paddocks.
-- Dairy / goat habitat, cultivation, utilities / solar, arrival / parking and green buffer / expansion.
-- Initial scenario assumptions: 3 cows, 15 goats, 50 hens and 500 fish.
+- Selectable nine-zone model with area, dimensions and planning notes.
+- Circular ODC / MentorBridge building and central courtyard.
+- Separate north-east private villa and southern circular campus.
+- 1,000 m² pond and 400-fish initial planning target.
+- Elevated poultry shelter over part of the pond, support columns, protected ramp and four rotational paddock representations.
+- Dairy/goat habitat, cultivation rows, utility/solar concept and landscape buffers.
+- Initial targets: 3 cows, 15 goats, 50 hens and 400 fish.
 
-## Provisional land schedule
+## Conceptual land allocation
 
 | Zone | Area |
 |---|---:|
 | Circular campus | 1,600 m² |
 | Private villa | 650 m² |
-| Fish pond | 1,800 m² |
+| Fish pond | 1,000 m² |
 | Poultry system | 1,100 m² |
 | Dairy and goats | 1,500 m² |
 | Fodder and cultivation | 2,800 m² |
 | Roads and parking | 1,200 m² |
 | Utilities and storage | 650 m² |
-| Green buffer and expansion | 840 m² |
-| **Total** | **12,140 m²** |
+| Green buffer and expansion | 1,640.6 m² |
+| **Total** | **12,140.6 m²** |
 
-Three acres equals 12,140.6 m². The schedule is rounded to whole square metres. The 110.2 × 110.2 m scene envelope is an equivalent-area square reference only; the future plot may have a different boundary. **Scene object footprints are illustrative and are not scaled to the area schedule.** Do not infer that the zones are dimensionally packed without overlap. Survey-based geometry and a dimensioned masterplan remain future work.
+The 1,640.6 m² buffer allocation includes the earlier 840 m² plus the 800.6 m² area reconciliation reserve. Its final polygon geometry is not surveyed or validated. The 1,200 m² mobility allocation is a distributed allowance; exact road polygons and vehicle turning paths remain to be resolved against actual entrance positions.
 
-## Technology and local development
+## Coordinate convention
 
-React 19, TypeScript, Vite 7, Three.js, React Three Fiber, Drei and Lucide React.
+- Origin: south-west corner (0, 0).
+- X increases east; Y increases north.
+- North is shown at the top.
+- The 3D scene uses metres as model units and maps north to positive Z.
+- The square is a reference envelope only; a future plot may have a different boundary.
 
-Requirements: Node.js 20.19+ or 22.12+, npm 10+.
+## Validation boundaries
 
-```bash
-npm install
-npm run dev
-npm run typecheck
-npm run build
-npm run preview
-```
+No actual plot has been acquired or surveyed. Boundary, access, setbacks, soil, water availability, flood risk and planning permissions remain unverified. The scene is a dimension-based visual reference for principal zone envelopes; not every object, path or landscape element is a cadastral-scale polygon. Roads, turning radii, emergency access, drainage, structural design and agricultural carrying capacity require further validation. Poultry manure must not be discharged into fish water without controlled nutrient management. No live farm, financial or production simulation, database, PIN or IP allowlist is implemented.
 
-## Validation
+## Development
 
-Batch 01 review: `npm run typecheck` and `npm run build` pass in the review environment. Vite reports a minified JavaScript chunk larger than 500 kB; this is a performance optimisation item, not a build failure.
+React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei.
 
-## Known limitations and safety boundaries
+Use pnpm install, pnpm dev, pnpm typecheck and pnpm build.
 
-- No plot has been acquired or surveyed. Boundary, orientation, setbacks, access, soil, water availability, flood risk and land-use permissions are unverified.
-- Zone labels show provisional allocations; scene footprints are not area-scaled.
-- The 840 m² buffer is a planning allowance, not a validated statutory setback or proven biosecurity buffer.
-- Interiors, detailed terrain, realistic animals, full poultry mesh/fencing, farm circulation and dimensioned civil works are incomplete.
-- Poultry-over-pond is conceptual. Structural design, foundations, corrosion protection, welfare and biosecurity need qualified review. Do not discharge raw poultry manure directly into fish water.
-- No live feed, water, energy, production or financial simulation exists.
-- No database, app-level PIN, IP allowlist or application authentication is implemented. The public deployment is openly accessible; do not enter private information.
+Production: https://greenhabitat-omega.vercel.app/
+Repository: https://github.com/senthilkumar979/greenhabitat
 
-## Deployment
-
-- Hosting: Vercel
-- Production URL: https://greenhabitat-omega.vercel.app/
-- Repository: https://github.com/senthilkumar979/greenhabitat
-- Production branch at review: `main`
-- Deployment at review: `READY`; app document and bundled assets returned HTTP 200.
-
-Changes on the Batch 01 review branch are not live until reviewed, merged into the production branch and successfully deployed by Vercel.
+Batch 03 changes are not live until reviewed, merged into main and successfully deployed by Vercel.
