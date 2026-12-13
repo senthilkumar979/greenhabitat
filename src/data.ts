@@ -1,4 +1,4 @@
-export type ZoneId = 'campus' | 'villa' | 'pond' | 'poultry' | 'livestock' | 'cultivation' | 'utilities' | 'mobility'
+export type ZoneId = 'campus' | 'villa' | 'pond' | 'poultry' | 'livestock' | 'cultivation' | 'utilities' | 'mobility' | 'buffer'
 export type Zone = { id: ZoneId; name: string; subtitle: string; area: string; detail: string; position: [number, number, number] }
 export const zones: Zone[] = [
   { id:'campus', name:'Circular ODC & MentorBridge', subtitle:'Learning + technology hub', area:'1,600 m² zone', detail:'A single-storey circular campus with a central open courtyard, two training classrooms, a 25–30 seat ODC, conference rooms and shared amenities.', position:[-13,0,-13] },
@@ -9,6 +9,7 @@ export const zones: Zone[] = [
   { id:'cultivation', name:'Fodder & cultivation', subtitle:'Productive growing zone', area:'2,800 m²', detail:'A flexible cultivation area for fodder, fruit trees and seasonal vegetables. Crop mix and irrigation are editable planning assumptions.', position:[29,0,-10] },
   { id:'utilities', name:'Utilities & storage', subtitle:'Energy + water infrastructure', area:'650 m² zone', detail:'Concept area for solar and battery systems, pumps, water treatment, equipment storage, compost and service infrastructure.', position:[-40,0,-25] },
   { id:'mobility', name:'Arrival, roads & parking', subtitle:'Visitor and service circulation', area:'1,200 m² zone', detail:'A legible arrival sequence with separate visitor, family, farm-service and emergency circulation routes.', position:[0,0,-48] },
+  { id:'buffer', name:'Green buffer & expansion', subtitle:'Setbacks + future flexibility', area:'840 m² zone', detail:'Provisional land reserved for planted buffers, separation, drainage margins and future expansion. Final shape and statutory setbacks depend on the surveyed plot and local approvals.', position:[0,0,49] },
 ]
 export const metrics = [
   { label:'Land envelope', value:'3.0 acres', note:'12,140.6 m²' },
