@@ -87,7 +87,7 @@ function Campus({
   );
   return (
     <group
-      position={[-13, 0, -13]}
+      position={[-13, 0, -20.5]}
       onClick={(e) => {
         e.stopPropagation();
         onSelect();
