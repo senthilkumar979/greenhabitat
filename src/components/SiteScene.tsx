@@ -460,7 +460,7 @@ export default function SiteScene({ selected, onSelect, view }: Props) {
         : [82, 88, 102];
   return (
     <div className="scene-wrap">
-      <Canvas key={view} shadows dpr={[1, 1.7]} gl={{ antialias: true }}>
+      <Canvas shadows dpr={[1, 1.7]} gl={{ antialias: true }}>
         <PerspectiveCamera
           makeDefault
           position={camera as [number, number, number]}
