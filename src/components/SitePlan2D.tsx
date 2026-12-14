@@ -3,6 +3,7 @@ import { zones } from '../data'
 const SIDE = 110.184
 const CLEAR = 3
 const INNER = SIDE - CLEAR * 2
+const ROAD_WIDTH = 3
 const zones2d = [
   { id: 'cultivation', x: 0, y: 0, w: 70, h: 40, label: 'Fodder & cultivation', dims: '70 × 40 m' },
   { id: 'campus', x: 0, y: 40, w: 40, h: 40, label: 'Circular campus', dims: '40 × 40 m' },
@@ -12,23 +13,26 @@ const zones2d = [
   { id: 'villa', x: 65, y: 50, w: 26, h: 25, label: 'Private villa', dims: '26 × 25 m' },
   { id: 'utilities', x: 65, y: 75, w: 25, h: 26, label: 'Utilities', dims: '25 × 26 m' },
 ] as const
-// Batch 06: test a 3 m eastern access spine inside the provisional clearance envelope.
-// This is a corridor candidate only; it does not claim that every zone is connected.
-const ROAD_WIDTH = 3
-const SPINE_X = SIDE - CLEAR - ROAD_WIDTH
-const GATE_X = SPINE_X + ROAD_WIDTH / 2
-const spine = { x: SPINE_X, y: CLEAR, w: ROAD_WIDTH, h: INNER }
-const absoluteZones = zones2d.map(z => ({...z, x: z.x + CLEAR, y: z.y + CLEAR}))
-const intersectionArea = (a: {x:number;y:number;w:number;h:number}, b: {x:number;y:number;w:number;h:number}) =>
-  Math.max(0, Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)) *
-  Math.max(0, Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))
-const spineConflicts = absoluteZones
-  .map(z => ({name:z.label, overlapM2:intersectionArea(spine,z)}))
-  .filter(c => c.overlapM2 > 0.00001)
-const spinePass = spineConflicts.length === 0 && spine.x >= CLEAR && spine.x+spine.w <= SIDE-CLEAR
-const livestockEastEdge = absoluteZones.find(z => z.id === 'livestock')?.x ?? 0
-const spineToLivestockGap = spine.x - (livestockEastEdge + (absoluteZones.find(z => z.id === 'livestock')?.w ?? 0))
-const spineArea = spine.w * spine.h
+
+type Rect = { x: number; y: number; w: number; h: number }
+const absoluteZones = zones2d.map(z => ({ ...z, x: z.x + CLEAR, y: z.y + CLEAR }))
+const roadRects: Rect[] = [
+  { x: CLEAR, y: CLEAR, w: ROAD_WIDTH, h: INNER },
+  { x: SIDE - CLEAR - ROAD_WIDTH, y: CLEAR, w: ROAD_WIDTH, h: INNER },
+  { x: CLEAR + ROAD_WIDTH, y: SIDE - CLEAR - ROAD_WIDTH, w: INNER - ROAD_WIDTH * 2, h: ROAD_WIDTH },
+  { x: CLEAR, y: 0, w: ROAD_WIDTH, h: CLEAR },
+]
+const overlap = (a: Rect, b: Rect) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+  Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
+const roadArea = roadRects.reduce((sum, r) => sum + r.w * r.h, 0)
+const roadConflicts = roadRects.flatMap((road, ri) =>
+  absoluteZones.map(zone => ({ road: ri, zone: zone.label, area: overlap(road, zone) }))
+).filter(x => x.area > 0.00001)
+const zoneOverlapPairs = absoluteZones.flatMap((a, i) =>
+  absoluteZones.slice(i + 1).filter(b => overlap(a, b) > 0.00001).map(b => ({ a: a.label, b: b.label }))
+)
+const roadBudgetRemaining = 1200 - roadArea
 const palette: Record<string, string> = {
   cultivation: '#a9bd82', campus: '#d8cdb5', livestock: '#b6c69d',
   poultry: '#d8c18f', pond: '#78b9c3', villa: '#c9b18f', utilities: '#9eafb0',
@@ -46,7 +50,7 @@ export default function SitePlan2D() {
       <span>COORDINATE MASTERPLAN · NORTH UP</span>
       <span>1 SVG UNIT = 1 METRE</span>
     </div>
-    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="Dimensioned three-acre GreenHabitat reference site plan">
+    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="GreenHabitat 3-acre site plan with provisional U-loop access test">
       <defs>
         <pattern id="residual-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="9" height="9" fill="#edf0e7" />
@@ -55,47 +59,50 @@ export default function SitePlan2D() {
       </defs>
       <rect x={toX(0)} y={toY(SIDE)} width={720} height={720} fill="#e2e8d9" stroke="#344b39" strokeWidth="3" />
       <rect x={toX(CLEAR)} y={toY(SIDE-CLEAR)} width={720*INNER/SIDE} height={720*INNER/SIDE} fill="url(#residual-hatch)" stroke="#71836e" strokeWidth="1.5" strokeDasharray="6 4" />
-      {zones2d.map(z => <g key={z.id}>
-        <rect x={toX(CLEAR+z.x)} y={toY(CLEAR+z.y+z.h)} width={z.w/SIDE*720} height={z.h/SIDE*720} fill={palette[z.id]} stroke="#405844" strokeWidth="1.8" />
-        <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
-        <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)+12} textAnchor="middle" className="plan2d-dims">{z.dims}</text>
+      {absoluteZones.map(z => <g key={z.id}>
+        <rect x={toX(z.x)} y={toY(z.y+z.h)} width={z.w/SIDE*720} height={z.h/SIDE*720} fill={palette[z.id]} stroke="#405844" strokeWidth="1.8" />
+        <text x={toX(z.x+z.w/2)} y={toY(z.y+z.h/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
+        <text x={toX(z.x+z.w/2)} y={toY(z.y+z.h/2)+12} textAnchor="middle" className="plan2d-dims">{z.dims}</text>
       </g>)}
-      {/* Blue strip is the tested 3 m east-side spine; branches are not yet designed. */}
-      <rect x={toX(spine.x)} y={toY(spine.y+spine.h)}
-        width={spine.w/SIDE*720} height={spine.h/SIDE*720}
-        fill="#4d91a6" fillOpacity=".42" stroke="#245f75" strokeWidth="2" />
-      <line x1={toX(GATE_X)} x2={toX(GATE_X)} y1={toY(0)} y2={toY(CLEAR)}
-        stroke="#245f75" strokeWidth="5" />
-      <text x={toX(GATE_X)-8} y={toY(0)-7} textAnchor="end" className="plan2d-dims">SOUTH GATE · TEST POSITION</text>
-      <text x={toX(spine.x+1.5)} y={toY(56)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(spine.x+1.5)} ${toY(56)})`}>3 m ACCESS SPINE</text>
+      {roadRects.map((r, i) => <rect key={i} x={toX(r.x)} y={toY(r.y+r.h)} width={r.w/SIDE*720} height={r.h/SIDE*720}
+        fill={i === 3 ? '#245f75' : '#4d91a6'} fillOpacity={i === 3 ? 0.78 : 0.48} stroke="#245f75" strokeWidth="1.5" />)}
+      {roadConflicts.map((c, i) => {
+        const z = absoluteZones.find(x => x.label === c.zone)!
+        const r = roadRects[c.road]
+        const x1 = Math.max(z.x, r.x), y1 = Math.max(z.y, r.y)
+        const x2 = Math.min(z.x+z.w, r.x+r.w), y2 = Math.min(z.y+z.h, r.y+r.h)
+        return <rect key={i} x={toX(x1)} y={toY(y2)} width={(x2-x1)/SIDE*720} height={(y2-y1)/SIDE*720}
+          fill="#c43d3d" fillOpacity=".75" stroke="#8f2020" strokeWidth="1" />
+      })}
+      <text x={toX(4.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(4.5)} ${toY(55)})`}>3 m WEST LANE</text>
+      <text x={toX(SIDE-4.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(SIDE-4.5)} ${toY(55)})`}>3 m EAST LANE</text>
+      <text x={toX(SIDE/2)} y={toY(SIDE-4.5)} textAnchor="middle" className="plan2d-dims">3 m NORTH CONNECTOR</text>
+      <text x={toX(4.5)} y={toY(1.5)} textAnchor="middle" className="plan2d-dims">SOUTH GATE</text>
       <text x="400" y="24" textAnchor="middle" className="plan2d-north">N ↑</text>
       <text x="400" y="786" textAnchor="middle" className="plan2d-axis">SOUTH · X AXIS INCREASES EAST →</text>
       <text x="10" y="400" textAnchor="middle" transform="rotate(-90 10 400)" className="plan2d-axis">WEST · Y AXIS INCREASES NORTH ↑</text>
-      <line x1={toX(0)} y1="30" x2={toX(SIDE)} y2="30" stroke="#344b39" strokeWidth="1"/>
-      <line x1={toX(0)} y1="25" x2={toX(0)} y2="35" stroke="#344b39"/>
-      <line x1={toX(SIDE)} y1="25" x2={toX(SIDE)} y2="35" stroke="#344b39"/>
       <text x="400" y="18" textAnchor="middle" className="plan2d-dims">110.184 m</text>
       <text x="765" y="400" transform="rotate(90 765 400)" textAnchor="middle" className="plan2d-dims">110.184 m</text>
       <text x="400" y="58" textAnchor="middle" className="plan2d-clearance">3 m planning clearance</text>
     </svg>
     <div className="plan2d-summary">
       <div><strong>{siteArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Reference site area</small></div>
-      <div><strong>{placedArea.toLocaleString('en-US')} m²</strong><small>Seven placed zone envelopes</small></div>
+      <div><strong>{placedArea.toLocaleString('en-US')} m²</strong><small>Seven zone envelopes</small></div>
       <div><strong>{remainingInterior.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Unallocated interior remainder</small></div>
       <div><strong>{boundaryClearanceArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>3 m perimeter clearance band</small></div>
     </div>
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 06 · 3 m east-side access-spine test</strong><span>PARTIAL GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 06.1 · U-loop circulation experiment</strong><span>GEOMETRY DIAGNOSTIC · NOT APPROVED</span></div>
       <div className="plan2d-audit-grid">
-        <div><b>{spineArea.toFixed(1)} m²</b><small>3 m east-side spine area</small></div>
-        <div><b>{(1200-spineArea).toFixed(1)} m²</b><small>Mobility budget remaining</small></div>
-        <div><b>{spine.h.toFixed(3)} m</b><small>Tested spine length</small></div>
-        <div><b>{spineConflicts.length}</b><small>Spine / zone intersections</small></div>
+        <div><b>{roadArea.toFixed(1)} m²</b><small>U-loop + south gate road union (non-overlapping strips)</small></div>
+        <div><b>{roadBudgetRemaining.toFixed(1)} m²</b><small>Mobility budget remaining for parking / turning</small></div>
+        <div><b>{roadConflicts.length}</b><small>Road / zone collision regions</small></div>
+        <div><b>{zoneOverlapPairs.length}</b><small>Zone / zone overlap pairs</small></div>
       </div>
-      <div className="plan2d-warning"><strong>East-side spine collision test: {spinePass ? 'PASS' : 'FAIL'}.</strong> The 3 m strip runs from Y={CLEAR} m to Y={(SIDE-CLEAR).toFixed(3)} m at X={SPINE_X.toFixed(3)}–{(SPINE_X+ROAD_WIDTH).toFixed(3)} m. It intersects {spineConflicts.length} zone footprints. The livestock zone is separated from this spine by {spineToLivestockGap.toFixed(3)} m; it does not yet have a connected access spur. South gate centre is provisionally X={GATE_X.toFixed(3)} m.</div>
-      <div className="plan2d-warning"><strong>Previous layout access audit:</strong> The current zone arrangement leaves a 1 m north-side pinch point and a 2.184 m top strip between the interior zone envelopes and the clearance line. The 50 m² gap between pond and livestock is a separate pocket. These residual spaces do not yet form a verified, continuous, adequately wide route to every zone. A 4 m corridor-width test would fail for the west-side zones without repositioning or reshaping allocations.</div>
-      <div className="plan2d-warning plan2d-neutral"><strong>Area reconciliation:</strong> The 3 m perimeter band is approximately 1,286.2 m². The interior remainder after the seven zones is approximately 1,554.3 m². After reserving 1,200 m² for mobility, approximately 354.3 m² remains for interior landscape. Together these are approximately 1,640.5 m², within 0.1 m² of the 1,640.6 m² schedule because the reference side is rounded to 3 decimals.</div>
-      <div className="plan2d-audit-foot">The blue strip is a measured 3 m access-spine candidate, not a complete road network. It has no zone branches, parking bays or turning head. Only boundary adjacency to livestock is identified; connection to the other six zones is not established. Do not treat this as a completed circulation plan.</div>
+      <div className="plan2d-warning"><strong>U-loop geometry:</strong> The west and east 3 m lanes, north connector and south gate approach form a connected road loop. Their calculated union is {roadArea.toFixed(3)} m². This is within the 1,200 m² mobility allocation, leaving {roadBudgetRemaining.toFixed(3)} m² for parking and turning.</div>
+      <div className="plan2d-warning"><strong>Layout status: FAIL.</strong> The red regions show {roadConflicts.length} road/zone collision regions in the old zone arrangement. This proves the U-loop cannot simply be overlaid on the previous rectangles. Zone polygons must be reshaped and repositioned before this road geometry can be accepted.</div>
+      <div className="plan2d-warning plan2d-neutral"><strong>Area reconciliation:</strong> The perimeter clearance band is approximately {boundaryClearanceArea.toFixed(1)} m². The interior remainder after the seven zones is approximately {remainingInterior.toFixed(1)} m². The 1,200 m² mobility allocation and approximately 354.3 m² interior landscape reserve remain planning targets; the road loop alone does not complete the mobility design.</div>
+      <div className="plan2d-audit-foot">Red overlays identify road conflicts. The current rectangles are retained only as a baseline for comparison. No zone-shape redesign, parking layout, turning geometry, zone-access spur, emergency-access compliance or construction approval is claimed in this experiment.</div>
     </div>
     <div className="plan2d-zone-list">{zones.map(z => <div key={z.id}><span style={{background:palette[z.id] || '#d5d9d0'}}/><b>{z.name}</b><small>{z.area} · {z.dimensions}</small></div>)}</div>
   </div>
