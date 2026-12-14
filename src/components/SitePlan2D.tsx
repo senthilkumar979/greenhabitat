@@ -25,11 +25,6 @@ const intersectionArea = (a: {x:number;y:number;w:number;h:number}, b: {x:number
 const spineConflicts = absoluteZones
   .map(z => ({name:z.label, overlapM2:intersectionArea(spine,z)}))
   .filter(c => c.overlapM2 > 0.00001)
-const zoneOverlaps = absoluteZones.flatMap((a,i) =>
-  absoluteZones.slice(i+1).map(b => ({a:a.label,b:b.label,area:intersectionArea(a,b)}))
-    .filter(c => c.area > 0.00001))
-const boundaryViolations = absoluteZones.filter(z =>
-  z.x < CLEAR || z.y < CLEAR || z.x+z.w > SIDE-CLEAR || z.y+z.h > SIDE-CLEAR)
 const spinePass = spineConflicts.length === 0 && spine.x >= CLEAR && spine.x+spine.w <= SIDE-CLEAR
 const livestockEastEdge = absoluteZones.find(z => z.id === 'livestock')?.x ?? 0
 const spineToLivestockGap = spine.x - (livestockEastEdge + (absoluteZones.find(z => z.id === 'livestock')?.w ?? 0))
