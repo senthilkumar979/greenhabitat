@@ -95,3 +95,61 @@ Batch 06 records the agreed south-boundary main entrance assumption and adds a d
 The test uses the current seven zone rectangles in south-west-origin coordinates. It computes corridor/zone intersection area, checks zone-to-zone overlap and checks that every zone rectangle remains inside the provisional 3 m boundary-clearance envelope. The dashed red line in the plan is a rejected diagnostic alignment, not a road.
 
 This is an intermediate validation implementation, **not a completed circulation masterplan**. A single southbound spine test cannot establish connectivity to all seven zones, nor does it polygonise the 1,200 m² mobility allocation, parking, turning heads, fire access or the 1,640.6 m² green buffer. The zone arrangement still needs redesign and a full route-network polygon/graph validation before Batch 06 can be considered complete.
+
+
+## Batch 06.1 — irregular-zone U-loop candidate
+
+This candidate replaces the original seven-rectangle arrangement with area-controlled polygons and a connected perimeter access loop. It remains a concept layout, not a surveyed or construction plan.
+
+### Coordinate framework
+
+- Reference plot: 110.184 × 110.184 m.
+- Provisional 3 m boundary-clearance line; not a statutory setback.
+- Coordinates use the south-west property corner as (0,0), X east and Y north.
+- The 3 m west and east lanes and 3 m north connector form a connected U-loop. A 3 × 3 m south gate approach connects to the west lane.
+
+### Zone geometry and area schedule
+
+| Zone | Area | Geometry |
+|---|---:|---|
+| Fodder & cultivation | 2,800 m² | Irregular polygon with a small eastward extension |
+| Circular campus | 1,600 m² | Rectangular zone envelope; circular building remains a separate 36 m diameter concept |
+| Dairy & goats | 1,500 m² | Rectangular zone envelope |
+| Poultry system | 1,100 m² | Connected L-shaped polygon |
+| Fish pond | 1,000 m² | Rectangular zone envelope |
+| Private villa | 650 m² | North-east zone with east-lane frontage |
+| Utilities & storage | 650 m² | Rectangular zone envelope |
+| **Total** | **9,300 m²** | |
+
+The polygons are checked using the shoelace area formula. Current coordinate rounding produces less than 0.1 m² deviation per polygon. Zone boundaries are constructed to be connected and non-overlapping.
+
+### Mobility and green reconciliation
+
+- 3 m U-loop lanes and north connector: 919.656 m².
+- 3 × 3 m south gate approach: 9 m².
+- Arrival / parking court: 271.344 m².
+- Total mobility allocation: 1,200 m².
+- Perimeter band: approximately 1,286.208 m²; 9 m² is assigned to the gate approach.
+- Interior green reserve: approximately 363.257 m².
+- Total green reserve: approximately 1,640.465 m², within 0.14 m² of the 1,640.6 m² schedule because the reference side and polygon coordinates are rounded.
+
+### Access logic
+
+- Cultivation and poultry front the west lane.
+- Utilities adjoin the arrival court, which connects directly to the west lane.
+- Livestock, pond, campus and villa front the east lane.
+- The villa is at the north-east end, separated from the west-side farm activity by the central landscape strip.
+- The central 3 m strip is landscape, not a road.
+
+### Outstanding validation
+
+The layout is an area-checked candidate, not an approved masterplan. It still requires:
+- Independent computational polygon-intersection and route-graph validation.
+- Parking stall layout and vehicle swept-path / turning analysis.
+- Emergency vehicle access review; 3 m is not asserted as statutory compliance.
+- Building footprint and construction clearance checks inside each zone.
+- Poultry / pond vertical-structure and biosecurity design; the earlier elevated poultry-over-pond concept is not represented as solved by this 2D plan.
+- Drainage, water, soil, flood risk, animal welfare and local planning review.
+- 3D scene coordinate alignment and browser-based visual validation.
+
+Do not use this concept as construction drawings.
