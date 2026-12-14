@@ -12,24 +12,26 @@ const zones2d = [
   { id: 'villa', x: 65, y: 50, w: 26, h: 25, label: 'Private villa', dims: '26 × 25 m' },
   { id: 'utilities', x: 65, y: 75, w: 25, h: 26, label: 'Utilities', dims: '25 × 26 m' },
 ] as const
-// Batch 06: a proposed 4 m-wide, south-centred ingress is checked against
-// the actual zone rectangles. A failing ingress is never drawn as an approved road.
-const GATE_X = SIDE / 2
-const ROAD_WIDTH = 4
-const ingress = { x: GATE_X - ROAD_WIDTH / 2, y: 0, w: ROAD_WIDTH, h: 43 }
+// Batch 06: test a 3 m eastern access spine inside the provisional clearance envelope.
+// This is a corridor candidate only; it does not claim that every zone is connected.
+const ROAD_WIDTH = 3
+const SPINE_X = SIDE - CLEAR - ROAD_WIDTH
+const GATE_X = SPINE_X + ROAD_WIDTH / 2
+const spine = { x: SPINE_X, y: CLEAR, w: ROAD_WIDTH, h: INNER }
 const absoluteZones = zones2d.map(z => ({...z, x: z.x + CLEAR, y: z.y + CLEAR}))
 const intersectionArea = (a: {x:number;y:number;w:number;h:number}, b: {x:number;y:number;w:number;h:number}) =>
   Math.max(0, Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)) *
   Math.max(0, Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))
-const ingressConflicts = absoluteZones
-  .map(z => ({name:z.label, overlapM2:intersectionArea(ingress,z)}))
+const spineConflicts = absoluteZones
+  .map(z => ({name:z.label, overlapM2:intersectionArea(spine,z)}))
   .filter(c => c.overlapM2 > 0.00001)
 const zoneOverlaps = absoluteZones.flatMap((a,i) =>
   absoluteZones.slice(i+1).map(b => ({a:a.label,b:b.label,area:intersectionArea(a,b)}))
     .filter(c => c.area > 0.00001))
 const boundaryViolations = absoluteZones.filter(z =>
   z.x < CLEAR || z.y < CLEAR || z.x+z.w > SIDE-CLEAR || z.y+z.h > SIDE-CLEAR)
-const ingressPass = ingressConflicts.length === 0 && ingress.x >= CLEAR && ingress.x+ingress.w <= SIDE-CLEAR
+const spinePass = spineConflicts.length === 0 && spine.x >= CLEAR && spine.x+spine.w <= SIDE-CLEAR
+const spineArea = spine.w * spine.h
 const palette: Record<string, string> = {
   cultivation: '#a9bd82', campus: '#d8cdb5', livestock: '#b6c69d',
   poultry: '#d8c18f', pond: '#78b9c3', villa: '#c9b18f', utilities: '#9eafb0',
@@ -61,14 +63,14 @@ export default function SitePlan2D() {
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)+12} textAnchor="middle" className="plan2d-dims">{z.dims}</text>
       </g>)}
-      {/* Dashed red line is a blocked proposal, NOT a road polygon. */}
-      <rect x={toX(ingress.x)} y={toY(ingress.y+ingress.h)}
-        width={ingress.w/SIDE*720} height={ingress.h/SIDE*720}
-        fill="#b33b34" fillOpacity=".12" stroke="#a42b28" strokeWidth="2"
-        strokeDasharray="8 5" />
-      <line x1={toX(GATE_X)} x2={toX(GATE_X)} y1={toY(0)} y2={toY(3)}
-        stroke="#a42b28" strokeWidth="5" />
-      <text x={toX(GATE_X)} y={toY(0)-7} textAnchor="middle" className="plan2d-dims">SOUTH GATE · PROPOSED</text>
+      {/* Blue strip is the tested 3 m east-side spine; branches are not yet designed. */}
+      <rect x={toX(spine.x)} y={toY(spine.y+spine.h)}
+        width={spine.w/SIDE*720} height={spine.h/SIDE*720}
+        fill="#4d91a6" fillOpacity=".42" stroke="#245f75" strokeWidth="2" />
+      <line x1={toX(GATE_X)} x2={toX(GATE_X)} y1={toY(0)} y2={toY(CLEAR)}
+        stroke="#245f75" strokeWidth="5" />
+      <text x={toX(GATE_X)-8} y={toY(0)-7} textAnchor="end" className="plan2d-dims">SOUTH GATE · TEST POSITION</text>
+      <text x={toX(spine.x+1.5)} y={toY(56)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(spine.x+1.5)} ${toY(56)})`}>3 m ACCESS SPINE</text>
       <text x="400" y="24" textAnchor="middle" className="plan2d-north">N ↑</text>
       <text x="400" y="786" textAnchor="middle" className="plan2d-axis">SOUTH · X AXIS INCREASES EAST →</text>
       <text x="10" y="400" textAnchor="middle" transform="rotate(-90 10 400)" className="plan2d-axis">WEST · Y AXIS INCREASES NORTH ↑</text>
@@ -86,17 +88,17 @@ export default function SitePlan2D() {
       <div><strong>{boundaryClearanceArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>3 m perimeter clearance band</small></div>
     </div>
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 06 · South-entry geometric feasibility</strong><span>GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 06 · 3 m east-side access-spine test</strong><span>PARTIAL GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
       <div className="plan2d-audit-grid">
-        <div><b>1,200 m²</b><small>Roads & parking target</small></div>
-        <div><b>354.3 m²</b><small>Interior landscape reserve target</small></div>
-        <div><b>1,504.3 m²</b><small>Largest connected residual component</small></div>
-        <div><b>50 m²</b><small>Isolated residual pocket</small></div>
+        <div><b>{spineArea.toFixed(1)} m²</b><small>3 m east-side spine area</small></div>
+        <div><b>{(1200-spineArea).toFixed(1)} m²</b><small>Mobility budget remaining</small></div>
+        <div><b>{spine.h.toFixed(3)} m</b><small>Tested spine length</small></div>
+        <div><b>{spineConflicts.length}</b><small>Zone-footprint intersections</small></div>
       </div>
-      <div className="plan2d-warning"><strong>South-entry test: {ingressPass ? 'PASS' : 'BLOCKED'}.</strong> A provisional 4 m wide, centred south ingress extending to Y=43 m intersects {ingressConflicts.length} zone(s): {ingressConflicts.map(c => `${c.name} (${c.overlapM2.toFixed(1)} m²)`).join(', ') || 'none'}. The red dashed strip is a rejected alignment, not an approved road. Zone overlap check: {zoneOverlaps.length === 0 ? 'PASS' : `FAIL (${zoneOverlaps.length})`}; boundary-clearance check: {boundaryViolations.length === 0 ? 'PASS' : `FAIL (${boundaryViolations.length})`}. A connected network, parking and turning remain unverified.</div>
+      <div className="plan2d-warning"><strong>East-side spine collision test: {spinePass ? 'PASS' : 'FAIL'}.</strong> The 3 m strip runs from Y={CLEAR} m to Y={(SIDE-CLEAR).toFixed(3)} m at X={SPINE_X.toFixed(3)}–{(SPINE_X+ROAD_WIDTH).toFixed(3)} m. It intersects {spineConflicts.length} zone footprints. The livestock zone touches the west edge of this spine, giving it boundary adjacency; this does not prove a usable entrance or service apron. South gate centre is provisionally X={GATE_X.toFixed(3)} m.</div>
       <div className="plan2d-warning"><strong>Previous layout access audit:</strong> The current zone arrangement leaves a 1 m north-side pinch point and a 2.184 m top strip between the interior zone envelopes and the clearance line. The 50 m² gap between pond and livestock is a separate pocket. These residual spaces do not yet form a verified, continuous, adequately wide route to every zone. A 4 m corridor-width test would fail for the west-side zones without repositioning or reshaping allocations.</div>
       <div className="plan2d-warning plan2d-neutral"><strong>Area reconciliation:</strong> The 3 m perimeter band is approximately 1,286.2 m². The interior remainder after the seven zones is approximately 1,554.3 m². After reserving 1,200 m² for mobility, approximately 354.3 m² remains for interior landscape. Together these are approximately 1,640.5 m², within 0.1 m² of the 1,640.6 m² schedule because the reference side is rounded to 3 decimals.</div>
-      <div className="plan2d-audit-foot">The hatched remainder is unallocated space, not a road drawing. The south gate and failed ingress test are explicit. Do not treat this as an implemented road network. A revised layout must pass collision, route-connectivity and mobility-area checks before approval.</div>
+      <div className="plan2d-audit-foot">The blue strip is a measured 3 m access-spine candidate, not a complete road network. It has no zone branches, parking bays or turning head. Only boundary adjacency to livestock is identified; connection to the other six zones is not established. Do not treat this as a completed circulation plan.</div>
     </div>
     <div className="plan2d-zone-list">{zones.map(z => <div key={z.id}><span style={{background:palette[z.id] || '#d5d9d0'}}/><b>{z.name}</b><small>{z.area} · {z.dimensions}</small></div>)}</div>
   </div>
