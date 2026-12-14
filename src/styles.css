@@ -21,3 +21,15 @@
 .plan2d-zone-list div>span{width:9px;height:9px;border-radius:2px;grid-row:span 2}
 .plan2d-zone-list small{font-size:8px;color:#899487;grid-column:2}
 @media(max-width:900px){.plan2d-summary{grid-template-columns:repeat(2,1fr)}}
+
+.plan2d-audit{width:min(100%,760px);display:flex;flex-direction:column;gap:8px;padding:2px 0 8px}
+.plan2d-audit-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#344b39;font-size:11px}
+.plan2d-audit-head span{font-size:7px;letter-spacing:.8px;color:#899487;font-weight:700}
+.plan2d-audit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.plan2d-audit-grid div{background:#fff;border:1px solid #dfe5da;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:3px}
+.plan2d-audit-grid b{font:700 14px Manrope,sans-serif;color:#314936}
+.plan2d-audit-grid small{font-size:8px;color:#7e8a7c}
+.plan2d-neutral{background:#f4f7f1;border-color:#dbe4d7}
+.plan2d-neutral strong{color:#435c43}
+.plan2d-audit-foot{font-size:9px;line-height:1.5;color:#6b7568;padding:0 2px}
+@media(max-width:900px){.plan2d-audit-grid{grid-template-columns:repeat(2,1fr)}.plan2d-audit-head{align-items:flex-start;flex-direction:column}}
