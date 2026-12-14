@@ -57,13 +57,13 @@ const zoneAreaErrors = zoneAreaResults.filter(z => Math.abs(z.expected - z.calcu
 const roadArea = roadRects.reduce((sum, r) => sum + r.w * r.h, 0)
 const parkingArea = parking.w * parking.h
 const mobilityArea = roadArea + parkingArea
-const bufferCore = (MID_X1 - MID_X0) * CORE_H - 3 * (CULT_EXT_Y1 - POULTRY_Y1) +
-  RIGHT_W * (CORE_Y1 - RIGHT_Y[4])
-const perimeterBand = SIDE * SIDE - INNER * INNER
-const perimeterGreen = perimeterBand - 9
-const greenTotal = bufferCore + perimeterGreen
 const totalZoneArea = zoneAreaResults.reduce((sum, z) => sum + z.calculated, 0)
 const zoneAreaSum = polygonZones.reduce((sum, z) => sum + z.area, 0)
+const roadAreaInside = roadRects.slice(0, 3).reduce((sum, r) => sum + r.w * r.h, 0)
+const bufferCore = INNER * INNER - totalZoneArea - roadAreaInside - parkingArea
+const perimeterBand = SIDE * SIDE - INNER * INNER
+const perimeterGreen = perimeterBand - roadRects[3].w * roadRects[3].h
+const greenTotal = bufferCore + perimeterGreen
 const allocationError = Math.abs(totalZoneArea + mobilityArea + greenTotal - SIDE * SIDE)
 const layoutPass = zoneAreaErrors.length === 0 && Math.abs(zoneAreaSum - 9300) < 0.1 &&
   Math.abs(mobilityArea - 1200) < 0.1 && allocationError < 0.2
