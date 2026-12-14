@@ -31,8 +31,6 @@ const zoneOverlaps = absoluteZones.flatMap((a,i) =>
 const boundaryViolations = absoluteZones.filter(z =>
   z.x < CLEAR || z.y < CLEAR || z.x+z.w > SIDE-CLEAR || z.y+z.h > SIDE-CLEAR)
 const spinePass = spineConflicts.length === 0 && spine.x >= CLEAR && spine.x+spine.w <= SIDE-CLEAR
-const zoneOverlapArea = zoneOverlaps.reduce((sum, item) => sum + item.area, 0)
-const boundaryViolationCount = boundaryViolations.length
 const livestockEastEdge = absoluteZones.find(z => z.id === 'livestock')?.x ?? 0
 const spineToLivestockGap = spine.x - (livestockEastEdge + (absoluteZones.find(z => z.id === 'livestock')?.w ?? 0))
 const spineArea = spine.w * spine.h
