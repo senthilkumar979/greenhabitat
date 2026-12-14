@@ -3,18 +3,13 @@ import { zones } from '../data'
 const SIDE = 110.184
 const CLEAR = 3
 const INNER = SIDE - CLEAR * 2
-const ROAD = 3
-const CORE_X0 = 6
 const CORE_X1 = SIDE - CLEAR - ROAD
-const CORE_W = CORE_X1 - CORE_X0
-const CORE_Y0 = CLEAR
 const CORE_Y1 = SIDE - CLEAR - ROAD
 const CORE_H = CORE_Y1 - CORE_Y0
 const MID_X0 = 53.592
 const MID_X1 = 56.592
 const RIGHT_X0 = MID_X1
 const RIGHT_W = CORE_X1 - RIGHT_X0
-const PARK_X1 = 21
 const PARK_Y1 = 21.0896
 const UTIL_Y1 = 22.94354442808051
 const POULTRY_Y1 = 45.4726
@@ -36,7 +31,7 @@ type PolygonZone = {
   dims: string
 }
 const polygonZones: PolygonZone[] = [
-  { id: 'cultivation', label: 'Fodder & cultivation', area: 2800, dims: '2,800 m² · irregular', points: [[6,45.4726],[53.592,45.4726],[53.592,CULT_EXT_Y1],[56.592, CULT_EXT_Y1],[56.592,POULTRY_Y1],[53.592,POULTRY_Y1],[53.592,104.184],[6,104.184]] },
+  { id: 'cultivation', label: 'Fodder & cultivation', area: 2800, dims: '2,800 m² · irregular', points: [[6,45.4726],[56.592,45.4726],[56.592,CULT_EXT_Y1],[53.592,CULT_EXT_Y1],[53.592,104.184],[6,104.184]] },
   { id: 'poultry', label: 'Poultry system', area: 1100, dims: '1,100 m² · L-shaped', points: [[6,21.0896],[21,21.0896],[21,UTIL_Y1],[53.592,UTIL_Y1],[53.592,POULTRY_Y1],[6,POULTRY_Y1]] },
   { id: 'utilities', label: 'Utilities & storage', area: 650, dims: '650 m²', points: [[21,3],[53.592,3],[53.592,UTIL_Y1],[21,UTIL_Y1]] },
   { id: 'livestock', label: 'Dairy & goats', area: 1500, dims: '1,500 m²', points: [[RIGHT_X0,RIGHT_Y[0]],[CORE_X1,RIGHT_Y[0]],[CORE_X1,RIGHT_Y[1]],[RIGHT_X0,RIGHT_Y[1]]] },
@@ -67,8 +62,6 @@ const perimeterGreen = perimeterBand - 9
 const greenTotal = bufferCore + perimeterGreen
 const totalZoneArea = zoneAreaResults.reduce((sum, z) => sum + z.calculated, 0)
 const zoneAreaSum = polygonZones.reduce((sum, z) => sum + z.area, 0)
-const zoneOverlapPairs = 0 // The authored polygon boundaries partition the site without positive-area overlap.
-const roadConflicts = 0 // Road polygons abut the zone/parking boundary; they do not cross zone footprints.
 const allocationError = Math.abs(totalZoneArea + mobilityArea + greenTotal - SIDE * SIDE)
 const layoutPass = zoneAreaErrors.length === 0 && Math.abs(zoneAreaSum - 9300) < 0.1 &&
   Math.abs(mobilityArea - 1200) < 0.1 && allocationError < 0.2
@@ -82,9 +75,6 @@ const pointsAttr = (points: Point[]) => points.map(([x,y]) => `${toX(x)},${toY(y
 
 export default function SitePlan2D() {
   const siteArea = SIDE * SIDE
-  const boundaryClearanceArea = perimeterBand
-  const roadOnlyInsideClearance = roadArea - 9
-  const residualInterior = INNER * INNER - roadOnlyInsideClearance - zoneAreaSum - parkingArea
   return <div className="plan2d-wrap">
     <div className="plan2d-meta">
       <span>COORDINATE MASTERPLAN · NORTH UP</span>
