@@ -3,7 +3,9 @@ import { zones } from '../data'
 const SIDE = 110.184
 const CLEAR = 3
 const INNER = SIDE - CLEAR * 2
+const ROAD = 3
 const CORE_X1 = SIDE - CLEAR - ROAD
+const CORE_Y0 = CLEAR
 const CORE_Y1 = SIDE - CLEAR - ROAD
 const CORE_H = CORE_Y1 - CORE_Y0
 const MID_X0 = 53.592
