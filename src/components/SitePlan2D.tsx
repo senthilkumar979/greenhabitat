@@ -34,6 +34,23 @@ const palette: Record<string, string> = {
   cultivation: '#a9bd82', campus: '#d8cdb5', livestock: '#b6c69d',
   poultry: '#d8c18f', pond: '#78b9c3', villa: '#c9b18f', utilities: '#9eafb0',
 }
+// Batch 06 diagnostic: test a centred south gate and a 4 m northbound access spine.
+// This is a screening alignment only. Any overlap rejects it; it is never drawn as a usable road.
+type Rect = { x: number; y: number; w: number; h: number }
+const GATE_X = SIDE / 2
+const ROAD_WIDTH = 4
+const TEST_SPINE: Rect = { x: GATE_X - ROAD_WIDTH / 2, y: CLEAR, w: ROAD_WIDTH, h: 53 }
+const overlapArea = (a: Rect, b: Rect) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+  Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
+const absoluteZones = zones2d.map(z => ({ name: z.label, x: z.x + CLEAR, y: z.y + CLEAR, w: z.w, h: z.h }))
+const spineConflicts = absoluteZones
+  .map(z => ({ name: z.name, area: overlapArea(TEST_SPINE, z) }))
+  .filter(z => z.area > 1e-8)
+const zonePairConflicts = absoluteZones.flatMap((a, i) =>
+  absoluteZones.slice(i + 1).filter(b => overlapArea(a, b) > 1e-8).map(b => a.name + ' / ' + b.name))
+const boundaryPass = absoluteZones.every(z => z.x >= CLEAR - 1e-8 && z.y >= CLEAR - 1e-8 &&
+  z.x + z.w <= SIDE - CLEAR + 1e-8 && z.y + z.h <= SIDE - CLEAR + 1e-8)
 const toX = (v: number) => 40 + (v / SIDE) * 720
 const toY = (v: number) => 40 + ((SIDE - v) / SIDE) * 720
 
@@ -56,6 +73,13 @@ export default function SitePlan2D() {
       </defs>
       <rect x={toX(0)} y={toY(SIDE)} width={720} height={720} fill="#e2e8d9" stroke="#344b39" strokeWidth="3" />
       <rect x={toX(CLEAR)} y={toY(SIDE-CLEAR)} width={720*INNER/SIDE} height={720*INNER/SIDE} fill="url(#residual-hatch)" stroke="#71836e" strokeWidth="1.5" strokeDasharray="6 4" />
+      {/* Dashed red line is a rejected diagnostic corridor, not an allocated road. */}
+      <rect x={toX(TEST_SPINE.x)} y={toY(TEST_SPINE.y + TEST_SPINE.h)}
+        width={TEST_SPINE.w / SIDE * 720} height={TEST_SPINE.h / SIDE * 720}
+        fill="#c74b42" fillOpacity=".2" stroke="#b7332b" strokeDasharray="5 3" strokeWidth="2" />
+      <line x1={toX(GATE_X)} x2={toX(GATE_X)} y1={toY(0)} y2={toY(CLEAR)}
+        stroke="#b7332b" strokeWidth="5" />
+      <text x={toX(GATE_X)} y={toY(0)-7} textAnchor="middle" className="plan2d-dims">SOUTH GATE · TEST</text>
       {zones2d.map(z => <g key={z.id}>
         <rect x={toX(CLEAR+z.x)} y={toY(CLEAR+z.y+z.h)} width={z.w/SIDE*720} height={z.h/SIDE*720} fill={palette[z.id]} stroke="#405844" strokeWidth="1.8" />
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
@@ -87,6 +111,7 @@ export default function SitePlan2D() {
     </div>
     <div className="plan2d-audit">
       <div className="plan2d-audit-head"><strong>Batch 06 · South-entry geometric feasibility</strong><span>GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-warning"><strong>South-entry spine test: {spineConflicts.length === 0 && boundaryPass && zonePairConflicts.length === 0 ? 'PRELIMINARY PASS' : 'FAIL'}.</strong> Centred gate at x = {GATE_X.toFixed(3)} m; tested northbound corridor width = {ROAD_WIDTH} m. The 53 m test segment intersects {spineConflicts.length} zone(s){spineConflicts.length ? ': ' + spineConflicts.map(c => c.name + ' (' + c.area.toFixed(1) + ' m²)').join(', ') : ''}. Boundary check: {boundaryPass ? 'pass' : 'fail'}; zone overlap check: {zonePairConflicts.length ? 'fail — ' + zonePairConflicts.join(', ') : 'pass'}. The red dashed alignment is rejected and must not be interpreted as a road.</div>
       <div className="plan2d-audit-grid">
         <div><b>1,200 m²</b><small>Roads & parking target</small></div>
         <div><b>354.3 m²</b><small>Interior landscape reserve target</small></div>

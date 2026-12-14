@@ -86,3 +86,12 @@ A rectangular-cell decomposition of the current seven zone envelopes yields:
 The app now shows the mobility and landscape area reconciliation and explicitly flags the access-layout failure. It does not claim that a 1,200 m² connected road network, vehicle turning areas, gate approach, emergency access or final landscape polygons have been designed. A subsequent spatial revision must move or reshape zone envelopes to introduce continuous routes while preserving required programme areas, then verify route connectivity and area totals computationally.
 
 The 3 m perimeter clearance remains a provisional planning assumption, not a confirmed legal setback. No surveyed plot or entrance location is available.
+
+
+## Batch 06 — south-entry circulation validation (work in progress)
+
+Batch 06 records the agreed south-boundary main entrance assumption and adds a deterministic geometry check for a centred gate and a provisional 4 m northbound access-spine segment.
+
+The test uses the current seven zone rectangles in south-west-origin coordinates. It computes corridor/zone intersection area, checks zone-to-zone overlap and checks that every zone rectangle remains inside the provisional 3 m boundary-clearance envelope. The dashed red line in the plan is a rejected diagnostic alignment, not a road.
+
+This is an intermediate validation implementation, **not a completed circulation masterplan**. A single southbound spine test cannot establish connectivity to all seven zones, nor does it polygonise the 1,200 m² mobility allocation, parking, turning heads, fire access or the 1,640.6 m² green buffer. The zone arrangement still needs redesign and a full route-network polygon/graph validation before Batch 06 can be considered complete.
