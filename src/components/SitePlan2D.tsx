@@ -85,8 +85,11 @@ export default function SitePlan2D() {
       <rect x={toX(62.1)} y={toY(40.7)} width={10.8/SIDE*720} height={7.8/SIDE*720} fill="#d0bd96" fillOpacity=".9" stroke="#52695b" strokeWidth="1.5" strokeDasharray="4 3"/>
       <text x={toX(67.5)} y={toY(36.8)} textAnchor="middle" className="plan2d-dims">RAISED HEN HOUSE</text>
       <rect x={toX(parking.x)} y={toY(parking.y+parking.h)} width={parking.w/SIDE*720} height={parking.h/SIDE*720} fill="#c4bca7" stroke="#665f50" strokeWidth="1.8"/>
-      <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)-5} textAnchor="middle" className="plan2d-label">ARRIVAL</text>
-      <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)+12} textAnchor="middle" className="plan2d-dims">15 × 15.69 m</text>
+      <line x1={toX(3)} y1={toY(102.184)} x2={toX(18)} y2={toY(102.184)} stroke="#665f50" strokeWidth="1.2"/>
+      {[5.5,8,10.5,13,15.5].map(x => <line key={x} x1={toX(x)} y1={toY(102.184)} x2={toX(x)} y2={toY(107.184)} stroke="#665f50" strokeWidth="1.2"/>)}
+      <text x={toX(10.5)} y={toY(104.684)} textAnchor="middle" className="plan2d-dims">6 × 2.5 × 5 m stalls</text>
+      <text x={toX(10.5)} y={toY(99.184)} textAnchor="middle" className="plan2d-label">6 m MANOEUVRING AISLE</text>
+      <text x={toX(10.5)} y={toY(93.8)} textAnchor="middle" className="plan2d-dims">4.69 m landscape margin</text>
       {roadRects.map((r, i) => <rect key={i} x={toX(r.x)} y={toY(r.y+r.h)} width={r.w/SIDE*720} height={r.h/SIDE*720}
         fill="#4d91a6" stroke="#245f75" strokeWidth="1.5"/>)}
       <text x={toX(1.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(1.5)} ${toY(55)})`}>3 m WEST LANE</text>
