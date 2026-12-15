@@ -28,14 +28,18 @@ export function getZoneRect(id: ZoneId) {
 }
 
 /** Convert the canonical local rectangle centre to centred Three.js X/Z. */
-export function getSceneZoneCenter(id: ZoneId): [number, number, number] {
-  const zone = getZoneRect(id)
+export function getSceneRectCenter(rect: {x:number;y:number;width:number;depth:number}): [number, number, number] {
   const half = SITE_GEOMETRY.sideM / 2
   return [
-    SITE_GEOMETRY.clearanceM + zone.x + zone.width / 2 - half,
+    SITE_GEOMETRY.clearanceM + rect.x + rect.width / 2 - half,
     0,
-    half - (SITE_GEOMETRY.clearanceM + zone.y + zone.depth / 2),
+    half - (SITE_GEOMETRY.clearanceM + rect.y + rect.depth / 2),
   ]
+}
+
+export function getSceneZoneCenter(id: ZoneId): [number, number, number] {
+  const zone = getZoneRect(id)
+  return getSceneRectCenter({x:zone.x,y:zone.y,width:zone.width,depth:zone.depth})
 }
 
 export function rectangleGap(
