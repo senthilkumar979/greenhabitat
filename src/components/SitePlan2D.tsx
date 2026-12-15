@@ -303,7 +303,7 @@ export default function SitePlan2D() {
         <strong>Batch 18 · organic fertiliser inventory and nutrient reuse.</strong>
         <b>{nutrientReuseAudit.status === 'incomplete' ? 'PRODUCT LAB DATA REQUIRED' : nutrientReuseAudit.status === 'invalid' ? 'INVALID INPUTS' : nutrientReuseAudit.status === 'attention' ? 'LAND-APPLICATION CONTROLS NEED ATTENTION' : 'NUTRIENT INVENTORY AVAILABLE'}.</b>
         {nutrientReuseAudit.status === 'incomplete'
-          ? ` ${nutrientReuseAudit.missing.length} of 8 product laboratory, mass, destination-area and approval fields are unset.`
+          ? ` ${nutrientReuseAudit.missing.length} of 9 product laboratory, mass-basis, destination-area and approval fields are unset.`
           : nutrientReuseAudit.status === 'invalid'
             ? ` ${nutrientReuseAudit.invalid.join(' ')}`
             : ` Tested nutrient inventory: N ${nutrientReuseAudit.nutrientInventoryKg!.nitrogen.toFixed(2)} kg, P ${nutrientReuseAudit.nutrientInventoryKg!.phosphorus.toFixed(2)} kg, K ${nutrientReuseAudit.nutrientInventoryKg!.potassium.toFixed(2)} kg. Inventory per entered destination area: N ${nutrientReuseAudit.nutrientLoadingKgPerHa!.nitrogen.toFixed(2)}, P ${nutrientReuseAudit.nutrientLoadingKgPerHa!.phosphorus.toFixed(2)}, K ${nutrientReuseAudit.nutrientLoadingKgPerHa!.potassium.toFixed(2)} kg/ha.`}

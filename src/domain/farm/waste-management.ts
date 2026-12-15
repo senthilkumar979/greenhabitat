@@ -75,9 +75,11 @@ export function auditWasteStreams(inputs: Record<WasteStreamId, WasteStreamInput
   for (const stream of WASTE_STREAMS) {
     const value = inputs[stream.id]
     const prefix = stream.label + ': '
+    if (value.wetMassKgPerDay !== null && !Number.isFinite(value.wetMassKgPerDay)) invalid.push(prefix + 'wet mass must be finite.')
     if (value.wetMassKgPerDay !== null && value.wetMassKgPerDay < 0) invalid.push(prefix + 'wet mass cannot be negative.')
     for (const key of ['totalSolidsPercent', 'volatileSolidsPercentOfTotalSolids', 'collectionEfficiencyPercent', 'contaminationPercent'] as const) {
       const n = value[key]
+      if (n !== null && !Number.isFinite(n)) invalid.push(prefix + key + ' must be finite.')
       if (n !== null && (n < 0 || n > 100)) invalid.push(prefix + key + ' must be between 0 and 100%.')
     }
     if (value.volatileSolidsPercentOfTotalSolids !== null && value.totalSolidsPercent !== null &&
@@ -138,6 +140,9 @@ export function auditCompostBatch(inputs: CompostBatchInputs = COMPOST_BATCH_INP
   const missing = (Object.keys(inputs) as Array<keyof CompostBatchInputs>).filter(key => inputs[key] === null)
   const invalid: string[] = []
   const issues: string[] = []
+  for (const key of ['feedstockMassKg', 'measuredFinishedCompostMassKg', 'initialMoisturePercent', 'finishedMoisturePercent', 'maturationDays'] as const) {
+    if (inputs[key] !== null && !Number.isFinite(inputs[key])) invalid.push(key + ' must be finite.')
+  }
   if (inputs.feedstockMassKg !== null && inputs.feedstockMassKg <= 0) invalid.push('Compost feedstock mass must be greater than zero.')
   if (inputs.measuredFinishedCompostMassKg !== null && inputs.measuredFinishedCompostMassKg < 0) invalid.push('Finished compost mass cannot be negative.')
   if (inputs.feedstockMassKg !== null && inputs.measuredFinishedCompostMassKg !== null &&
@@ -185,6 +190,9 @@ export function auditBiogas(inputs: BiogasInputs = BIOGAS_INPUTS) {
   const missing = (Object.keys(inputs) as Array<keyof BiogasInputs>).filter(key => inputs[key] === null)
   const invalid: string[] = []
   const issues: string[] = []
+  for (const key of ['dailyFeedstockMassKg', 'totalSolidsPercent', 'volatileSolidsPercentOfTotalSolids', 'measuredMethanePotentialNm3PerKgVolatileSolids', 'gasCaptureEfficiencyPercent'] as const) {
+    if (inputs[key] !== null && !Number.isFinite(inputs[key])) invalid.push(key + ' must be finite.')
+  }
   if (inputs.dailyFeedstockMassKg !== null && inputs.dailyFeedstockMassKg < 0) invalid.push('Daily feedstock mass cannot be negative.')
   for (const key of ['totalSolidsPercent', 'volatileSolidsPercentOfTotalSolids', 'gasCaptureEfficiencyPercent'] as const) {
     const n = inputs[key]
@@ -211,6 +219,7 @@ export type NutrientReuseInputs = {
   phosphorusPercent: number | null
   potassiumPercent: number | null
   laboratoryReportConfirmed: boolean | null
+  nutrientBasisStandardisedConfirmed: boolean | null
   destinationAreaHa: number | null
   nutrientManagementPlanConfirmed: boolean | null
   landApplicationApprovalConfirmed: boolean | null
@@ -222,6 +231,7 @@ export const NUTRIENT_REUSE_INPUTS: NutrientReuseInputs = {
   phosphorusPercent: null,
   potassiumPercent: null,
   laboratoryReportConfirmed: null,
+  nutrientBasisStandardisedConfirmed: null,
   destinationAreaHa: null,
   nutrientManagementPlanConfirmed: null,
   landApplicationApprovalConfirmed: null,
@@ -231,6 +241,9 @@ export function auditNutrientReuse(inputs: NutrientReuseInputs = NUTRIENT_REUSE_
   const missing = (Object.keys(inputs) as Array<keyof NutrientReuseInputs>).filter(key => inputs[key] === null)
   const invalid: string[] = []
   const issues: string[] = []
+  for (const key of ['testedProductMassKg', 'nitrogenPercent', 'phosphorusPercent', 'potassiumPercent', 'destinationAreaHa'] as const) {
+    if (inputs[key] !== null && !Number.isFinite(inputs[key])) invalid.push(key + ' must be finite.')
+  }
   if (inputs.testedProductMassKg !== null && inputs.testedProductMassKg < 0) invalid.push('Tested product mass cannot be negative.')
   for (const key of ['nitrogenPercent', 'phosphorusPercent', 'potassiumPercent'] as const) {
     const n = inputs[key]
@@ -238,6 +251,7 @@ export function auditNutrientReuse(inputs: NutrientReuseInputs = NUTRIENT_REUSE_
   }
   if (inputs.destinationAreaHa !== null && inputs.destinationAreaHa <= 0) invalid.push('Destination area must be greater than zero.')
   if (inputs.laboratoryReportConfirmed === false) issues.push('Nutrient laboratory report is not confirmed.')
+  if (inputs.nutrientBasisStandardisedConfirmed === false) issues.push('N/P/K results have not been standardised to elemental N/P/K and the same mass basis as the product mass.')
   if (inputs.nutrientManagementPlanConfirmed === false) issues.push('A crop/soil nutrient management plan is not confirmed.')
   if (inputs.landApplicationApprovalConfirmed === false) issues.push('Land-application approval is not confirmed.')
   if (missing.length) return { status: 'incomplete' as const, missing, invalid, issues, nutrientInventoryKg: null, nutrientLoadingKgPerHa: null }
@@ -273,7 +287,9 @@ export const DISPOSAL_RECORD_INPUTS: DisposalRecordInputs = {
 
 export function auditDisposalRecord(inputs: DisposalRecordInputs = DISPOSAL_RECORD_INPUTS) {
   const missing = (Object.keys(inputs) as Array<keyof DisposalRecordInputs>).filter(key => inputs[key] === null || inputs[key] === '')
-  const invalid = inputs.disposedMassKgPerMonth !== null && inputs.disposedMassKgPerMonth < 0
+  const invalid = inputs.disposedMassKgPerMonth !== null && !Number.isFinite(inputs.disposedMassKgPerMonth)
+    ? ['Disposed mass must be finite.']
+    : inputs.disposedMassKgPerMonth !== null && inputs.disposedMassKgPerMonth < 0
     ? ['Disposed mass cannot be negative.'] : []
   const issues: string[] = []
   if (inputs.facilityAuthorisationConfirmed === false) issues.push('Receiving-facility authorisation is not confirmed.')

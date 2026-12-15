@@ -440,7 +440,7 @@ This is not a digester sizing, gas-holder, CHP, energy-yield, emissions, financi
 
 ### Nutrient inventory and reuse
 
-The nutrient ledger records tested product mass, laboratory N/P/K percentages, destination area, nutrient-management-plan confirmation and land-application approval. All eight inputs default to `null`. It computes nutrient inventory and a simple inventory-per-entered-area ratio only; it does not prescribe application rates. Soil tests, crop demand, nutrient availability, product contaminants, groundwater protection, seasonal restrictions and applicable permissions must be assessed before land application.
+The nutrient ledger records tested product mass, laboratory N/P/K percentages, confirmation of a consistent elemental nutrient and product-mass basis, destination area, nutrient-management-plan confirmation and land-application approval. All nine inputs default to `null`, including explicit confirmation that the laboratory concentrations are standardised to elemental N/P/K on the same mass basis as the recorded product mass. It computes nutrient inventory and a simple inventory-per-entered-area ratio only; it does not prescribe application rates. Soil tests, crop demand, nutrient availability, product contaminants, groundwater protection, seasonal restrictions and applicable permissions must be assessed before land application.
 
 ### Disposal and transfer evidence
 
