@@ -72,15 +72,18 @@ Design intent:
 
 ### Courtyard auditorium — preliminary spatial arrangement
 
-The 18 m diameter open courtyard has a gross circular area of approximately **254.47 m²**. The current 2D and 3D concept now shows:
-- Three curved/concentric seating tiers within the courtyard.
-- A preliminary 9.0 × 2.6 m presentation platform on the south side.
-- A central open area retained between the seating and stage.
+The 18 m diameter open courtyard has a gross circular area of approximately **254.47 m²**. The refined 2D and 3D concept now shows:
+- Three curved audience tiers arranged on the north side of the courtyard.
+- A **9.0 × 2.6 m** presentation platform on the south side (23.4 m²).
+- A conceptual **1.5 m clear east-side access route**, positioned outside the outer seating tier.
+- A nominal **3.0 × 2.0 m level viewing bay** near the centre for wheelchair users and companions.
 - The surrounding 36 m diameter building ring remains unchanged.
 
-The stage footprint is approximately **23.4 m²**. This is a spatial concept only: the curved seat bands are not a detailed seat count or construction-ready tier design. No audience capacity is assigned. The usable audience area must account for clear aisles, accessible seating and routes, stage access, exit/dispersal paths, handrails/edge protection where needed, drainage, shade/rain strategy, lighting, power and acoustics.
+These dimensions are schematic planning allowances, not a claim of code compliance. The tier bands are not actual seat rows: no seat count, tier rise, tread depth, guardrail, handrail or structural detail is assigned. The level viewing bay and route need to connect to an accessible building entrance and an accessible toilet without steps or obstructed doorways. Verify turning spaces, gradients, crossfalls, surface firmness, door clear widths and accessible evacuation with the local architect and accessibility specialist.
 
-The courtyard is an outdoor gathering space, not additional indoor classroom or conference floor area. The authority and fire-safety professional must assess event occupancy and safe dispersal, including concurrent use of the classrooms and ODC. Do not infer a 50-person exemption merely because the auditorium is open to the sky.
+The stage is a conceptual platform, not a detailed performance structure. Its approach, ramp/step arrangement, backstage access, power and lighting need design. The courtyard must retain safe exit/dispersal routes independent of the seating layout. Add weather protection and shade without enclosing the courtyard; coordinate roof runoff and surface falls so water does not pond in the accessible route or discharge toward the building.
+
+No audience capacity is assigned. The usable audience area must account for clear aisles, accessible seating and routes, stage access, exit/dispersal paths, edge protection, drainage, shade/rain strategy, lighting, power and acoustics. The courtyard is an outdoor gathering space, not additional indoor classroom or conference floor area. The authority and fire-safety professional must assess event occupancy and safe dispersal, including concurrent use of the classrooms and ODC. Do not infer a 50-person exemption merely because the auditorium is open to the sky.
 
 ### Effect on the occupant-load assessment
 
