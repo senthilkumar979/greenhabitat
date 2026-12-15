@@ -6,7 +6,8 @@ import * as THREE from 'three'
 import type {ZoneId} from '../data'
 import {SITE} from '../data'
 import {getSceneRectCenter,getSceneZoneCenter,getZoneRect} from '../domain/site/site.geometry'
-import {CIRCULATION_CANDIDATE} from '../domain/site/site.circulation'\nimport {getOperationalBuffers,getOperationalSubzones} from '../domain/site/site.operations'
+import {CIRCULATION_CANDIDATE} from '../domain/site/site.circulation'
+import {getOperationalBuffers,getOperationalSubzones} from '../domain/site/site.operations'
 
 type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk'}
 type SceneRect={x:number;y:number;width:number;depth:number}
@@ -67,7 +68,8 @@ function OperationalTiles({zoneId}:{zoneId:'livestock'|'poultry'|'cultivation'})
     })}
   </group>
 }
-\nfunction Campus({active}:{active:boolean}) {
+
+function Campus({active}:{active:boolean}) {
   const zone=getZoneRect('campus')
   return <group position={getSceneZoneCenter('campus')}>
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#c9c0ad" active={active}/>
@@ -106,7 +108,8 @@ function Poultry({active}:{active:boolean}) {
       <mesh position={[x,.85,z]}><boxGeometry args={[8.5,1.45,7.5]}/><meshStandardMaterial color="#e1e2d0" wireframe transparent opacity={.32}/></mesh>
       <Label>{'PADDOCK '+(i+1)}</Label>
     </group>)}
-    <OperationalTiles zoneId="poultry"/>\n    <Label active={active}>50 HENS · ROTATIONAL GRAZING</Label>
+    <OperationalTiles zoneId="poultry"/>
+    <Label active={active}>50 HENS · ROTATIONAL GRAZING</Label>
   </group>
 }
 function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) {
@@ -158,7 +161,8 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
         <Barn x={-13} z={-3} w={13} d={10}/>
         <Barn x={3} z={-3} w={9} d={8} color="#c4b391"/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
-        <OperationalTiles zoneId="livestock"/>\n        <Label active={livestockActive}>3 COWS + 15 GOATS · CAPACITY REVIEW</Label>
+        <OperationalTiles zoneId="livestock"/>
+        <Label active={livestockActive}>3 COWS + 15 GOATS · CAPACITY REVIEW</Label>
       </group>
     </SceneZone>
 
@@ -167,7 +171,8 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
         {Array.from({length:6},(_,i)=><mesh key={i} position={[0,.14,(i-2.5)*3.7]}><boxGeometry args={[45,.18,1.7]}/><meshStandardMaterial color={i%2?'#789b5c':'#b4ad70'}/></mesh>)}
         {Array.from({length:12},(_,i)=><Tree key={i} position={[-20+(i%6)*8,.2,-8+Math.floor(i/6)*15]} scale={.3}/>)}
-        <OperationalTiles zoneId="cultivation"/>\n        <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
+        <OperationalTiles zoneId="cultivation"/>
+        <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
       </group>
     </SceneZone>
 

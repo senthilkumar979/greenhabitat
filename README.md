@@ -293,3 +293,24 @@ The 2 m value is a configurable software assumption, not a statutory setback, ve
 The model checks that all operational rectangles remain within their parent zone envelopes and that the operational subzones do not overlap one another. It does not certify livestock capacity, poultry stocking density, paddock recovery periods, quarantine protocols, crop yields, irrigation, manure treatment, environmental approvals or building clearances. The cultivation allocation remains subject to a proper crop and ration plan.
 
 **Batch 13 status:** the operational subzone geometry is shared by the 2D and 3D views. Provisional buffer area is quantified and labelled. Site-specific operational and regulatory validation remains outstanding.
+
+
+## Batch 14 — water-demand model and operating-data readiness
+
+Batch 14 adds `src/domain/farm/water-demand.ts`, a parameterised daily water-demand calculator for the illustrative herd and farm systems. It separates cattle, goat and hen drinking demand, aquaculture make-up water, irrigation and cleaning. It can calculate daily demand and a storage-autonomy volume only when all seven required inputs are supplied and valid.
+
+All seven inputs are intentionally `null` by default. The project does not yet have measured animal water use, aquaculture make-up losses, crop water requirements, cleaning protocols or a water-supply reliability assessment. Consequently, the current user interface correctly reports that demand and storage sizing are not calculable; it does not invent a litres-per-head value or a tank size.
+
+### Inputs required before calculation
+
+- Cattle drinking rate (L/head/day), confirmed for the actual breed, liveweight, lactation and season.
+- Goat drinking rate (L/head/day), confirmed for the actual herd and feed conditions.
+- Hen drinking rate (L/hen/day), confirmed for bird type, age, housing and hot-weather conditions.
+- Aquaculture make-up water (L/day), derived from pond volume, evaporation, seepage, exchange and filtration/backwash.
+- Irrigation demand (L/day), derived from crop calendar, area, soil, irrigation method and seasonal evapotranspiration.
+- Cleaning and washdown demand (L/day), derived from the actual cleaning protocol.
+- Storage autonomy (days), selected after assessing supply reliability, outages, tanker access and separate fire-water requirements.
+
+The model is an operating-demand calculator, not a water-source feasibility study. It does not yet model borewell yield, rainwater harvesting, storage recovery, peak-hour flow, water treatment, wastewater, stormwater, fire reserve or drought scenarios. Potable, livestock, irrigation and aquaculture water-quality specifications must be handled separately.
+
+**Batch 14 status:** the calculation path and input validation are implemented. No water-demand figure or tank capacity is claimed until project-specific inputs are provided.

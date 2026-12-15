@@ -1,13 +1,19 @@
 import { zones } from '../data'
 import { SITE_GEOMETRY, auditSiteGeometry, auditZoneAdjacencies } from '../domain/site/site.geometry'
 import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.circulation'
-import { auditFarmCapacity } from '../domain/farm/capacity'\nimport { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
+import { auditFarmCapacity } from '../domain/farm/capacity'
+import { calculateDailyWaterDemand } from '../domain/farm/water-demand'
+import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
 const SIDE = SITE_GEOMETRY.sideM
 const CLEAR = SITE_GEOMETRY.clearanceM
 const INNER = SITE_GEOMETRY.interiorSideM
 const geometryAudit = auditSiteGeometry()
-const circulationAudit = auditCirculation()\nconst zoneAdjacencies = auditZoneAdjacencies()\nconst operationalAudit = auditOperationalLayout()
+const circulationAudit = auditCirculation()
+const zoneAdjacencies = auditZoneAdjacencies()
+const operationalAudit = auditOperationalLayout()
+const farmCapacityAudit = auditFarmCapacity()
+const waterDemandAudit = calculateDailyWaterDemand()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -199,6 +205,15 @@ export default function SitePlan2D() {
         Geometry checks: {operationalAudit.boundsPass ? 'all subzones/buffers inside parent envelopes' : 'OUT OF BOUNDS'},
         {operationalAudit.subzonesDoNotOverlap ? ' no subzone overlaps' : ' SUBZONE OVERLAPS DETECTED'}.
         The 2 m width is a configurable modelling assumption, not a statutory or veterinary standard.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 14 · water demand and storage sizing.</strong>
+        <b>{waterDemandAudit.status === 'calculated' ? 'CALCULATED' : 'NOT CALCULABLE — INPUTS REQUIRED'}.</b>
+        {waterDemandAudit.status === 'incomplete'
+          ? ` ${waterDemandAudit.missing.length} of 7 operating inputs are unset. No daily demand or storage volume is published until measured/design inputs are supplied.`
+          : ` Daily demand: ${waterDemandAudit.dailyLitres!.toFixed(0)} L/day. Indicative storage for the configured autonomy: ${waterDemandAudit.storageVolumeM3!.toFixed(2)} m³.`}
+        Required inputs: cattle, goat and hen drinking rates; aquaculture make-up water; irrigation demand; cleaning demand; and storage reserve days.
+        Separate potable, animal, irrigation and process-water quality requirements, peak-day demand, fire reserve, source yield and drought reliability still require design review.
       </div>
       <div className="plan2d-audit-foot">
         The candidate reduces the original 9,300 m² zone allocation to approximately 6,861.4 m².
