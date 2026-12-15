@@ -178,3 +178,25 @@ The campus diagram has been reordered clockwise from the south main entrance to 
 6. Manager office.
 
 The diagram marks conceptual door openings from each room bay into the inner circulation ring, retains a north secondary entry/exit and south main entry, and places a provisional WC block on the east side of the inner band. These are adjacency and access-intent markers only. They do not prove compliant exit separation, door clear width, accessible turning, WC fixture provision, fire compartmentation, travel distance or occupant capacity. The 2.9 m circulation band is a geometric allowance; its clear usable width after columns, doors, wall finishes and services is not yet established.
+
+
+## Batch 07.2 — furniture test-fit study
+
+The campus-plan view now includes symbolic furniture diagrams for the main functional spaces:
+- Each MentorBridge classroom shows a 20-desk starting arrangement, a teacher position and a central aisle.
+- The ODC shows 25 workstation symbols in a 5 × 5 study; five additional flexible workstations are noted but not placed.
+- The large and small conference rooms show illustrative 12-chair and 8-chair arrangements respectively.
+- Reception, kitchen/dining, manager office, IT/server and storage/support show indicative counter, seating, desk or rack/shelf footprints.
+
+These are **schematic furniture studies only**. They are not dimensioned furniture layouts, do not establish room capacity and do not prove that the furniture fits within the current sector-shaped room bays. In particular, the 20-desk classroom arrangement is not a confirmed 20–25 learner capacity, and the ODC's 25 + 5-flex arrangement is not validated.
+
+The next architectural test must replace the sector-area assumptions with actual internal room geometry and verify:
+1. Internal clear dimensions after external/internal wall thicknesses, columns, shafts and service risers.
+2. Actual furniture footprints, chair pull-back zones, desk-to-desk spacing and accessible work positions.
+3. Continuous accessible routes from room doors to the inner circulation ring, accessible WC and final exits.
+4. Door leaf swings, clear opening widths, turning spaces, pinch points and exit travel distances.
+5. Daylight, ventilation, acoustic separation (especially ODC vs classrooms/conference), electrical/data distribution and HVAC.
+6. Kitchen equipment, food/service workflow, dining circulation, wet-area separation and fire protection.
+7. IT/server cooling, security, electrical isolation and fire protection.
+
+The current ring geometry still has approximately 763.4 m² gross annular area against a 753 m² programme allowance. The approximately 10.4 m² difference is gross geometric headroom only; it is not a validated allowance for walls, columns, shafts or dimensional tolerances. The furniture diagrams must not be used to claim that the current room schedule is feasible until an architect produces a dimensioned room-by-room plan and area schedule.
