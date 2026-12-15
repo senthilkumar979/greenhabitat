@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2, Home, Layers3, Leaf, MapPin, Maximize2, Menu, PawPrint, RotateCcw, Sun, Trees, Users, X, Sprout } from 'lucide-react'
 import SiteScene from './components/SiteScene'
 import SitePlan2D from './components/SitePlan2D'
+import OperationsLedger from './components/OperationsLedger'
 import { metrics, zones, initialScenario, type ZoneId } from './data'
 
 type View = 'drone' | 'top' | 'walk' | 'plan'
@@ -21,7 +22,7 @@ export default function App() {
     <header className="topbar">
       <div className="brand"><div className="brand-mark"><Leaf size={19}/></div><div><div className="brand-name">greenhabitat<span>.</span></div><div className="brand-sub">LIVING CAMPUS · DIGITAL TWIN</div></div></div>
       <div className="topbar-center"><span className="live-dot"/> CONCEPT ENVIRONMENT <span className="top-divider"/> DINDIGUL, TAMIL NADU</div>
-      <div className="topbar-actions"><span className="version-tag">BATCH 20 · HOURLY ENERGY DISPATCH</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
+      <div className="topbar-actions"><span className="version-tag">BATCH 21 · FARM OPERATIONS LOG</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
     </header>
     <section className="workspace">
       <aside className="left-rail">
@@ -45,6 +46,7 @@ export default function App() {
           </>}
         </div>
         <div className="metrics-grid">{metrics.map((m, i) => <div className="metric-card" key={m.label}><div className="metric-top"><span>{m.label}</span>{i === 0 ? <MapPin size={16}/> : i === 1 ? <Fish size={16}/> : i === 2 ? <PawPrint size={16}/> : <Users size={16}/>}</div><div className="metric-value">{m.value}</div><div className="metric-note">{m.note}</div></div>)}</div>
+        <OperationsLedger/>
         <div className="bottom-note"><span><Activity size={14}/> CONCEPT MODEL</span><span>Road access and buffer geometry remain under feasibility review; this plan is not construction-ready.</span></div>
       </section>
       {panel && <aside className="detail-panel">
@@ -55,6 +57,6 @@ export default function App() {
         <div className="panel-footer"><Droplets size={15}/><span>Planning model only. No live water, feed, energy, production or financial simulation is connected.</span></div>
       </aside>}
     </section>
-    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 20 HOURLY ENERGY DISPATCH</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
+    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 21 FARM OPERATIONS LOG</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
   </main>
 }
