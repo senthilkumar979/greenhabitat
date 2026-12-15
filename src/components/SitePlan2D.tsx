@@ -139,24 +139,24 @@ export default function SitePlan2D() {
         unallocated area, not a single surveyed or polygonised landscape parcel.
       </div>
       <div className="plan2d-warning">
-        <strong>Feed self-sufficiency: {farmCapacityAudit.feedSelfSufficiencyUnderBaseline ? 'SCREENING TARGET MET' : 'NOT MET'}.</strong>
+        <strong>Roughage DM proxy: {farmCapacityAudit.roughageProxyCoversAllowanceUnderBaseline ? 'SCREENING TARGET MET' : 'NOT MET'}.</strong>
         The illustrative herd ({farmCapacityAudit.herd.cows} cows and {farmCapacityAudit.herd.adultGoats} adult goats)
         requires approximately {farmCapacityAudit.annualDryFodderDemandTonnes.min.toFixed(1)}–{farmCapacityAudit.annualDryFodderDemandTonnes.max.toFixed(1)}
         tonnes of dry fodder annually under the cited screening allowances. The {farmCapacityAudit.cultivationAreaM2.toFixed(0)} m²
         cultivation envelope produces approximately {farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.max.toFixed(2)}
         tonnes of gross fodder-maize dry matter in the {farmCapacityAudit.baselineHarvestsPerYear}-harvest scenario.
         Estimated coverage: {(farmCapacityAudit.baselineCoverage.min*100).toFixed(0)}–{(farmCapacityAudit.baselineCoverage.max*100).toFixed(0)}%.
-        Gross annual shortfall: {farmCapacityAudit.baselineGrossDeficitTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDeficitTonnes.max.toFixed(2)} tonnes of dry matter.
-        This is a screening comparison, not a balanced ration or guaranteed crop forecast.
+        Gross DM proxy gap: {farmCapacityAudit.baselineGrossDeficitTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDeficitTonnes.max.toFixed(2)} tonnes of dry matter.
+        This ratio is a screening proxy, not a one-to-one ration comparison or guaranteed crop forecast.
         The model estimates {farmCapacityAudit.requiredCultivationAreaHa.min.toFixed(2)}–{farmCapacityAudit.requiredCultivationAreaHa.max.toFixed(2)}
         hectares to cover that dry-fodder allowance at the same yield and harvest assumptions.
       </div>
       <div className="plan2d-warning plan2d-neutral">
-        <strong>Feed-yield sensitivity:</strong>
+        <strong>DM proxy sensitivity:</strong>
         {farmCapacityAudit.harvestScenarios.map(scenario => (
           <span key={scenario.harvestsPerYear}> {scenario.harvestsPerYear} crop cycle(s): {scenario.grossSupplyTonnes.min.toFixed(2)}–{scenario.grossSupplyTonnes.max.toFixed(2)} t gross dry matter ({(scenario.coverage.min*100).toFixed(0)}–{(scenario.coverage.max*100).toFixed(0)}% demand coverage); </span>
         ))}
-        No harvest losses, storage losses, crop failures or irrigation constraints are included.
+        This proxy is not a balanced ration. No harvest losses, storage losses, crop failures or irrigation constraints are included.
         The pond scenario is {farmCapacityAudit.herd.fish} fish in {farmCapacityAudit.pondAreaM2.toFixed(0)} m²
         ({farmCapacityAudit.fishStockingPerHa.toFixed(0)} fish/ha); species, depth, aeration and water quality remain unresolved.
       </div>

@@ -229,7 +229,7 @@ TNAU's fodder-production reference lists 10–15 tonnes/ha dry-matter yield for 
 
 At two harvests, the calculated gross dry-matter supply is approximately 2.50–3.75 tonnes/year. This is not sufficient to cover the illustrative herd's dry-fodder allowance. The model therefore reports a deficit and estimates the land area required under the same yield and harvest assumptions.
 
-The supply calculation is deliberately optimistic: it excludes harvest, handling and storage losses, crop failure, irrigation constraints, rotation, soil suitability and competing cultivation uses. The displayed comparison is not a ration formulation and must be reviewed by a local livestock nutritionist / veterinarian and agronomist.
+The supply calculation is deliberately optimistic: it excludes harvest, handling and storage losses, crop failure, irrigation constraints, rotation, soil suitability and competing cultivation uses. More importantly, dry-fodder allowance and fodder-maize dry matter are not nutritionally interchangeable one-for-one. Treat the calculated coverage and gap as a roughage screening proxy only, not a true feed deficit or self-sufficiency result. A balanced ration must be reviewed by a local livestock nutritionist / veterinarian and agronomist.
 
 ### Aquaculture indicator
 
@@ -262,12 +262,17 @@ This is a contact audit, not a finding that each interface is unsafe or unlawful
 
 ## Batch 11 — make the fodder deficit explicit
 
-The 2D farm-capacity panel now reports the baseline gross dry-matter shortfall and the estimated demand-coverage range for each one-, two- and three-harvest scenario. This avoids presenting crop output without showing the corresponding demand gap.
+The 2D farm-capacity panel now reports the baseline gross dry-matter proxy gap and the estimated proxy-coverage range for each one-, two- and three-harvest scenario. This avoids presenting crop output without showing the corresponding comparison.
 
 For the current 1,248.9 m² cultivation envelope, 3 cows and 15 adult goats:
 - Annual dry-fodder allowance: approximately 10.95–15.88 t.
 - Two-harvest gross dry-matter supply: approximately 2.50–3.75 t.
-- Two-harvest gross shortfall: approximately 7.20–13.38 t.
+- Two-harvest gross dry-matter proxy gap: approximately 7.20–13.38 t.
 - Three-harvest scenario still does not reach full coverage under the same yield assumptions.
 
 These are deliberately gross screening figures. The comparison does not account for dry-matter digestibility, species-specific ration balance, harvest/storage losses, crop cycles actually achievable at the site, or alternative feed sources.
+
+
+### Batch 12 — terminology correction
+
+The capacity model and 2D labels now explicitly call the comparison a **roughage dry-matter proxy**. The cited dry-fodder allowance and fodder-maize dry-matter yield are not nutritionally interchangeable one-for-one. The calculated percentage and gap are therefore screening indicators, not a true ration deficit, feed self-sufficiency result or procurement quantity. The model field names and UI copy have been updated to avoid implying otherwise.

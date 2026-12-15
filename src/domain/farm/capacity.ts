@@ -78,7 +78,7 @@ export function auditFarmCapacity() {
       harvestsPerYear,
       grossSupplyTonnes,
       coverage,
-      grossDeficitTonnes: {
+      proxyGapTonnes: {
         min: Math.max(0, annualDryFodderDemandTonnes.min - grossSupplyTonnes.max),
         max: Math.max(0, annualDryFodderDemandTonnes.max - grossSupplyTonnes.min),
       },
@@ -108,11 +108,11 @@ export function auditFarmCapacity() {
     baselineHarvestsPerYear,
     baselineGrossDryMatterSupplyTonnes: baseline.grossSupplyTonnes,
     baselineCoverage: baseline.coverage,
-    baselineGrossDeficitTonnes: baseline.grossDeficitTonnes,
+    baselineProxyGapTonnes: baseline.proxyGapTonnes,
     requiredCultivationAreaHa,
     harvestScenarios,
     pondAreaM2,
     fishStockingPerHa: initialScenario.fish / pondAreaM2 * SQM_PER_HECTARE,
-    feedSelfSufficiencyUnderBaseline: baseline.coverage.min >= 1,
+    roughageProxyCoversAllowanceUnderBaseline: baseline.coverage.min >= 1,
   }
 }
