@@ -121,3 +121,16 @@ The canonical model retains the existing seven zone dimensions and placements fo
 - Verify that the 2D and 3D renderings remain aligned after zone movement and dimension changes.
 
 This batch is a software geometry correction, not a surveyed or construction-ready site plan. Actual plot dimensions, gate location, road widths, vehicle turning, emergency access, drainage, statutory setbacks, structural requirements and animal-welfare requirements remain subject to local professional and regulatory review.
+
+
+### Batch 07 circulation diagnostics — follow-up
+
+The candidate east-side spine is now represented in `src/domain/site/site.circulation.ts`, rather than being defined only inside the SVG component. The 2D plan and 3D scene render the same road rectangle through the shared site-coordinate transform.
+
+- Candidate road: 3 m × 104.184 m, approximately 312.6 m².
+- Remaining mobility allocation before parking, turning areas and branches: approximately 887.4 m².
+- The model calculates the minimum rectangle-to-road gap for each zone.
+- The candidate remains 3 m wide, below the provisional 5 m screening target.
+- No zone is currently counted as having verified vehicle access from this spine. A road being near a zone is not the same as a connected entrance.
+
+The south gate centre is aligned with the candidate spine. The 3 m clearance band and all road/gate assumptions remain provisional. The next layout iteration must add connected branches and demonstrate access to each zone while remaining within the 1,200 m² mobility allocation.
