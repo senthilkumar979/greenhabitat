@@ -414,3 +414,32 @@ Six streams are explicitly separated: livestock manure / yard washdown, domestic
 The model documents candidate handling routes but does not infer that any stream is safe to discharge or reuse. In particular, it does not permit assumed return of aquaculture discharge to the pond or untreated reuse on edible crops. Design must address screening and solids separation, sludge storage / dewatering, containment, treatment performance, monitoring, safe disposal, stormwater separation and applicable written permissions.
 
 **Batch 17 status:** water-quality, fertigation and wastewater readiness structures are implemented with unset site inputs. No water-quality compliance, treatment sizing, wastewater capacity, discharge approval or reuse permission is claimed. Laboratory analysis, flow measurement, site-specific process design and regulatory review remain prerequisites.
+
+
+## Batch 19 — site energy demand, solar PV and battery screening
+
+Batch 19 adds `src/domain/farm/energy.ts` and an energy-readiness panel to the 2D plan. It creates a separate daily energy ledger for campus / ODC, residence, irrigation pumps, aquaculture aeration, livestock, poultry, utilities and cold storage.
+
+### Energy model
+
+The calculator accepts nullable inputs for each load group, coincident site peak demand, solar PV DC capacity, design-day specific yield, PV performance ratio, inverter AC rating, direct PV self-consumption share, battery usable capacity, planned daily battery delivery, discharge power and window, round-trip efficiency, minimum reserve state of charge, grid import capacity and import/export energy tariffs.
+
+All 23 inputs default to `null`. The calculator withholds results until all values are supplied and validated. It then calculates:
+- Total daily energy demand by load group.
+- Indicative PV design-day energy from DC capacity × specific yield × performance ratio.
+- Direct PV energy allocated to on-site use.
+- Battery delivery and the corresponding charging-energy requirement at the entered round-trip efficiency.
+- Indicative residual grid import and PV export surplus.
+- An indicative daily net energy charge using the entered import and export rates.
+
+The screening checks flag a direct-PV allocation larger than daily demand, battery delivery beyond usable capacity above reserve, discharge-power/window limits, insufficient PV surplus for the assumed battery recharge, and gross coincident peak demand above the entered grid import capacity.
+
+### Explicit assumptions and limitations
+
+No load, tariff, PV yield, PV size, battery size, grid capacity or operating schedule is invented. All site-dependent inputs remain unset until supported by metering, vendor data, utility documentation or a documented engineering design.
+
+This is a daily energy-envelope calculation, not an hourly or 15-minute dispatch simulation. It does not model load coincidence through the day, seasonal generation profiles, shading, roof structural suitability, ground-mount land take, inverter clipping, battery degradation, outage autonomy, generator or biogas generation, demand charges, power factor, phase balance, harmonics, protection coordination, grid export approval or utility connection works. The gross peak-capacity check deliberately does not credit PV or battery peak contribution. The inverter AC rating is recorded for design review; DC/AC ratio is exposed as a reference only and no generic pass/fail threshold is imposed.
+
+PV export surplus is an energy estimate, not proof that export is permitted or that the utility will pay the entered credit. Battery charging is assumed to come from the remaining PV energy; grid charging is not assumed. The calculation does not prove that the daily PV surplus and battery discharge occur at compatible times. Final design requires interval load data, a location- and season-specific PV simulation, roof / structural assessment, vendor datasheets, battery fire-safety review, electrical single-line diagrams, protection studies and written utility interconnection conditions.
+
+**Batch 19 status:** deterministic energy screening and a readiness panel are implemented. Because all 23 inputs default to null, the interface publishes no energy yield, grid import or cost estimate until project-specific inputs are supplied. This is not an electrical design, financial forecast or procurement recommendation.
