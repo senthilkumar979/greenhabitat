@@ -91,6 +91,10 @@ export default function SitePlan2D() {
       <rect x={toX(24.2)} y={toY(26.5)} width={3/SIDE*720} height={2/SIDE*720} rx="1" fill="#d7e5d7" stroke="#47745a" strokeWidth="1.2"/>
       <text x={toX(25.7)} y={toY(27.5)} textAnchor="middle" className="plan2d-dims">LEVEL VIEWING BAY</text>
       <text x={toX(23)} y={toY(33)} textAnchor="middle" className="plan2d-dims">AUDIENCE · THREE CURVED TIERS</text>
+      {/* Segmented peripheral shade canopy over north audience tiers; centre, stage and east route stay open */}
+      <path d={`M ${toX(23-8.55)} ${toY(23)} A ${8.55/SIDE*720} ${8.55/SIDE*720} 0 0 0 ${toX(23+8.55)} ${toY(23)} L ${toX(23+5.0)} ${toY(23)} A ${5/SIDE*720} ${5/SIDE*720} 0 0 1 ${toX(23-5)} ${toY(23)} Z`} fill="#c7d8c5" fillOpacity=".42" stroke="#587a60" strokeWidth="1.5" strokeDasharray="5 3"/>
+      {[15,45,75,105,135,165].map(deg=>{const rad=deg*Math.PI/180;return <circle key={deg} cx={toX(23+8.55*Math.cos(rad))} cy={toY(23+8.55*Math.sin(rad))} r="2.2" fill="#52695b"/>})}
+      <text x={toX(23)} y={toY(39.1)} textAnchor="middle" className="plan2d-dims">PERIPHERAL SHADE CANOPY · OPEN CENTRE</text>
       <rect x={toX(62.1)} y={toY(40.7)} width={10.8/SIDE*720} height={7.8/SIDE*720} fill="#d0bd96" fillOpacity=".9" stroke="#52695b" strokeWidth="1.5" strokeDasharray="4 3"/>
       <text x={toX(67.5)} y={toY(36.8)} textAnchor="middle" className="plan2d-dims">RAISED HEN HOUSE</text>
       <rect x={toX(parking.x)} y={toY(parking.y+parking.h)} width={parking.w/SIDE*720} height={parking.h/SIDE*720} fill="#c4bca7" stroke="#665f50" strokeWidth="1.8"/>
