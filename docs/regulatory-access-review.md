@@ -238,3 +238,55 @@ The room schedule was checked using the functional room-band depth remaining aft
 This test is not a fit plan. It demonstrates that the current room schedule nearly consumes the entire gross functional band. The 7.0 m² residual is not a credible allowance for all partitions and structure. The rectangular-equivalent widths are area/depth metrics; they do not prove that the modules can be placed inside the circular boundary. The inner and outer arcs have different lengths, and a real plan must resolve the resulting tapered residuals, walls, structure, doors, shafts and accessible clearances.
 
 **Design conclusion:** Do not claim that the 753 m² campus programme fits inside the 36 m / 18 m ring. The ring's gross annulus is approximately 763.4 m², but the circulation/toilet allowance consumes approximately 193.4 m², leaving about 570.0 m² gross for functional rooms. The current ten functional rooms total 563 m². This is too tight to call architecturally feasible without a revised room schedule, larger building footprint, or a different circulation/room arrangement. The next iteration must explicitly trade off building diameter, room programme and circulation rather than hide the deficit in unspecified net-to-gross assumptions.
+
+
+## Batch 08 — Option C: circular hub with rectangular wings
+
+The preferred next concept is a hybrid plan: preserve the open central courtyard as the campus identity, but move functional rooms out of the continuous wedge-shaped ring and into four rectangular wings.
+
+### Geometry and programme test
+- Campus allocation remains **40 × 40 m (1,600 m²)** as a bounding envelope for this concept study.
+- Central open courtyard remains **18 m diameter** (approximately 254.5 m² gross).
+- Circular hub outer diameter is reduced to **22 m**, leaving a nominal **2 m annular gallery** between courtyard and hub perimeter.
+- Four cardinal wings are each **20 × 9 m = 180 m² gross**, for **720 m²** combined gross wing area.
+- The four wings are placed north, east, south and west within the 40 × 40 m campus envelope; their outer extents touch the allocation boundary.
+- Circular annulus area: approximately **125.7 m²**.
+- Total schematic gross building footprint (four wings plus circular annulus): approximately **845.7 m²**.
+
+### Nominal room modules
+North / MentorBridge wing:
+- Classroom A: 10 × 6 m = 60 m².
+- Classroom B: 10 × 6 m = 60 m².
+- Remaining wing gross: 60 m² for access, partitions, support and circulation.
+
+East / ODC wing:
+- ODC workspace: 20 × 9 m = 180 m².
+- This is a nominal room envelope; furniture, workstation aisles, team-lead space, meeting pods, accessible clearances, HVAC and IT infrastructure remain to be tested.
+
+South / public and meeting wing:
+- Large conference: 5 × 9 m = 45 m².
+- Reception: 9 × 5 m = 45 m².
+- Small conference: 5 × 5 m = 25 m².
+- Manager office: 6 × 3 m = 18 m².
+- Total named rooms: 133 m²; remaining wing gross: 47 m².
+
+West / service wing:
+- Kitchen and dining: 10 × 6.5 m = 65 m².
+- Storage and support: 10 × 5 m = 50 m².
+- IT/server: 5 × 3 m = 15 m².
+- Total named rooms: 130 m²; remaining wing gross: 50 m².
+
+Named functional rooms total **563 m²**. The four wings provide 720 m² gross, leaving 157 m² gross for internal circulation, partitions, structure and support. The current circulation/toilet allowance is 190 m²; the circular gallery provides only about 125.7 m² gross, so at least another 64.3 m² must be accommodated within the wing balances. This leaves approximately 92.7 m² gross for wall/structure/other deductions across the overall concept. This is a more credible allowance than the former ring plan but is not a verified architectural fit.
+
+### Important geometry caveat
+The four rectangular wing footprints meet the 22 m circular hub tangentially in the schematic. Real connections between straight wings and the circular gallery will create curved residual spaces, local pinch points and junction geometry that must be resolved. The room dimensions are nominal planning rectangles, not measured clear internal dimensions. The wings reach the edge of the 40 × 40 m campus allocation; any required external setback, emergency access, landscape buffer or additional junction area may require borrowing land from the adjacent green-buffer allocation or revising the campus zone. The 3 m site access concept and statutory access questions remain separate and unresolved.
+
+### Open design checks
+- Detailed junction plan between hub and four wings, including doors, vestibules and corridor widths.
+- Accessible route continuity, accessible WC, toilet fixture count, plumbing and service risers.
+- Fire compartments, occupant loads, exit numbers/widths, travel distances and dispersal from the open courtyard.
+- Concurrent use scenario of 70–80 people plus visitors and event attendance.
+- ODC acoustic separation, access control, cooling and IT/server requirements.
+- Kitchen extraction, food storage, deliveries and waste handling.
+- Daylight, ventilation, shading, structure, roof drainage and local climate response.
+- Site boundary, setbacks and local planning approval.
