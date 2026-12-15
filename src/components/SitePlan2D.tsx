@@ -1,20 +1,23 @@
 import { zones } from '../data'
 import { SITE_GEOMETRY, auditSiteGeometry } from '../domain/site/site.geometry'
+import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.circulation'
 
 const SIDE = SITE_GEOMETRY.sideM
 const CLEAR = SITE_GEOMETRY.clearanceM
 const INNER = SITE_GEOMETRY.interiorSideM
 const geometryAudit = auditSiteGeometry()
+const circulationAudit = auditCirculation()
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
   label: z.label, dims: `${z.width} × ${z.depth} m`,
 }))
 // Batch 06: test a 3 m eastern access spine inside the provisional clearance envelope.
 // This is a corridor candidate only; it does not claim that every zone is connected.
-const ROAD_WIDTH = 3
-const SPINE_X = SIDE - CLEAR - ROAD_WIDTH
-const GATE_X = SPINE_X + ROAD_WIDTH / 2
-const spine = { x: SPINE_X, y: CLEAR, w: ROAD_WIDTH, h: INNER }
+const candidateRoad = CIRCULATION_CANDIDATE.roads[0]
+const ROAD_WIDTH = candidateRoad.width
+const SPINE_X = CLEAR + candidateRoad.x
+const GATE_X = CLEAR + CIRCULATION_CANDIDATE.gate.centreXM
+const spine = { x: SPINE_X, y: CLEAR + candidateRoad.y, w: candidateRoad.width, h: candidateRoad.depth }
 const absoluteZones = zones2d.map(z => ({...z, x: z.x + CLEAR, y: z.y + CLEAR}))
 const intersectionArea = (a: {x:number;y:number;w:number;h:number}, b: {x:number;y:number;w:number;h:number}) =>
   Math.max(0, Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)) *
@@ -88,9 +91,10 @@ export default function SitePlan2D() {
         <div><b>{spineArea.toFixed(1)} m²</b><small>3 m east-side spine area</small></div>
         <div><b>{(1200-spineArea).toFixed(1)} m²</b><small>Mobility budget remaining</small></div>
         <div><b>{spine.h.toFixed(3)} m</b><small>Tested spine length</small></div>
-        <div><b>{spineConflicts.length}</b><small>Spine / zone intersections</small></div>
+        <div><b>{spineConflicts.length}</b><small>Spine / zone intersections</small>
+        <b>{circulationAudit.connectedZoneCount}/{circulationAudit.totalZoneCount}</b><small>Zones touching candidate road</small></div>
       </div>
-      <div className="plan2d-warning"><strong>East-side spine collision test: {spinePass ? 'PASS' : 'FAIL'}.</strong> The 3 m strip runs from Y={CLEAR} m to Y={(SIDE-CLEAR).toFixed(3)} m at X={SPINE_X.toFixed(3)}–{(SPINE_X+ROAD_WIDTH).toFixed(3)} m. It intersects {spineConflicts.length} zone footprints. The livestock zone is separated from this spine by {spineToLivestockGap.toFixed(3)} m; it does not yet have a connected access spur. South gate centre is provisionally X={GATE_X.toFixed(3)} m.</div>
+      <div className="plan2d-warning"><strong>East-side spine collision test: {spinePass ? 'PASS' : 'FAIL'}.</strong> The 3 m strip runs from Y={CLEAR} m to Y={(SIDE-CLEAR).toFixed(3)} m at X={SPINE_X.toFixed(3)}–{(SPINE_X+ROAD_WIDTH).toFixed(3)} m. It intersects {spineConflicts.length} zone footprints. Only {circulationAudit.connectedZoneCount} of {circulationAudit.totalZoneCount} zones touch this candidate road; livestock is {spineToLivestockGap.toFixed(3)} m away and requires a connection. This is not a complete access network. South gate centre is provisionally X={GATE_X.toFixed(3)} m.</div>
       <div className="plan2d-warning"><strong>Previous layout access audit:</strong> The current zone arrangement leaves a 1 m north-side pinch point and a 2.184 m top strip between the interior zone envelopes and the clearance line. The 50 m² gap between pond and livestock is a separate pocket. These residual spaces do not yet form a verified, continuous, adequately wide route to every zone. A 4 m corridor-width test would fail for the west-side zones without repositioning or reshaping allocations.</div>
       <div className="plan2d-warning plan2d-neutral"><strong>Area reconciliation:</strong> The 3 m perimeter band is approximately 1,286.2 m². The interior remainder after the seven zones is approximately 1,554.3 m². After reserving 1,200 m² for mobility, approximately 354.3 m² remains for interior landscape. Together these are approximately 1,640.5 m², within 0.1 m² of the 1,640.6 m² schedule because the reference side is rounded to 3 decimals.</div>
       <div className="plan2d-audit-foot">The blue strip is a measured 3 m access-spine candidate, not a complete road network. It has no zone branches, parking bays or turning head. Only boundary adjacency to livestock is identified; connection to the other six zones is not established. Do not treat this as a completed circulation plan.</div>
