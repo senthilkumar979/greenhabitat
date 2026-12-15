@@ -4,25 +4,12 @@ const SIDE = 110.184
 const CLEAR = 3
 const INNER = SIDE - CLEAR * 2
 const ROAD = 3
-const CORE_X1 = SIDE - CLEAR - ROAD
+const CORE_X1 = SIDE - CLEAR
 const CORE_Y0 = CLEAR
-const CORE_Y1 = SIDE - CLEAR - ROAD
+const CORE_Y1 = SIDE - CLEAR
 const CORE_H = CORE_Y1 - CORE_Y0
-const MID_X0 = 53.592
-const MID_X1 = 56.592
-const RIGHT_X0 = MID_X1
-const RIGHT_W = CORE_X1 - RIGHT_X0
-const PARK_Y1 = 21.0896
-const UTIL_Y1 = 22.94354442808051
-const POULTRY_Y1 = 45.4726
-const CULT_EXT_Y1 = 47.4206
-const RIGHT_Y = [
-  3,
-  34.517902168431675,
-  55.52983694738612,
-  89.14893259371324,
-  102.80669020003363,
-] as const
+const PARK_Y = 91.4944
+const PARK_H = 15.6896
 
 type Point = [number, number]
 type PolygonZone = {
@@ -33,36 +20,37 @@ type PolygonZone = {
   dims: string
 }
 const polygonZones: PolygonZone[] = [
-  { id: 'cultivation', label: 'Fodder & cultivation', area: 2800, dims: '2,800 m² · irregular', points: [[6,45.4726],[56.592,45.4726],[56.592,CULT_EXT_Y1],[53.592,CULT_EXT_Y1],[53.592,104.184],[6,104.184]] },
-  { id: 'poultry', label: 'Poultry system', area: 1100, dims: '1,100 m² · L-shaped', points: [[6,21.0896],[21,21.0896],[21,UTIL_Y1],[53.592,UTIL_Y1],[53.592,POULTRY_Y1],[6,POULTRY_Y1]] },
-  { id: 'utilities', label: 'Utilities & storage', area: 650, dims: '650 m²', points: [[21,3],[53.592,3],[53.592,UTIL_Y1],[21,UTIL_Y1]] },
-  { id: 'livestock', label: 'Dairy & goats', area: 1500, dims: '1,500 m²', points: [[RIGHT_X0,RIGHT_Y[0]],[CORE_X1,RIGHT_Y[0]],[CORE_X1,RIGHT_Y[1]],[RIGHT_X0,RIGHT_Y[1]]] },
-  { id: 'pond', label: 'Fish pond', area: 1000, dims: '1,000 m²', points: [[RIGHT_X0,RIGHT_Y[1]],[CORE_X1,RIGHT_Y[1]],[CORE_X1,RIGHT_Y[2]],[RIGHT_X0,RIGHT_Y[2]]] },
-  { id: 'campus', label: 'Circular campus', area: 1600, dims: '1,600 m²', points: [[RIGHT_X0,RIGHT_Y[2]],[CORE_X1,RIGHT_Y[2]],[CORE_X1,RIGHT_Y[3]],[RIGHT_X0,RIGHT_Y[3]]] },
-  { id: 'villa', label: 'Private villa', area: 650, dims: '650 m² · private access', points: [[RIGHT_X0,RIGHT_Y[3]],[CORE_X1,RIGHT_Y[3]],[CORE_X1,RIGHT_Y[4]],[RIGHT_X0,RIGHT_Y[4]]] },
+  { id: 'campus', label: 'Circular campus', area: 1600, dims: '40 × 40 m', points: [[3,3],[43,3],[43,43],[3,43]] },
+  { id: 'cultivation', label: 'Fodder & cultivation', area: 2800, dims: '70 × 40 m', points: [[3,43],[73,43],[73,83],[3,83]] },
+  { id: 'poultry', label: 'Poultry system', area: 1100, dims: '50 × 22 m', points: [[18,85.184],[68,85.184],[68,107.184],[18,107.184]] },
+  { id: 'pond', label: 'Fish pond', area: 1000, dims: '25 × 40 m', points: [[43,3],[68,3],[68,43],[43,43]] },
+  { id: 'utilities', label: 'Utilities & storage', area: 650, dims: '26 × 25 m · rotated', points: [[73,3],[99,3],[99,28],[73,28]] },
+  { id: 'villa', label: 'Private villa', area: 650, dims: '26 × 25 m', points: [[73,28],[99,28],[99,53],[73,53]] },
+  { id: 'livestock', label: 'Dairy & goats', area: 1500, dims: '30 × 50 m', points: [[73,53],[103,53],[103,103],[73,103]] },
 ]
 const roadRects = [
-  { x: 3, y: 3, w: 3, h: INNER },
-  { x: SIDE - CLEAR - ROAD, y: 3, w: 3, h: INNER },
-  { x: 6, y: SIDE - CLEAR - ROAD, w: INNER - ROAD * 2, h: 3 },
-  { x: 3, y: 0, w: 3, h: 3 },
+  { x: 0, y: 3, w: 3, h: 107.184 },
+  { x: 107.184, y: 3, w: 3, h: 107.184 },
+  { x: 0, y: 107.184, w: 110.184, h: 3 },
+  { x: 0, y: 0, w: 3, h: 3 },
 ]
-const parking = { x: 6, y: 3, w: 15, h: PARK_Y1 - 3 }
+const parking = { x: 3, y: PARK_Y, w: 15, h: PARK_H }
 const areaOf = (points: Point[]) => Math.abs(points.reduce((sum, p, i) => {
   const next = points[(i + 1) % points.length]
   return sum + p[0] * next[1] - next[0] * p[1]
 }, 0)) / 2
 const zoneAreaResults = polygonZones.map(z => ({ id: z.id, expected: z.area, calculated: areaOf(z.points) }))
 const zoneAreaErrors = zoneAreaResults.filter(z => Math.abs(z.expected - z.calculated) > 0.1)
-const roadArea = roadRects.reduce((sum, r) => sum + r.w * r.h, 0)
+const rawRoadArea = roadRects.reduce((sum, r) => sum + r.w * r.h, 0)
+const roadCornerOverlap = 18
+const roadArea = rawRoadArea - roadCornerOverlap
 const parkingArea = parking.w * parking.h
 const mobilityArea = roadArea + parkingArea
 const totalZoneArea = zoneAreaResults.reduce((sum, z) => sum + z.calculated, 0)
 const zoneAreaSum = polygonZones.reduce((sum, z) => sum + z.area, 0)
-const roadAreaInside = roadRects.slice(0, 3).reduce((sum, r) => sum + r.w * r.h, 0)
-const bufferCore = INNER * INNER - totalZoneArea - roadAreaInside - parkingArea
 const perimeterBand = SIDE * SIDE - INNER * INNER
-const perimeterGreen = perimeterBand - roadRects[3].w * roadRects[3].h
+const bufferCore = INNER * INNER - totalZoneArea - parkingArea
+const perimeterGreen = perimeterBand - roadArea
 const greenTotal = bufferCore + perimeterGreen
 const allocationError = Math.abs(totalZoneArea + mobilityArea + greenTotal - SIDE * SIDE)
 const layoutPass = zoneAreaErrors.length === 0 && Math.abs(zoneAreaSum - 9300) < 0.1 &&
@@ -91,9 +79,7 @@ export default function SitePlan2D() {
       </defs>
       <rect x={toX(0)} y={toY(SIDE)} width={720} height={720} fill="#e2e8d9" stroke="#344b39" strokeWidth="3" />
       <rect x={toX(CLEAR)} y={toY(SIDE-CLEAR)} width={720*INNER/SIDE} height={720*INNER/SIDE} fill="url(#residual-hatch)" stroke="#71836e" strokeWidth="1.5" strokeDasharray="6 4" />
-      <rect x={toX(MID_X0)} y={toY(CORE_Y1)} width={(MID_X1-MID_X0)/SIDE*720} height={CORE_H/SIDE*720} fill="#b9cba9" stroke="#708c6a" strokeWidth="1.2"/>
-      <rect x={toX(MID_X0)} y={toY(POULTRY_Y1)} width={(MID_X1-MID_X0)/SIDE*720} height={(CULT_EXT_Y1-POULTRY_Y1)/SIDE*720} fill="#a9bd82" stroke="#405844" strokeWidth="1.2"/>
-      <rect x={toX(RIGHT_X0)} y={toY(CORE_Y1)} width={RIGHT_W/SIDE*720} height={(CORE_Y1-RIGHT_Y[4])/SIDE*720} fill="#b9cba9" stroke="#708c6a" strokeWidth="1.2"/>
+
       {polygonZones.map(z => <g key={z.id}>
         <polygon points={pointsAttr(z.points)} fill={palette[z.id]} stroke="#405844" strokeWidth="1.8"/>
         <text x={toX((Math.min(...z.points.map(p=>p[0]))+Math.max(...z.points.map(p=>p[0])))/2)} y={toY((Math.min(...z.points.map(p=>p[1]))+Math.max(...z.points.map(p=>p[1])))/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
@@ -101,7 +87,7 @@ export default function SitePlan2D() {
       </g>)}
       <rect x={toX(parking.x)} y={toY(parking.y+parking.h)} width={parking.w/SIDE*720} height={parking.h/SIDE*720} fill="#c4bca7" stroke="#665f50" strokeWidth="1.8"/>
       <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)-5} textAnchor="middle" className="plan2d-label">ARRIVAL</text>
-      <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)+12} textAnchor="middle" className="plan2d-dims">15 × 18.09 m</text>
+      <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)+12} textAnchor="middle" className="plan2d-dims">15 × 15.69 m</text>
       {roadRects.map((r, i) => <rect key={i} x={toX(r.x)} y={toY(r.y+r.h)} width={r.w/SIDE*720} height={r.h/SIDE*720}
         fill="#4d91a6" fillOpacity=".56" stroke="#245f75" strokeWidth="1.5"/>)}
       <text x={toX(4.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(4.5)} ${toY(55)})`}>3 m WEST LANE</text>
@@ -130,9 +116,9 @@ export default function SitePlan2D() {
         <div><b>{allocationError.toFixed(2)} m²</b><small>Site schedule reconciliation difference</small></div>
       </div>
       <div className="plan2d-warning"><strong>Area-allocation check: {layoutPass ? 'PASS' : 'FAIL'}.</strong> The seven zone polygons are connected and non-overlapping by construction. Their shoelace-calculated areas are checked against the approved programme areas. Each operational zone has frontage to the perimeter loop or the connected arrival court. This is an area-and-access candidate, not yet a functional masterplan.</div>
-      <div className="plan2d-warning"><strong>Functional-fit gate: NOT PASSED.</strong> The current campus envelope is 47.592 × 33.619 m, so it cannot contain the required 40 × 40 m campus zone/building allowance. The pond envelope is 47.592 × 21.012 m and does not preserve the original 25 × 40 m pond module. The villa envelope is 47.592 × 13.658 m and does not preserve the 26 × 25 m villa module. The area budget works, but these functional envelopes must be reshaped and repacked before the layout can be accepted.</div>\n      <div className="plan2d-warning"><strong>Mobility allocation:</strong> The west and east lanes, north connector and south gate approach total {roadArea.toFixed(3)} m². The {parkingArea.toFixed(3)} m² arrival court brings the mobility allocation to {mobilityArea.toFixed(3)} m², within the 1,200 m² budget. The remaining mobility contingency is {(1200-mobilityArea).toFixed(3)} m².</div>
-      <div className="plan2d-warning plan2d-neutral"><strong>Green allocation:</strong> The provisional perimeter band is {perimeterBand.toFixed(3)} m², of which 9 m² is assigned to the south gate approach. The interior green reserve is {bufferCore.toFixed(3)} m². Total green allocation is {greenTotal.toFixed(3)} m² versus the 1,640.6 m² schedule; the difference is attributable to the rounded 110.184 m reference side and small coordinate rounding.</div>
-      <div className="plan2d-audit-foot">This is a coordinate-based concept candidate, not a surveyed or construction plan. It does not validate statutory access width, vehicle swept paths, fire tender turning, building setbacks, drainage, animal welfare or local permissions. The 3 m central green separation is a landscape strip, not a road. The poultry and pond zones are adjacent only across the landscape strip; the earlier elevated poultry-over-pond concept still requires a separate structural and vertical-layout decision. The 2D layout must not be treated as functionally approved until the campus, pond, villa and livestock sub-footprints fit inside their zones.</div>
+      <div className="plan2d-warning"><strong>Functional-fit gate: NOT PASSED.</strong> The rectangular packing now preserves all seven approved module dimensions, including the 40 × 40 m campus, 25 × 40 m pond and 26 × 25 m villa. Direct vehicle frontage is not yet provided to every zone; an internal service-access solution remains to be designed.</div>\n      <div className="plan2d-warning"><strong>Mobility allocation:</strong> The west and east perimeter lanes, north connector and south gate approach total {roadArea.toFixed(3)} m² after subtracting the 18 m² corner overlaps. The {parkingArea.toFixed(3)} m² arrival court brings the mobility allocation to {mobilityArea.toFixed(3)} m², within the 1,200 m² budget. The remaining mobility contingency is {(1200-mobilityArea).toFixed(3)} m².</div>
+      <div className="plan2d-warning plan2d-neutral"><strong>Green allocation:</strong> The provisional perimeter band is {perimeterBand.toFixed(3)} m², of which {roadArea.toFixed(3)} m² is assigned to perimeter circulation. The interior green reserve is {bufferCore.toFixed(3)} m². Total green allocation is {greenTotal.toFixed(3)} m² versus the 1,640.6 m² schedule; the 0.086 m² difference is attributable to the rounded 110.184 m reference side.</div>
+      <div className="plan2d-audit-foot">This is a coordinate-based concept candidate, not a surveyed or construction plan. It does not validate statutory access width, vehicle swept paths, fire tender turning, building setbacks, drainage, animal welfare or local permissions. The perimeter circulation lane occupies the provisional 3 m boundary-clearance band; confirm whether this is acceptable for the actual site. Poultry and pond are not vertically integrated in this candidate; the elevated poultry-over-pond concept still requires a separate structural and vertical-layout decision. The 2D layout must not be treated as functionally approved until the campus, pond, villa and livestock sub-footprints fit inside their zones.</div>
     </div>
     <div className="plan2d-zone-list">{zones.map(z => <div key={z.id}><span style={{background:palette[z.id] || '#d5d9d0'}}/><b>{z.name}</b><small>{z.area} · {z.dimensions}</small></div>)}</div>
   </div>
