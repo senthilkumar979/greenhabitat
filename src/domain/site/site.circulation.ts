@@ -73,8 +73,8 @@ function rectanglesUnionArea(rectangles: Rect[]): number {
     for (let yi=0; yi<ys.length-1; yi++) {
       const x=(xs[xi]+xs[xi+1])/2
       const y=(ys[yi]+ys[yi+1])/2
-      if (rectangles.some(r=>x>r.x-EPSILON && x<r.x+r.width+EPSILON &&
-        y>r.y-EPSILON && y<r.y+r.depth+EPSILON)) {
+      if (rectangles.some(r=>x>r.x && x<r.x+r.width &&
+        y>r.y && y<r.y+r.depth)) {
         area += (xs[xi+1]-xs[xi])*(ys[yi+1]-ys[yi])
       }
     }
@@ -109,9 +109,15 @@ export function auditCirculation() {
   }
   const connectedRoadIdsFromGate = connectedRoadIds(roads,gateApproach)
   const roadAreaM2 = rectanglesUnionArea(roads)
+  const roadZoneConflicts = SITE_GEOMETRY.zones.flatMap(zone => roads
+    .map(road => ({zoneId:zone.id,roadId:road.id,overlapM2:intersectionArea(zone,road)}))
+    .filter(conflict => conflict.overlapM2 > EPSILON))
   const zoneAccess = SITE_GEOMETRY.zones.map(zone => {
+    // A road must meet the zone boundary across its usable carriageway width;
+    // road penetration is reported as a conflict, not counted as access.
     const touchingRoads = roads.filter(road =>
-      rectanglesConnect(zone,road,MIN_CONTACT_M))
+      intersectionArea(zone,road) <= EPSILON &&
+      sharedBoundaryLength(zone,road) >= Math.min(road.widthM,SITE_GEOMETRY.roadWidthScreeningM))
     const connectedTouchingRoads = touchingRoads.filter(road =>
       connectedRoadIdsFromGate.has(road.id))
     const nearestGapM = Math.min(...roads.map(road => rectangleGap(zone, road)))
@@ -133,10 +139,12 @@ export function auditCirculation() {
     mobilityBudgetRemainingM2: 1200 - roadAreaM2,
     gateConnectedRoadCount: connectedRoadIdsFromGate.size,
     totalRoadCount: roads.length,
+    roadZoneConflicts,
     zoneAccess,
     connectedZoneCount: zoneAccess.filter(item => item.touchesGateConnectedRoad).length,
     totalZoneCount: zoneAccess.length,
-    completeZoneAccess: zoneAccess.every(item => item.touchesGateConnectedRoad),
+    completeZoneAccess: zoneAccess.every(item => item.touchesGateConnectedRoad) && roadZoneConflicts.length===0,
+    noRoadZoneConflicts: roadZoneConflicts.length===0,
     status: 'candidate-only' as const,
   }
 }
