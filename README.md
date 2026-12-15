@@ -389,3 +389,28 @@ All 18 inputs default to `null`; no crop water requirement, emitter specificatio
 Pump flow and pressure must be read from the same pump-curve duty point; nominal maximum flow and shut-off pressure are not valid simultaneous inputs. A calculated result is a screening check only, not a pump procurement specification or construction design. Final design requires crop/soil data, water analysis, topographic levels, pipe lengths and diameters, emitter manufacturer's pressure/filtration specifications, pump curves and field commissioning.
 
 **Batch 16 status:** the drip calculator and readiness panel are implemented. Because all system inputs remain unset, the current interface correctly withholds numeric demand, flow, runtime and pressure estimates.
+
+
+## Batch 17 — water quality, treatment, fertigation and wastewater controls
+
+Batch 17 adds `src/domain/farm/water-systems.ts` and a water-systems readiness panel to the 2D plan.
+
+### Separate water service classes
+
+Five service classes remain distinct: potable, livestock drinking, irrigation, aquaculture and cleaning/process water. Each has independent nullable sample fields for pH, electrical conductivity, turbidity, total dissolved solids, hardness, iron, manganese and an E. coli indicator. All 40 sample fields default to `null`. The UI reports missing laboratory inputs and does not invent generic quality limits or claim compliance.
+
+Candidate treatment trains are described independently for each end use. They are process-planning sequences only; actual treatment selection, disinfection, storage and monitoring must follow source-water analysis, applicable end-use standards, species/crop requirements and competent design review. Provide physical separation, labelled pipework, isolation and approved backflow / cross-connection protection between incompatible services.
+
+### Drip fertigation safeguards
+
+Eight configuration and safeguard inputs default to `null`: stock-tank count, injector type, injection rate, backflow protection, non-return valve, flow interlock, flushing procedure and chemical-storage segregation. The readiness audit checks completeness and flags explicitly unconfirmed safeguards. It does not calculate fertiliser dose, select chemicals or certify compatibility.
+
+The intended architecture is dedicated stock tanks, a compatible and calibrated Venturi or dosing-pump injector, non-return and backflow protection, flow / pressure interlocks, a controlled injection point and a clean-water flushing procedure. Confirm chemical compatibility, containment, operator procedures and protection of source, potable, livestock and aquaculture circuits before commissioning.
+
+### Wastewater streams and reuse controls
+
+Six streams are explicitly separated: livestock manure / yard washdown, domestic sewage, poultry litter / leachate, aquaculture discharge / sludge, filter backwash and irrigation runoff. Each stream has nullable daily volume, treatment-route confirmation and discharge/reuse approval fields. All 18 fields default to `null`.
+
+The model documents candidate handling routes but does not infer that any stream is safe to discharge or reuse. In particular, it does not permit assumed return of aquaculture discharge to the pond or untreated reuse on edible crops. Design must address screening and solids separation, sludge storage / dewatering, containment, treatment performance, monitoring, safe disposal, stormwater separation and applicable written permissions.
+
+**Batch 17 status:** water-quality, fertigation and wastewater readiness structures are implemented with unset site inputs. No water-quality compliance, treatment sizing, wastewater capacity, discharge approval or reuse permission is claimed. Laboratory analysis, flow measurement, site-specific process design and regulatory review remain prerequisites.
