@@ -33,6 +33,39 @@ https://www.tnurbantree.tn.gov.in/wp-content/uploads/sites/54/2019/08/Tamil-Nadu
   Gazette: https://stationeryprinting.tn.gov.in/extraordinary/2026/441_Ex_III_1a_2026.pdf
   Gazette: https://www.stationeryprinting.tn.gov.in/extraordinary/2026/513_Ex_III_1a_2026.pdf
 
+
+## Preliminary occupant-load register — design planning only
+
+This register translates the current room programme into an operational occupancy scenario. It is **not** a statutory occupant-load calculation, approved maximum capacity, fire-safety schedule or permission to operate.
+
+| Space | Programme basis | Preliminary planning population | Notes |
+|---|---|---:|---|
+| MentorBridge classroom A | 20–25 learners | 20–25 | Flexible mentoring/workshop room |
+| MentorBridge classroom B | 20–25 learners | 20–25 | Flexible mentoring/workshop room |
+| ODC workspace | 25–30 workstations | 25–30 | Separate use; staff population |
+| Large conference room | 45 m² | Not set | Seating layout and occupancy density not defined |
+| Small conference room | 25 m² | Not set | Seating layout and occupancy density not defined |
+| Reception | 45 m² | Not set | Visitor waiting capacity not defined |
+| Kitchen/dining | 65 m² | Not set | Staff/visitor dining concurrency not defined |
+| Manager office | 18 m² | Not set | Staff/visitor concurrency not defined |
+| Shared circulation/toilets/support | Programme allowance | Not additive | Do not count as extra occupants without a room-by-room use schedule |
+
+### Known simultaneous-use scenario
+
+If both MentorBridge classrooms and the ODC are occupied at the same time, the currently stated programme implies **70–80 people** before counting conference attendees, reception visitors, dining users, staff in other rooms or event visitors.
+
+This is already above the 50-person threshold referenced in Rule 2(11), if the authority determines that the relevant building or part and its actual use meet the assembly-building definition. It does not by itself establish the statutory occupant load or classification. The authority must determine whether and how the threshold applies to the campus and its separate spaces.
+
+### Planning hold point
+
+Until a room-by-room occupant-load and concurrent-use schedule is approved:
+- Do not advertise or design the campus around a total capacity below 50 on the assumption that informal/non-profit use avoids assembly requirements.
+- Do not simply add every room's maximum capacity: establish realistic operating modes (ordinary weekday, two-class workshop, conference/event, and full-campus concurrent use).
+- Keep separate occupant schedules for the MentorBridge community centre and ODC; identify shared reception, dining, toilets and circulation.
+- Have a Tamil Nadu-registered architect and fire-safety professional calculate occupant load from the applicable rules, room floor areas, seating arrangement, exits, travel distances, door swings, stair/exit widths (if any), fire protection and evacuation strategy.
+
+The current known simultaneous-use planning range of 70–80 is a **programme-derived scenario**, not a regulatory headcount determination.
+
 ## Consequence for the current 2D candidate
 
 The current 3 m access network is a **geometry placeholder only**. It passes the project's own geometric tests (connectivity, direct frontage, overlap and area accounting), but it does **not** establish compliance with Rule 35(9), Rule 35(1)(b), Rule 37, assembly occupancy, fire access or any site-specific permission.
