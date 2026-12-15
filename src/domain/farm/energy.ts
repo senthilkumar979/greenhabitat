@@ -120,7 +120,7 @@ export function calculateEnergyBalance(inputs: EnergyInputs = ENERGY_INPUTS) {
     .map(item => item.key)
 
   for (const key of nonNegativeKeys) {
-    if (inputs[key] as number < 0) issues.push(key + ' must not be negative.')
+    if ((inputs[key] as number) < 0) issues.push(key + ' must not be negative.')
   }
   if (inputs.pvPerformanceRatio! <= 0 || inputs.pvPerformanceRatio! > 1) issues.push('PV performance ratio must be greater than 0 and no more than 1.')
   if (inputs.directPvSelfConsumptionPercent! < 0 || inputs.directPvSelfConsumptionPercent! > 100) issues.push('Direct PV self-consumption must be between 0 and 100%.')
