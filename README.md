@@ -258,3 +258,16 @@ The current candidate has five shared zone-envelope boundaries:
 This is a contact audit, not a finding that each interface is unsafe or unlawful. Buffers may be designed inside the zone envelopes, but doing so reduces the net usable area. The required separation widths and treatments depend on the actual livestock species and housing, poultry management, drainage direction, manure handling, noise/odour controls, residential privacy, water source and applicable local rules. No generic buffer width is hard-coded as a legal standard.
 
 **Batch 10 status:** the shared-boundary audit is implemented in the canonical geometry module and shown in the 2D plan. No buffer polygons or revised zone dimensions have been approved or created yet.
+
+
+## Batch 11 — make the fodder deficit explicit
+
+The 2D farm-capacity panel now reports the baseline gross dry-matter shortfall and the estimated demand-coverage range for each one-, two- and three-harvest scenario. This avoids presenting crop output without showing the corresponding demand gap.
+
+For the current 1,248.9 m² cultivation envelope, 3 cows and 15 adult goats:
+- Annual dry-fodder allowance: approximately 10.95–15.88 t.
+- Two-harvest gross dry-matter supply: approximately 2.50–3.75 t.
+- Two-harvest gross shortfall: approximately 7.20–13.38 t.
+- Three-harvest scenario still does not reach full coverage under the same yield assumptions.
+
+These are deliberately gross screening figures. The comparison does not account for dry-matter digestibility, species-specific ration balance, harvest/storage losses, crop cycles actually achievable at the site, or alternative feed sources.

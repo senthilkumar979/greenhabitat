@@ -146,6 +146,7 @@ export default function SitePlan2D() {
         cultivation envelope produces approximately {farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.max.toFixed(2)}
         tonnes of gross fodder-maize dry matter in the {farmCapacityAudit.baselineHarvestsPerYear}-harvest scenario.
         Estimated coverage: {(farmCapacityAudit.baselineCoverage.min*100).toFixed(0)}–{(farmCapacityAudit.baselineCoverage.max*100).toFixed(0)}%.
+        Gross annual shortfall: {farmCapacityAudit.baselineGrossDeficitTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDeficitTonnes.max.toFixed(2)} tonnes of dry matter.
         This is a screening comparison, not a balanced ration or guaranteed crop forecast.
         The model estimates {farmCapacityAudit.requiredCultivationAreaHa.min.toFixed(2)}–{farmCapacityAudit.requiredCultivationAreaHa.max.toFixed(2)}
         hectares to cover that dry-fodder allowance at the same yield and harvest assumptions.
@@ -153,7 +154,7 @@ export default function SitePlan2D() {
       <div className="plan2d-warning plan2d-neutral">
         <strong>Feed-yield sensitivity:</strong>
         {farmCapacityAudit.harvestScenarios.map(scenario => (
-          <span key={scenario.harvestsPerYear}> {scenario.harvestsPerYear} crop cycle(s): {scenario.grossSupplyTonnes.min.toFixed(2)}–{scenario.grossSupplyTonnes.max.toFixed(2)} t gross dry matter; </span>
+          <span key={scenario.harvestsPerYear}> {scenario.harvestsPerYear} crop cycle(s): {scenario.grossSupplyTonnes.min.toFixed(2)}–{scenario.grossSupplyTonnes.max.toFixed(2)} t gross dry matter ({(scenario.coverage.min*100).toFixed(0)}–{(scenario.coverage.max*100).toFixed(0)}% demand coverage); </span>
         ))}
         No harvest losses, storage losses, crop failures or irrigation constraints are included.
         The pond scenario is {farmCapacityAudit.herd.fish} fish in {farmCapacityAudit.pondAreaM2.toFixed(0)} m²
