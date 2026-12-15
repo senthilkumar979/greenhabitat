@@ -173,7 +173,7 @@ All coordinates are measured from the south-west property corner. X increases ea
 | Private villa | 76 | 28 | 26 | 25 | 650 m² |
 | Dairy & goats | 76 | 53 | 30 | 50 | 1,500 m² |
 
-The utilities rectangle is rotated from its programme module of 25 × 26 m to 26 × 25 m. All seven approved areas and module dimensions are preserved exactly. The arrival / parking court is 15 × 15.6896 m = 235.344 m² at (3, 91.4944), touching the west lane and north connector.
+The utilities rectangle is rotated from its programme module of 25 × 26 m to 26 × 25 m. All seven approved areas and module dimensions are preserved exactly. The arrival / parking court is 15 × 15.6896 m = 235.344 m² at (3, 91.4944), touching the west lane and north connector. It contains six 2.5 × 5 m concept stalls, a 6 m manoeuvring aisle and a 4.6896 m landscape margin.
 
 ### Access network
 
