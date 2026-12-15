@@ -165,3 +165,16 @@ Conceptual adjacencies:
 - At least two independent directions of escape, final exit widths, door swings, travel distances, fire compartments, accessible WC provision and step-free routes require a qualified architect and fire-safety professional.
 
 The current diagram uses proportional room wedges for visual adjacency. It is **not** a room-by-room dimensioned floor plan and does not define the exact compass position of each room as a final decision. Confirm door positions and the relationship between the two campus entrances, the stage, accessible viewing bay and canopy supports in the next architectural iteration. The ODC's separate occupancy classification remains unresolved.
+
+
+## Batch 07.1 — room zoning refinement
+
+The campus diagram has been reordered clockwise from the south main entrance to express the intended visitor-to-private gradient:
+1. Reception and visitor-facing conference rooms.
+2. Two adjacent MentorBridge classrooms.
+3. Controlled-access ODC workspace.
+4. Secure IT/server and storage/support.
+5. Kitchen/dining with a separately planned service route.
+6. Manager office.
+
+The diagram marks conceptual door openings from each room bay into the inner circulation ring, retains a north secondary entry/exit and south main entry, and places a provisional WC block on the east side of the inner band. These are adjacency and access-intent markers only. They do not prove compliant exit separation, door clear width, accessible turning, WC fixture provision, fire compartmentation, travel distance or occupant capacity. The 2.9 m circulation band is a geometric allowance; its clear usable width after columns, doors, wall finishes and services is not yet established.
