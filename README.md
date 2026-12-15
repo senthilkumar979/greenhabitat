@@ -227,7 +227,7 @@ These are planning allowances only. They are not a complete ration and do not ac
 
 TNAU's fodder-production reference lists 10–15 tonnes/ha dry-matter yield for fodder maize. The model applies this yield to the current 1,248.9 m² cultivation envelope and exposes one-, two- and three-harvest scenarios. Two harvests/year is the displayed baseline assumption, not a guaranteed yield or crop calendar for the actual site.
 
-At two harvests, the calculated gross dry-matter supply is approximately 2.50–3.75 tonnes/year. This is not sufficient to cover the illustrative herd's dry-fodder allowance. The model therefore reports a deficit and estimates the land area required under the same yield and harvest assumptions.
+At two harvests, the calculated gross dry-matter output is approximately 2.50–3.75 tonnes/year. The model compares this output with the cited dry-fodder allowance to produce an indicative roughage DM proxy gap and estimate land area under the same yield and harvest assumptions. This is not a one-to-one feed substitution calculation.
 
 The supply calculation is deliberately optimistic: it excludes harvest, handling and storage losses, crop failure, irrigation constraints, rotation, soil suitability and competing cultivation uses. More importantly, dry-fodder allowance and fodder-maize dry matter are not nutritionally interchangeable one-for-one. Treat the calculated coverage and gap as a roughage screening proxy only, not a true feed deficit or self-sufficiency result. A balanced ration must be reviewed by a local livestock nutritionist / veterinarian and agronomist.
 
@@ -260,7 +260,7 @@ This is a contact audit, not a finding that each interface is unsafe or unlawful
 **Batch 10 status:** the shared-boundary audit is implemented in the canonical geometry module and shown in the 2D plan. No buffer polygons or revised zone dimensions have been approved or created yet.
 
 
-## Batch 11 — make the fodder deficit explicit
+## Batch 11 — make the roughage proxy gap explicit
 
 The 2D farm-capacity panel now reports the baseline gross dry-matter proxy gap and the estimated proxy-coverage range for each one-, two- and three-harvest scenario. This avoids presenting crop output without showing the corresponding comparison.
 
