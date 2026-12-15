@@ -290,3 +290,7 @@ The four rectangular wing footprints meet the 22 m circular hub tangentially in 
 - Kitchen extraction, food storage, deliveries and waste handling.
 - Daylight, ventilation, shading, structure, roof drainage and local climate response.
 - Site boundary, setbacks and local planning approval.
+
+
+### Option C connector refinement
+The hybrid plan view now shows four nominal **4 m-wide radial connector zones**, one at each cardinal wing. Each connector overlaps its wing edge and passes across the circular gallery to the courtyard edge, avoiding the earlier point-tangent-only connection. These are schematic connection zones, not certified corridor or exit widths. Their clear width, door/vestibule arrangement, accessible turning space, fire compartment boundaries and effect on the 2 m gallery must be resolved in the dimensioned plan.
