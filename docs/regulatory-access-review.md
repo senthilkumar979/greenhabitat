@@ -132,3 +132,36 @@ The approved 1,200 m² mobility allocation is provisional. A wider access networ
 6. Have a Tamil Nadu-registered architect/planner and fire-access specialist validate gate width, turning radii, swept paths, passing/turning areas, fire-tender access and emergency egress.
 
 Until these points are resolved, keep the current layout as a **dimensioned concept candidate**, not a statutory-compliance or construction plan.
+
+
+## Circular campus — interior programme adjacency concept
+
+A dedicated interior-plan view has been added to the concept model. It translates the current room schedule into a circular adjacency diagram inside the **36 m outer-diameter / 18 m courtyard-diameter** building envelope.
+
+| Space | Programme allowance |
+|---|---:|
+| ODC workspace | 180 m² |
+| MentorBridge classroom A | 60 m² |
+| MentorBridge classroom B | 60 m² |
+| Large conference | 45 m² |
+| Small conference | 25 m² |
+| Manager office | 18 m² |
+| Reception | 45 m² |
+| Kitchen / dining | 65 m² |
+| IT / server | 15 m² |
+| Storage / support | 50 m² |
+| Circulation / toilets | 190 m² |
+| **Total** | **753 m²** |
+
+The 36 m / 18 m circular annulus has approximately **763.4 m² gross area**. The room schedule is an approximate programme allowance, not a measured net internal area. The diagram depicts a central circulation band of roughly 2.9 m radial depth, with functional rooms around the outer ring. It is an adjacency concept only; it does not prove that every room fits as a usable rectangle or that the room schedule can be achieved after walls, structure, shafts and services.
+
+Conceptual adjacencies:
+- Reception is intended to be near the south approach, with a controlled visitor route to the courtyard and conference rooms.
+- The two MentorBridge classrooms should be near one another and have direct access to shared toilets and the courtyard.
+- The ODC is a distinct work zone with acoustic separation from public gathering, kitchen/dining and classroom activity.
+- Conference rooms should be accessible from reception without routing visitors through the ODC.
+- Kitchen/dining should have a service route that does not cross the quiet ODC work area.
+- IT/server and utilities should be secured, ventilated and separated from wet areas.
+- At least two independent directions of escape, final exit widths, door swings, travel distances, fire compartments, accessible WC provision and step-free routes require a qualified architect and fire-safety professional.
+
+The current diagram uses proportional room wedges for visual adjacency. It is **not** a room-by-room dimensioned floor plan and does not define the exact compass position of each room as a final decision. Confirm door positions and the relationship between the two campus entrances, the stage, accessible viewing bay and canopy supports in the next architectural iteration. The ODC's separate occupancy classification remains unresolved.
