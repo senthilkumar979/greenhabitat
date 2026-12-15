@@ -56,6 +56,25 @@ If both MentorBridge classrooms and the ODC are occupied at the same time, the c
 
 This is already above the 50-person threshold referenced in Rule 2(11), if the authority determines that the relevant building or part and its actual use meet the assembly-building definition. It does not by itself establish the statutory occupant load or classification. The authority must determine whether and how the threshold applies to the campus and its separate spaces.
 
+
+### User-directed courtyard concept — open-air auditorium
+
+The user has proposed using the currently open central courtyard of the circular campus as a flexible **open-air auditorium** for combined community activities. Adopt this as the next design direction rather than treating the courtyard as leftover/unused space.
+
+Design intent:
+- Retain the open-to-sky central courtyard; do not roof it over in the concept.
+- Use it for community gatherings, talks, student demonstrations, presentations and occasional events.
+- Keep the surrounding ring accommodation for the two flexible MentorBridge rooms, reception, shared facilities and other campus functions.
+- Treat the courtyard as a distinct outdoor event/gathering space, not as extra indoor classroom floor area.
+- Capacity is **not yet fixed**. Do not assign seats or publish a maximum audience until the usable clear area, seating arrangement, stage/platform, accessible routes, exits and emergency dispersal have been planned.
+- Design for accessible step-free access, clear circulation around/through the courtyard, safe surface drainage, shade and rain protection that does not compromise the open-air character, event power/lighting and acoustic control.
+
+### Effect on the occupant-load assessment
+
+The earlier 70–80 simultaneous-use figure remains a programme-derived scenario for two classrooms (40–50 people) plus ODC workstations (25–30 people). Moving combined community gatherings into the courtyard does **not** make those occupants disappear and does not, by itself, reduce the number of people on the campus. It changes where the gathering is planned to occur and may reduce pressure to use indoor conference rooms for larger events.
+
+Assess the open-air auditorium separately and also assess total site/event occupancy when the auditorium is used concurrently with ODC and any classrooms. The applicable assembly, fire-safety, access, egress and local approval requirements must be confirmed by the authority and qualified local professionals. Do not assume that an open courtyard is exempt from event-safety or occupant-load controls.
+
 ### Planning hold point
 
 Until a room-by-room occupant-load and concurrent-use schedule is approved:
