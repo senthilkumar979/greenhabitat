@@ -33,3 +33,29 @@
 .plan2d-neutral strong{color:#435c43}
 .plan2d-audit-foot{font-size:9px;line-height:1.5;color:#6b7568;padding:0 2px}
 @media(max-width:900px){.plan2d-audit-grid{grid-template-columns:repeat(2,1fr)}.plan2d-audit-head{align-items:flex-start;flex-direction:column}}
+
+
+/* Batch 07: circular campus programme adjacency diagram */
+.campus-plan{position:absolute;inset:0;overflow:auto;background:#f2f4ed;padding:14px 18px 22px;display:flex;align-items:center;flex-direction:column;gap:10px}
+.campus-plan-meta{width:min(100%,760px);display:flex;justify-content:space-between;font-size:8px;letter-spacing:1px;color:#718071;font-weight:700}
+.campus-plan svg{width:min(100%,700px);height:auto;flex:none}
+.campus-room-label{font:700 10px 'DM Sans',sans-serif;fill:#314638}
+.campus-room-area{font:600 10px 'DM Sans',sans-serif;fill:#526653}
+.campus-centre-title{font:800 16px Manrope,sans-serif;fill:#2e5037}
+.campus-centre-sub{font:600 10px 'DM Sans',sans-serif;fill:#526b52}
+.campus-circulation{font:700 9px 'DM Sans',sans-serif;fill:#4d684e;letter-spacing:.5px}
+.campus-entry{font:700 9px 'DM Sans',sans-serif;fill:white}
+.campus-north{font:800 13px 'DM Sans',sans-serif;fill:#284a35}
+.campus-dim{font:700 9px 'DM Sans',sans-serif;fill:#738273;letter-spacing:.7px}
+.campus-program{width:min(100%,700px);display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.campus-program div{background:#fff;border:1px solid #dfe5da;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:3px}
+.campus-program strong{font:700 14px Manrope,sans-serif;color:#314936}
+.campus-program small{font-size:8px;color:#7e8a7c}
+.campus-plan-note{width:min(100%,700px);font-size:9px;line-height:1.55;color:#6b7568;background:#fff8e9;border:1px solid #e8d9b8;padding:10px 12px;border-radius:6px}
+.campus-plan-note strong{color:#765c2c}
+.campus-room-list{width:min(100%,700px);display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.campus-room-list div{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:5px 8px;background:#fff;border:1px solid #e1e6dd;border-radius:5px;padding:7px;font-size:9px;color:#465947}
+.campus-room-list i{width:9px;height:9px;border-radius:2px;grid-row:span 2}
+.campus-room-list span{font-weight:700;color:#526653}
+.campus-room-list small{grid-column:2/-1;color:#899487;font-size:8px}
+@media(max-width:900px){.campus-program{grid-template-columns:repeat(2,1fr)}}
