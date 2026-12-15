@@ -3,11 +3,6 @@ import { zones } from '../data'
 const SIDE = 110.184
 const CLEAR = 3
 const INNER = SIDE - CLEAR * 2
-const ROAD = 3
-const CORE_X1 = SIDE - CLEAR
-const CORE_Y0 = CLEAR
-const CORE_Y1 = SIDE - CLEAR
-const CORE_H = CORE_Y1 - CORE_Y0
 const PARK_Y = 91.4944
 const PARK_H = 15.6896
 
@@ -70,7 +65,7 @@ export default function SitePlan2D() {
       <span>COORDINATE MASTERPLAN · NORTH UP</span>
       <span>1 SVG UNIT = 1 METRE</span>
     </div>
-    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="GreenHabitat irregular zone layout with connected U-loop road network">
+    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="GreenHabitat dimension-preserving zone packing with perimeter U-loop road network">
       <defs>
         <pattern id="residual-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="9" height="9" fill="#edf0e7" />
@@ -108,15 +103,16 @@ export default function SitePlan2D() {
       <div><strong>{greenTotal.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Perimeter + interior green reserve</small></div>
     </div>
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 06.1 · Irregular-zone U-loop candidate</strong><span>AREA-CHECKED CONCEPT · SITE VALIDATION REQUIRED</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 06.1 · Dimension-preserving packing candidate</strong><span>AREA-CHECKED CONCEPT · SITE VALIDATION REQUIRED</span></div>
       <div className="plan2d-audit-grid">
         <div><b>{roadArea.toFixed(1)} m²</b><small>Connected 3 m U-loop + south gate</small></div>
         <div><b>{parkingArea.toFixed(1)} m²</b><small>Arrival / parking court</small></div>
         <div><b>{zoneAreaErrors.length}</b><small>Zone area deviations above 0.1 m²</small></div>
         <div><b>{allocationError.toFixed(2)} m²</b><small>Site schedule reconciliation difference</small></div>
       </div>
-      <div className="plan2d-warning"><strong>Area-allocation check: {layoutPass ? 'PASS' : 'FAIL'}.</strong> The seven zone polygons are connected and non-overlapping by construction. Their shoelace-calculated areas are checked against the approved programme areas. Each operational zone has frontage to the perimeter loop or the connected arrival court. This is an area-and-access candidate, not yet a functional masterplan.</div>
-      <div className="plan2d-warning"><strong>Functional-fit gate: NOT PASSED.</strong> The rectangular packing now preserves all seven approved module dimensions, including the 40 × 40 m campus, 25 × 40 m pond and 26 × 25 m villa. Direct vehicle frontage is not yet provided to every zone; an internal service-access solution remains to be designed.</div>\n      <div className="plan2d-warning"><strong>Mobility allocation:</strong> The west and east perimeter lanes, north connector and south gate approach total {roadArea.toFixed(3)} m² after subtracting the 18 m² corner overlaps. The {parkingArea.toFixed(3)} m² arrival court brings the mobility allocation to {mobilityArea.toFixed(3)} m², within the 1,200 m² budget. The remaining mobility contingency is {(1200-mobilityArea).toFixed(3)} m².</div>
+      <div className="plan2d-warning"><strong>Area-allocation check: {layoutPass ? 'PASS' : 'FAIL'}.</strong> The seven zone polygons are non-overlapping and their shoelace-calculated areas are checked against the approved programme areas. Campus and cultivation touch the west perimeter lane; poultry and the arrival court touch the north connector. The remaining zones do not yet have dedicated vehicle frontage.</div>
+      <div className="plan2d-warning"><strong>Footprint-fit gate: PASS.</strong> All seven approved rectangular modules fit at their required dimensions. <strong>Operational-access gate: NOT PASSED.</strong> Campus, cultivation, poultry and parking touch the perimeter loop; pond, utilities, villa and livestock still need a practical service-access connection.</div>
+      <div className="plan2d-warning"><strong>Mobility allocation:</strong> The west and east perimeter lanes, north connector and south gate approach total {roadArea.toFixed(3)} m² after subtracting the 18 m² corner overlaps. The {parkingArea.toFixed(3)} m² arrival court brings the mobility allocation to {mobilityArea.toFixed(3)} m², within the 1,200 m² budget. The remaining mobility contingency is {(1200-mobilityArea).toFixed(3)} m².</div>
       <div className="plan2d-warning plan2d-neutral"><strong>Green allocation:</strong> The provisional perimeter band is {perimeterBand.toFixed(3)} m², of which {roadArea.toFixed(3)} m² is assigned to perimeter circulation. The interior green reserve is {bufferCore.toFixed(3)} m². Total green allocation is {greenTotal.toFixed(3)} m² versus the 1,640.6 m² schedule; the 0.086 m² difference is attributable to the rounded 110.184 m reference side.</div>
       <div className="plan2d-audit-foot">This is a coordinate-based concept candidate, not a surveyed or construction plan. It does not validate statutory access width, vehicle swept paths, fire tender turning, building setbacks, drainage, animal welfare or local permissions. The perimeter circulation lane occupies the provisional 3 m boundary-clearance band; confirm whether this is acceptable for the actual site. Poultry and pond are not vertically integrated in this candidate; the elevated poultry-over-pond concept still requires a separate structural and vertical-layout decision. The 2D layout must not be treated as functionally approved until the campus, pond, villa and livestock sub-footprints fit inside their zones.</div>
     </div>
