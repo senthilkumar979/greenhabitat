@@ -105,7 +105,7 @@ export function calculateHourlyEnergyDispatch(
   }
 
   const issues: string[] = []
-  for (const key of SERIES_KEYS) {
+  for (const key of ['loadKwByHour', 'pvKwByHour'] as const) {
     const values = inputs[key] as number[]
     if (values.some(value => value < 0)) issues.push(key + ' must contain no negative values.')
   }
