@@ -67,7 +67,7 @@ export default function SitePlan2D() {
       <span>COORDINATE MASTERPLAN · NORTH UP</span>
       <span>1 SVG UNIT = 1 METRE</span>
     </div>
-    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="GreenHabitat dimension-preserving zone packing with perimeter U-loop road network">
+    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="GreenHabitat site plan with circular MentorBridge open-air auditorium courtyard">
       <defs>
         <pattern id="residual-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="9" height="9" fill="#edf0e7" />
@@ -82,6 +82,12 @@ export default function SitePlan2D() {
         <text x={toX((Math.min(...z.points.map(p=>p[0]))+Math.max(...z.points.map(p=>p[0])))/2)} y={toY((Math.min(...z.points.map(p=>p[1]))+Math.max(...z.points.map(p=>p[1])))/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
         <text x={toX((Math.min(...z.points.map(p=>p[0]))+Math.max(...z.points.map(p=>p[0])))/2)} y={toY((Math.min(...z.points.map(p=>p[1]))+Math.max(...z.points.map(p=>p[1])))/2)+12} textAnchor="middle" className="plan2d-dims">{z.dims}</text>
       </g>)}
+      {/* MentorBridge open-air auditorium within the 18 m courtyard */}
+      {[5.2,6.4,7.6].map((r,i)=><path key={r} d={`M ${toX(23-r)} ${toY(23)} A ${r/SIDE*720} ${r/SIDE*720} 0 0 1 ${toX(23+r)} ${toY(23)}`} fill="none" stroke={i===1?'#8a7658':'#a58e6b'} strokeWidth={i===1?4:3} strokeLinecap="round"/>)}
+      <rect x={toX(18.5)} y={toY(15.8)} width={9/SIDE*720} height={2.6/SIDE*720} rx="2" fill="#8b6b4c" stroke="#5d4938" strokeWidth="1.2"/>
+      <text x={toX(23)} y={toY(17.1)} textAnchor="middle" className="plan2d-dims">PRESENTATION STAGE</text>
+      <text x={toX(23)} y={toY(28.8)} textAnchor="middle" className="plan2d-dims">OPEN-AIR AUDITORIUM</text>
+      <text x={toX(23)} y={toY(26.9)} textAnchor="middle" className="plan2d-dims">FLEXIBLE CURVED SEATING</text>
       <rect x={toX(62.1)} y={toY(40.7)} width={10.8/SIDE*720} height={7.8/SIDE*720} fill="#d0bd96" fillOpacity=".9" stroke="#52695b" strokeWidth="1.5" strokeDasharray="4 3"/>
       <text x={toX(67.5)} y={toY(36.8)} textAnchor="middle" className="plan2d-dims">RAISED HEN HOUSE</text>
       <rect x={toX(parking.x)} y={toY(parking.y+parking.h)} width={parking.w/SIDE*720} height={parking.h/SIDE*720} fill="#c4bca7" stroke="#665f50" strokeWidth="1.8"/>
