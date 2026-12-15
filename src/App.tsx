@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2, Home, Layers3, Leaf, MapPin, Maximize2, Menu, PawPrint, RotateCcw, Sun, Trees, Users, X, Sprout } from 'lucide-react'
-import SiteScene from './components/SiteScene'
 import SitePlan2D from './components/SitePlan2D'
 import { metrics, zones, initialScenario, type ZoneId } from './data'
 
-type View = 'drone' | 'top' | 'walk' | 'plan'
+type View = 'drone' | 'top' | 'walk' | 'plan' | 'campus' | 'hybrid'
+const SiteScene = lazy(() => import('./components/SiteScene'))
+const CampusPlan2D = lazy(() => import('./components/CampusPlan2D'))
+const CampusHybridPlan2D = lazy(() => import('./components/CampusHybridPlan2D'))
 const icons: Record<ZoneId, typeof Building2> = { campus: Building2, villa: Home, pond: Fish, poultry: Leaf, livestock: PawPrint, cultivation: Flower2, utilities: Sun, mobility: Compass, buffer: Sprout }
 const colors: Record<ZoneId, string> = { campus: '#d8cdb5', villa: '#c5ad8a', pond: '#5babb2', poultry: '#c7a46d', livestock: '#9aaf83', cultivation: '#7e9f63', utilities: '#7895a0', mobility: '#b4a991', buffer: '#6f9567' }
 
@@ -21,12 +23,14 @@ export default function App() {
     <header className="topbar">
       <div className="brand"><div className="brand-mark"><Leaf size={19}/></div><div><div className="brand-name">greenhabitat<span>.</span></div><div className="brand-sub">LIVING CAMPUS · DIGITAL TWIN</div></div></div>
       <div className="topbar-center"><span className="live-dot"/> CONCEPT ENVIRONMENT <span className="top-divider"/> DINDIGUL, TAMIL NADU</div>
-      <div className="topbar-actions"><span className="version-tag">BATCH 06 · SOUTH-ENTRY TEST</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
+      <div className="topbar-actions"><span className="version-tag">BATCH 06.1 · DIMENSIONED PACKING</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
     </header>
     <section className="workspace">
       <aside className="left-rail">
         <div className="rail-label">EXPLORE</div>
-        <button className={`rail-button ${view === 'plan' ? 'active' : ''}`} onClick={() => setView('plan')}><Compass size={18}/><span>2D plan</span></button>
+        <button className={`rail-button ${view === 'plan' ? 'active' : ''}`} onClick={() => setView('plan')}><Compass size={18}/><span>Site plan</span></button>
+        <button className={`rail-button ${view === 'campus' ? 'active' : ''}`} onClick={() => setView('campus')}><Building2 size={18}/><span>Campus plan</span></button>
+        <button className={`rail-button ${view === 'hybrid' ? 'active' : ''}`} onClick={() => setView('hybrid')}><Layers3 size={18}/><span>Hybrid plan</span></button>
         <button className={`rail-button ${view === 'drone' ? 'active' : ''}`} onClick={() => setView('drone')}><Layers3 size={18}/><span>3D view</span></button>
         <button className={`rail-button ${view === 'top' ? 'active' : ''}`} onClick={() => setView('top')}><Compass size={18}/><span>Top view</span></button>
         <button className={`rail-button ${view === 'walk' ? 'active' : ''}`} onClick={() => setView('walk')}><Trees size={18}/><span>Ground view</span></button>
@@ -35,10 +39,10 @@ export default function App() {
         <div className="rail-bottom"><span className="rail-avatar">GH</span><span>v0.3.0</span></div>
       </aside>
       <section className="main-stage">
-        <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Coordinate-based 3-acre layout with a proposed south gate and collision-tested access alignment; road network not yet approved.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
+        <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : view === 'campus' ? 'Circular campus · interior programme' : view === 'hybrid' ? 'Hybrid campus · circular hub + room wings' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Dimension-preserving zone layout with a connected 3 m access network, internal service spine and south entrance.' : view === 'campus' ? 'Explore the original 36 m circular room programme and its geometric constraints.' : view === 'hybrid' ? 'Option C: retain the open circular courtyard and move functional rooms into four rectangular wings.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
         <div className="scene-card">
-          {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={setSelected} view={view}/>}
-          {view !== 'plan' && <>
+          {view === 'plan' ? <SitePlan2D/> : view === 'campus' ? <Suspense fallback={<div className="scene-wrap" style={{display:'grid',placeItems:'center',minHeight:'60vh'}}>Loading campus plan…</div>}><CampusPlan2D/></Suspense> : view === 'hybrid' ? <Suspense fallback={<div className="scene-wrap" style={{display:'grid',placeItems:'center',minHeight:'60vh'}}>Loading hybrid campus plan…</div>}><CampusHybridPlan2D/></Suspense> : <Suspense fallback={<div className="scene-wrap" style={{display:'grid',placeItems:'center',minHeight:'60vh'}}>Loading 3D scene…</div>}><SiteScene selected={selected} onSelect={setSelected} view={view}/></Suspense>}
+          {view !== 'plan' && view !== 'campus' && view !== 'hybrid' && <>
             <div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === 'drone' ? 'DRONE PERSPECTIVE' : view === 'top' ? 'MASTERPLAN TOP VIEW' : 'GROUND PERSPECTIVE'}</div><div className="scene-tools"><button onClick={() => setLegend(v => !v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>
             {legend && <div className="legend-popover"><div className="legend-title">SITE ZONES <button onClick={() => setLegend(false)}><X size={14}/></button></div>{zones.map(z => <button key={z.id} onClick={() => { setSelected(z.id); setLegend(false) }}><i style={{ background: colors[z.id] }}/>{z.name}</button>)}</div>}
             <div className="scene-hint"><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom <b>·</b> <span>CLICK</span> explore zones</div>
@@ -55,6 +59,6 @@ export default function App() {
         <div className="panel-footer"><Droplets size={15}/><span>Planning model only. No live water, feed, energy, production or financial simulation is connected.</span></div>
       </aside>}
     </section>
-    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 06 DRAFT</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
+    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 06.1 CANDIDATE</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
   </main>
 }
