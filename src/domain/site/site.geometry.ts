@@ -38,6 +38,15 @@ export function getSceneZoneCenter(id: ZoneId): [number, number, number] {
   ]
 }
 
+export function rectangleGap(
+  a: {x:number;y:number;width:number;depth:number},
+  b: {x:number;y:number;width:number;depth:number},
+): number {
+  const dx = Math.max(0, a.x-(b.x+b.width), b.x-(a.x+a.width))
+  const dy = Math.max(0, a.y-(b.y+b.depth), b.y-(a.y+a.depth))
+  return Math.hypot(dx,dy)
+}
+
 export function rectangleIntersectionArea(a: SiteRect, b: SiteRect): number {
   return Math.max(0, Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)) *
     Math.max(0, Math.min(a.y+a.depth,b.y+b.depth)-Math.max(a.y,b.y))
