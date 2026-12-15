@@ -94,3 +94,16 @@
 .campus-dimension-head b{font-size:7px;letter-spacing:.3px}
 .campus-dimension-warning{background:#fff8e9;border:1px solid #e8d9b8;border-radius:6px;padding:9px 11px}
 .campus-dimension-warning strong{color:#765c2c}
+
+/* Batch 08: hybrid circular hub with rectangular room wings */
+.campus-hybrid-schedule{width:min(100%,700px);display:flex;flex-direction:column;gap:8px}
+.hybrid-wing-card{background:#fff;border:1px solid #dfe5da;border-radius:7px;padding:10px}
+.hybrid-wing-card header{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;color:#405344;font-size:9px}
+.hybrid-wing-card header span{font-size:8px;color:#899487}
+.hybrid-room-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.hybrid-room-list>div{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:7px;background:#f4f6f0;border-radius:4px;font-size:8px;color:#526653}
+.hybrid-room-list>div b{color:#405344}
+.hybrid-room-list>div strong{grid-column:2;grid-row:1/3;align-self:center;color:#405344}
+.hybrid-wing-card footer{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #edf0e9;padding-top:7px;margin-top:8px;font-size:8px;color:#899487}
+.hybrid-wing-card footer b{color:#526653;white-space:nowrap}
+@media(max-width:600px){.hybrid-room-list{grid-template-columns:1fr}.hybrid-wing-card header{align-items:flex-start;flex-direction:column}}
