@@ -1,7 +1,3 @@
-const scale = 15
-const origin = 80
-const center = 380
-const point = (m: number) => origin + m * scale
 const roomGroups = [
   { title: 'NORTH WING · MENTORBRIDGE', size: '20 × 9 m · 180 m² gross', rooms: [{name:'Classroom A',dim:'10 × 6 m',area:60},{name:'Classroom B',dim:'10 × 6 m',area:60}], residual:60 },
   { title: 'EAST WING · ODC', size: '20 × 9 m · 180 m² gross', rooms: [{name:'ODC workspace',dim:'20 × 9 m',area:180}], residual:0 },
@@ -46,6 +42,14 @@ export default function CampusHybridPlan2D() {
       <div><strong>720 m²</strong><small>Four wings · 180 m² gross each</small></div>
       <div><strong>563 m²</strong><small>Functional room allocations</small></div>
     </div>
+    <section className="campus-hybrid-schedule">
+      <div className="campus-furniture-heading"><strong>Rectangular wing test-fit schedule</strong><span>AREA + NOMINAL ROOM DIMENSIONS</span></div>
+      {roomGroups.map(group=><article className="hybrid-wing-card" key={group.title}>
+        <header><b>{group.title}</b><span>{group.size}</span></header>
+        <div className="hybrid-room-list">{group.rooms.map(room=><div key={room.name}><b>{room.name}</b><span>{room.dim}</span><strong>{room.area} m²</strong></div>)}</div>
+        <footer><span>Unassigned gross balance for partitions / circulation / support</span><b>{group.residual} m²</b></footer>
+      </article>)}
+    </section>
     <section className="campus-hybrid-schedule">
       <div className="campus-furniture-heading"><strong>Rectangular wing test-fit schedule</strong><span>AREA + NOMINAL ROOM DIMENSIONS</span></div>
       {roomGroups.map(group=><article className="hybrid-wing-card" key={group.title}>
