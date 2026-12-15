@@ -64,7 +64,7 @@ for (let i = 0; i < roads.length; i += 1) {
 }
 const roadOverlapArea = roadIntersections.reduce((sum, intersection) => sum + intersection.area, 0)
 const roadArea = roadRawArea - roadOverlapArea
-const serviceSpineArea = area(roads.find(road => road.id === 'service-spine'))
+const serviceSpineArea = overlapArea(roads.find(road => road.id === 'service-spine'), CORE)
 const perimeterBandArea = siteArea - coreArea
 const perimeterRoadArea = roadArea - serviceSpineArea
 const interiorGreen = coreArea - zoneArea - parkingArea - serviceSpineArea
