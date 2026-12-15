@@ -153,3 +153,65 @@ The layout is an area-checked candidate, not an approved masterplan. It still re
 - 3D scene coordinate alignment and browser-based visual validation.
 
 Do not use this concept as construction drawings.
+
+
+## Batch 06.1 revised candidate — dimension-preserving packing and access spine
+
+This section supersedes the earlier Batch 06.1 U-loop candidate above. The previous U-loop geometry and its zone frontage statements are historical and must not be used as the current layout.
+
+### Coordinate schedule
+
+All coordinates are measured from the south-west property corner. X increases east; Y increases north. The usable inner envelope is 104.184 × 104.184 m, from (3,3) to (107.184,107.184).
+
+| Zone | X (m) | Y (m) | Width (m) | Depth (m) | Area |
+|---|---:|---:|---:|---:|---:|
+| Circular campus | 3 | 3 | 40 | 40 | 1,600 m² |
+| Fodder & cultivation | 3 | 43 | 70 | 40 | 2,800 m² |
+| Poultry system | 18 | 85.184 | 50 | 22 | 1,100 m² |
+| Fish pond | 48 | 3 | 25 | 40 | 1,000 m² |
+| Utilities & storage | 76 | 3 | 26 | 25 | 650 m² |
+| Private villa | 76 | 28 | 26 | 25 | 650 m² |
+| Dairy & goats | 76 | 53 | 30 | 50 | 1,500 m² |
+
+The utilities rectangle is rotated from its programme module of 25 × 26 m to 26 × 25 m. All seven approved areas and module dimensions are preserved exactly. The arrival / parking court is 15 × 15.6896 m = 235.344 m² at (3, 91.4944), touching the west lane and north connector.
+
+### Access network
+
+The current 3 m access network is not the previous U-loop. It comprises:
+- West lane: x=0..3, y=3..110.184.
+- Internal service spine: x=73..76, y=3..110.184.
+- North connector: x=0..110.184, y=107.184..110.184.
+- South entrance approach: x=0..3, y=0..3.
+
+The two 3 × 3 m junction overlaps are counted once. The resulting connected road union is 964.656 m². The parking court is 235.344 m². Total mobility is exactly 1,200 m².
+
+Direct road frontage is provided to every zone: campus 40 m, cultivation 80 m, poultry 50 m, pond 40 m, utilities 25 m, villa 25 m and livestock 50 m. The parking court touches the north connector and west lane.
+
+### Revised area reconciliation
+
+- Site square: 110.184² = 12,140.513856 m².
+- Interior square: 104.184² = 10,854.305856 m².
+- Seven functional zones: 9,300 m².
+- Internal spine road: 312.552 m².
+- Interior green residual: 1,006.409856 m².
+- Perimeter band: 1,286.208 m².
+- Perimeter road union: 652.104 m².
+- Perimeter green residual: 634.104 m².
+- Total road union: 964.656 m².
+- Parking: 235.344 m².
+- Total mobility: 1,200 m².
+- Total green reserve: 1,640.513856 m².
+- Total site reconciliation residual: 0 m² against the rounded square.
+
+An independent Shapely audit confirmed valid polygons, no positive-area overlaps between zones/roads/parking, all zones and parking inside the inner envelope, a single connected road polygon, and the frontage lengths above.
+
+### Remaining gates
+
+The coordinate and area packing now passes. This does not yet validate:
+- Vehicle swept paths, turning radii, emergency-vehicle access or actual parking stall layout.
+- Whether roads may occupy the provisional boundary-clearance band under local rules.
+- Structural design and biosecurity for the elevated poultry-over-pond concept; that vertical arrangement is not represented as solved.
+- Drainage, water, soil, flood risk, animal welfare or local planning approval.
+- Construction-level internal building footprints and operational separation.
+
+The 3D zone pads, road network and parking court have been updated to these coordinates. The current preview build is READY; visual QA remains pending because Vercel SSO protects the preview. This is not a surveyed or construction plan.
