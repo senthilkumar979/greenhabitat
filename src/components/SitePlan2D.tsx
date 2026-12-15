@@ -7,6 +7,7 @@ import { calculateWaterAvailability } from '../domain/farm/water-availability'
 import { calculateDripIrrigation } from '../domain/farm/drip-irrigation'
 import { auditFertigation, auditWaterQuality, auditWastewater, WATER_TREATMENT_PATHS, WATER_SERVICE_CLASSES, WASTEWATER_STREAMS } from '../domain/farm/water-systems'
 import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
+import { auditWasteStreams, auditCompostBatch, auditBiogas, auditNutrientReuse, auditDisposalRecord, WASTE_STREAMS } from '../domain/farm/waste-management'
 
 const SIDE = SITE_GEOMETRY.sideM
 const CLEAR = SITE_GEOMETRY.clearanceM
@@ -22,6 +23,11 @@ const dripIrrigationAudit = calculateDripIrrigation()
 const waterQualityAudit = auditWaterQuality()
 const fertigationAudit = auditFertigation()
 const wastewaterAudit = auditWastewater()
+const wasteStreamAudit = auditWasteStreams()
+const compostBatchAudit = auditCompostBatch()
+const biogasAudit = auditBiogas()
+const nutrientReuseAudit = auditNutrientReuse()
+const disposalRecordAudit = auditDisposalRecord()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -258,6 +264,58 @@ export default function SitePlan2D() {
         {wastewaterAudit.missing.length} of {WASTEWATER_STREAMS.length * 3} stream-volume / treatment / approval fields are unset.
         {WASTEWATER_STREAMS.map(stream => <span key={stream.id}> {stream.label}: {stream.route} </span>)}
         Keep sewage, manure washdown, poultry leachate, aquaculture sludge, filter backwash and contaminated runoff separate from clean stormwater. Reuse on edible crops or discharge requires treatment validation, solids/sludge management, monitoring, site risk assessment and applicable written approvals. No wastewater reuse or pond return is assumed.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 18 · waste generation and collection.</strong>
+        <b>{wasteStreamAudit.status === 'incomplete' ? 'SOURCE DATA REQUIRED' : wasteStreamAudit.status === 'invalid' ? 'INVALID SOURCE DATA' : wasteStreamAudit.status === 'attention' ? 'ROUTE / SEGREGATION REVIEW REQUIRED' : 'SCREENING TOTALS AVAILABLE'}.</b>
+        {wasteStreamAudit.status === 'incomplete'
+          ? ` ${wasteStreamAudit.missing.length} of ${WASTE_STREAMS.length * 9} source characterisation, quantity, collection and routing fields are unset. No waste-generation or recoverable-mass estimate is published.`
+          : wasteStreamAudit.status === 'invalid'
+            ? ` ${wasteStreamAudit.invalid.join(' ')}`
+            : ` Collected wet material: ${wasteStreamAudit.totals!.collectedWetKgPerDay.toFixed(1)} kg/day; accepted after recorded contamination: ${wasteStreamAudit.totals!.acceptedWetKgPerDay.toFixed(1)} kg/day; total solids: ${wasteStreamAudit.totals!.totalSolidsKgPerDay.toFixed(1)} kg/day; volatile solids: ${wasteStreamAudit.totals!.volatileSolidsKgPerDay.toFixed(1)} kg/day.`}
+        {WASTE_STREAMS.map(stream => <span key={stream.id}> {stream.label}: {stream.handlingNote} </span>)}
+        All five stream inputs default to null. Weigh representative daily flows and obtain solids / contamination characterisation before sizing storage or processing equipment. Keep clean stormwater, sewage, manure washdown, poultry leachate and aquaculture sludge segregated.
+        {wasteStreamAudit.issues.length ? ' ' + wasteStreamAudit.issues.join(' ') : ''}
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 18 · composting and maturation.</strong>
+        <b>{compostBatchAudit.status === 'incomplete' ? 'BATCH DATA REQUIRED' : compostBatchAudit.status === 'invalid' ? 'INVALID BATCH RECORD' : compostBatchAudit.status === 'attention' ? 'PROCESS CONTROLS NEED ATTENTION' : 'MEASURED BATCH BALANCE AVAILABLE'}.</b>
+        {compostBatchAudit.status === 'incomplete'
+          ? ` ${compostBatchAudit.missing.length} of 10 batch mass, moisture, maturation, test and containment fields are unset.`
+          : compostBatchAudit.status === 'invalid'
+            ? ` ${compostBatchAudit.invalid.join(' ')}`
+            : ` Measured mass loss: ${compostBatchAudit.measuredMassLossKg!.toFixed(1)} kg (${compostBatchAudit.measuredMassLossPercent!.toFixed(1)}% of recorded feedstock mass).`}
+        Record each batch's incoming materials, moisture basis, process time/temperature log, finished mass, maturity and pathogen validation, runoff containment and covered storage. Mass loss is an observed wet-mass difference, not a measure of organic-matter destruction or compost quality.
+        {compostBatchAudit.issues.length ? ' ' + compostBatchAudit.issues.join(' ') : ''}
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 18 · anaerobic digestion / biogas feasibility.</strong>
+        <b>{biogasAudit.status === 'incomplete' ? 'FEEDSTOCK + BMP DATA REQUIRED' : biogasAudit.status === 'invalid' ? 'INVALID INPUTS' : biogasAudit.status === 'attention' ? 'SAFETY / DIGESTATE REVIEW REQUIRED' : 'METHANE POTENTIAL SCREENING AVAILABLE'}.</b>
+        {biogasAudit.status === 'incomplete'
+          ? ` ${biogasAudit.missing.length} of 8 feedstock, laboratory methane-potential, capture and safety / digestate fields are unset. No biogas yield is assumed.`
+          : biogasAudit.status === 'invalid'
+            ? ` ${biogasAudit.invalid.join(' ')}`
+            : ` Volatile solids: ${biogasAudit.volatileSolidsKgPerDay!.toFixed(2)} kg/day; indicative captured methane from entered BMP and capture efficiency: ${biogasAudit.capturedMethaneNm3PerDay!.toFixed(2)} Nm³/day.`}
+        Methane potential must come from representative laboratory biochemical methane potential testing; capture efficiency must be justified by process data. This is not a reactor, gas-holder, CHP or safety design. Require gas-tight equipment, H₂S / condensate management, pressure relief, ventilation, hazardous-area review, trained operators and a validated digestate route.
+        {biogasAudit.issues.length ? ' ' + biogasAudit.issues.join(' ') : ''}
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 18 · organic fertiliser inventory and nutrient reuse.</strong>
+        <b>{nutrientReuseAudit.status === 'incomplete' ? 'PRODUCT LAB DATA REQUIRED' : nutrientReuseAudit.status === 'invalid' ? 'INVALID INPUTS' : nutrientReuseAudit.status === 'attention' ? 'LAND-APPLICATION CONTROLS NEED ATTENTION' : 'NUTRIENT INVENTORY AVAILABLE'}.</b>
+        {nutrientReuseAudit.status === 'incomplete'
+          ? ` ${nutrientReuseAudit.missing.length} of 8 product laboratory, mass, destination-area and approval fields are unset.`
+          : nutrientReuseAudit.status === 'invalid'
+            ? ` ${nutrientReuseAudit.invalid.join(' ')}`
+            : ` Tested nutrient inventory: N ${nutrientReuseAudit.nutrientInventoryKg!.nitrogen.toFixed(2)} kg, P ${nutrientReuseAudit.nutrientInventoryKg!.phosphorus.toFixed(2)} kg, K ${nutrientReuseAudit.nutrientInventoryKg!.potassium.toFixed(2)} kg. Inventory per entered destination area: N ${nutrientReuseAudit.nutrientLoadingKgPerHa!.nitrogen.toFixed(2)}, P ${nutrientReuseAudit.nutrientLoadingKgPerHa!.phosphorus.toFixed(2)}, K ${nutrientReuseAudit.nutrientLoadingKgPerHa!.potassium.toFixed(2)} kg/ha.`}
+        Link every product lot to laboratory results, batch identity, storage location, quantity issued, destination plot and application record. Nutrient inventory is not an application recommendation; crop demand, soil tests, nutrient availability, contaminant limits and written permissions govern reuse.
+        {nutrientReuseAudit.issues.length ? ' ' + nutrientReuseAudit.issues.join(' ') : ''}
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 18 · authorised disposal and transfer records.</strong>
+        <b>{disposalRecordAudit.status === 'incomplete' ? 'DISPOSAL EVIDENCE REQUIRED' : disposalRecordAudit.status === 'invalid' ? 'INVALID DISPOSAL RECORD' : disposalRecordAudit.status === 'attention' ? 'AUTHORISATION / RECEIPT NEEDS REVIEW' : 'DISPOSAL RECORD COMPLETE'}.</b>
+        {disposalRecordAudit.missing.length} of 5 disposal mass, receiving-facility, authorisation, transfer-document and final-receipt fields are unset.
+        Retain dated weighbridge tickets, waste classification, carrier / receiver details, authorisation evidence and final receipt for every off-site transfer. This single-record template is not a statutory waste manifest and does not determine legal waste classification.
+        {disposalRecordAudit.issues.length ? ' ' + disposalRecordAudit.issues.join(' ') : ''}
       </div>
       <div className="plan2d-warning plan2d-neutral">
         <strong>Batch 14 · water demand and storage sizing.</strong>

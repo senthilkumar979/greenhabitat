@@ -414,3 +414,36 @@ Six streams are explicitly separated: livestock manure / yard washdown, domestic
 The model documents candidate handling routes but does not infer that any stream is safe to discharge or reuse. In particular, it does not permit assumed return of aquaculture discharge to the pond or untreated reuse on edible crops. Design must address screening and solids separation, sludge storage / dewatering, containment, treatment performance, monitoring, safe disposal, stormwater separation and applicable written permissions.
 
 **Batch 17 status:** water-quality, fertigation and wastewater readiness structures are implemented with unset site inputs. No water-quality compliance, treatment sizing, wastewater capacity, discharge approval or reuse permission is claimed. Laboratory analysis, flow measurement, site-specific process design and regulatory review remain prerequisites.
+
+
+## Batch 18 — waste management and circular economy
+
+Batch 18 adds `src/domain/farm/waste-management.ts` and five readiness / accounting panels to the 2D plan. It separates source characterisation, compost batch accounting, anaerobic-digestion screening, nutrient inventory and off-site disposal evidence.
+
+### Waste streams and collection
+
+Five independently tracked source streams are included: cattle/goat manure, poultry litter, crop/fodder residues, aquaculture sludge and green/food waste. Each stream has nine nullable fields for wet mass, total solids, volatile solids as a share of total solids, collection efficiency, contamination share, source characterisation, source segregation, processing route and route approval. All 45 source fields default to `null`.
+
+Where complete inputs are supplied, the screening model estimates collected wet mass, accepted wet mass after the entered contamination share, total solids and volatile solids. It does not estimate animal excretion, litter production, crop residue yield, sludge production or collection efficiency from herd size or generic coefficients. Weigh actual streams and use representative laboratory characterisation before sizing equipment.
+
+### Composting and maturation records
+
+A compost batch tracks feedstock mass, measured finished mass, initial and finished moisture, maturation duration, time/temperature log completeness, maturity test, pathogen validation, runoff containment and covered storage. All 10 fields default to `null`. The model reports only the measured wet-mass difference and percentage loss when a complete, internally consistent batch record is entered. Wet-mass loss is not equivalent to organic-matter destruction, sanitisation or product maturity.
+
+Process control limits and acceptance criteria must be selected by the responsible process designer and competent laboratory. Provide impermeable/contained handling surfaces where required, leachate collection, stormwater separation, odour/vector controls, batch traceability and controlled finished-product storage.
+
+### Anaerobic digestion feasibility
+
+Eight nullable inputs cover daily feedstock mass, total solids, volatile solids fraction, laboratory-measured biochemical methane potential (BMP), justified gas-capture efficiency, gas-safety review, digestate analysis and approved digestate destination. No default methane yield or assumed biogas output is used. When complete, the model multiplies measured volatile-solids loading by entered BMP and capture efficiency to produce an indicative captured-methane screening value.
+
+This is not a digester sizing, gas-holder, CHP, energy-yield, emissions, financial or hazardous-area design. Actual feasibility requires feedstock consistency, BMP testing, inhibition / contamination assessment, process temperature and retention-time design, gas cleaning, pressure relief, ventilation, H₂S management, fire/explosion protection, operator competence and a permitted digestate route.
+
+### Nutrient inventory and reuse
+
+The nutrient ledger records tested product mass, laboratory N/P/K percentages, destination area, nutrient-management-plan confirmation and land-application approval. All eight inputs default to `null`. It computes nutrient inventory and a simple inventory-per-entered-area ratio only; it does not prescribe application rates. Soil tests, crop demand, nutrient availability, product contaminants, groundwater protection, seasonal restrictions and applicable permissions must be assessed before land application.
+
+### Disposal and transfer evidence
+
+The disposal record captures monthly mass, receiving facility, facility authorisation, transfer-document reference and final receipt. All five fields default to `null`. This is an internal traceability aid, not a statutory manifest or a legal waste-classification tool. Retain the required records under applicable Tamil Nadu and Indian waste rules after professional classification and compliance review.
+
+**Batch 18 status:** pure screening and record-readiness functions are implemented. No feedstock quantities, compost outputs, methane yields, nutrient concentrations, waste approvals or disposal destinations are invented. No automatic transfer of manure, poultry litter, aquaculture sludge, digestate or compost to edible-crop land is authorised by this model. Site-specific weighing, accredited laboratory analysis, process engineering, animal-health review and regulatory approval remain prerequisites.
