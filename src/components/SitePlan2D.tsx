@@ -1,9 +1,10 @@
 import { zones } from '../data'
-import { SITE_GEOMETRY } from '../domain/site/site.geometry'
+import { SITE_GEOMETRY, auditSiteGeometry } from '../domain/site/site.geometry'
 
 const SIDE = SITE_GEOMETRY.sideM
 const CLEAR = SITE_GEOMETRY.clearanceM
 const INNER = SITE_GEOMETRY.interiorSideM
+const geometryAudit = auditSiteGeometry()
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
   label: z.label, dims: `${z.width} × ${z.depth} m`,
@@ -81,7 +82,8 @@ export default function SitePlan2D() {
       <div><strong>{boundaryClearanceArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>3 m perimeter clearance band</small></div>
     </div>
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 06 · 3 m east-side access-spine test</strong><span>PARTIAL GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 07 · shared geometry + access-spine diagnostic</strong><span>PARTIAL GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-warning"><strong>Canonical geometry audit: {geometryAudit.zonesDoNotOverlap && geometryAudit.allZonesInsideEnvelope ? 'PASS' : 'FAIL'}.</strong> {SITE_GEOMETRY.zones.length} zone envelopes are sourced from the shared geometry model used by the 2D and 3D views. Pairwise overlap findings: {geometryAudit.overlaps.length}; out-of-bounds zones: {geometryAudit.outOfBounds.length}. This verifies rectangle geometry only, not operational access.</div>
       <div className="plan2d-audit-grid">
         <div><b>{spineArea.toFixed(1)} m²</b><small>3 m east-side spine area</small></div>
         <div><b>{(1200-spineArea).toFixed(1)} m²</b><small>Mobility budget remaining</small></div>
