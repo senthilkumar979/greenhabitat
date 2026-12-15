@@ -42,6 +42,9 @@ export function auditCirculation() {
   return {
     roadAreaM2,
     mobilityBudgetM2: 1200,
+    screeningWidthM: SITE_GEOMETRY.roadWidthScreeningM,
+    candidateWidthM: roads.length === 1 ? roads[0].widthM : Math.min(...roads.map(road => road.widthM)),
+    widthMeetsScreeningTarget: roads.every(road => road.widthM >= SITE_GEOMETRY.roadWidthScreeningM),
     mobilityBudgetRemainingM2: 1200 - roadAreaM2,
     zoneAccess,
     connectedZoneCount: zoneAccess.filter(item => item.touchesCandidateRoad).length,
