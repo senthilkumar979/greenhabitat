@@ -86,8 +86,8 @@ export default function SitePlan2D() {
       {[5.3,6.5,7.7].map((r,i)=><path key={r} d={`M ${toX(23-r)} ${toY(23)} A ${r/SIDE*720} ${r/SIDE*720} 0 0 0 ${toX(23+r)} ${toY(23)}`} fill="none" stroke={i===1?'#8a7658':'#a58e6b'} strokeWidth={i===1?4:3} strokeLinecap="round"/>)}
       <rect x={toX(18.5)} y={toY(18.4)} width={9/SIDE*720} height={2.6/SIDE*720} rx="2" fill="#8b6b4c" stroke="#5d4938" strokeWidth="1.2"/>
       <text x={toX(23)} y={toY(16.7)} textAnchor="middle" className="plan2d-dims">9 × 2.6 m STAGE · SOUTH</text>
-      <rect x={toX(29.6)} y={toY(31)} width={1.5/SIDE*720} height={15/SIDE*720} fill="#d7e5d7" stroke="#47745a" strokeWidth="1" strokeDasharray="3 2"/>
-      <text x={toX(30.35)} y={toY(23)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(30.35)} ${toY(23)})`}>1.5 m ACCESS ROUTE</text>
+      <rect x={toX(30.45)} y={toY(31)} width={1.5/SIDE*720} height={15/SIDE*720} fill="#d7e5d7" stroke="#47745a" strokeWidth="1" strokeDasharray="3 2"/>
+      <text x={toX(31.2)} y={toY(23)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(30.35)} ${toY(23)})`}>1.5 m ACCESS ROUTE</text>
       <rect x={toX(24.2)} y={toY(26.5)} width={3/SIDE*720} height={2/SIDE*720} rx="1" fill="#d7e5d7" stroke="#47745a" strokeWidth="1.2"/>
       <text x={toX(25.7)} y={toY(27.5)} textAnchor="middle" className="plan2d-dims">LEVEL VIEWING BAY</text>
       <text x={toX(23)} y={toY(33)} textAnchor="middle" className="plan2d-dims">AUDIENCE · THREE CURVED TIERS</text>
