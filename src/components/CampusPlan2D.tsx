@@ -61,5 +61,20 @@ export default function CampusPlan2D() {
     </div>
     <div className="campus-plan-note"><strong>Important:</strong> This is a programme adjacency diagram, not a dimensioned architectural floor plan. Room bays are sector-shaped planning modules with nominal area allocations; white gaps on the inner ring indicate conceptual door positions. They are not surveyed net internal areas. The annular circulation band is diagrammed at approximately 2.9 m radial depth, about 190 m² gross. A provisional WC block is shown on the east side. Confirm accessible WC count, fixtures, privacy lobbies, plumbing risers and actual usable dimensions in the architectural plan. Doors, wall thicknesses, accessible turning spaces, fire exits, travel distances, ventilation, daylight and structural grid require architectural coordination. The 753 m² programme remains approximate; the 36 m / 18 m annulus has approximately 763 m² gross area, and the 10.4 m² difference is only gross geometric headroom, not a verified wall allowance.</div>
     <div className="campus-room-list">{rooms.map(r=><div key={r.name}><i style={{background:r.color}}/><b>{r.name}</b><span>{r.area} m²</span>{r.note&&<small>{r.note}</small>}</div>)}</div>
+
+    <section className="campus-furniture">
+      <div className="campus-furniture-heading"><strong>Furniture test-fit study</strong><span>SYMBOLIC BLOCKS · NOT TO SCALE</span></div>
+      <div className="campus-furniture-grid">
+        <article><b>MentorBridge classrooms A + B</b><small>Illustrative 20 learner desks per room, teacher position and clear central aisle.</small><div className="furniture-room classroom">{Array.from({length:20},(_,i)=><i key={i}/>)}<em>TEACH</em></div></article>
+        <article><b>ODC workspace</b><small>25 workstation blocks in a 5 × 5 study; 5 additional flexible seats remain unplaced.</small><div className="furniture-room odc">{Array.from({length:25},(_,i)=><i key={i}/>)}<em>FLEX +5</em></div></article>
+        <article><b>Large conference · 45 m²</b><small>One central table with illustrative 12 chair symbols.</small><div className="furniture-room conference"><i className="meeting-table"/>{Array.from({length:12},(_,i)=><i key={i}/> )}</div></article>
+        <article><b>Small conference · 25 m²</b><small>Compact meeting table with illustrative 8 chair symbols.</small><div className="furniture-room small-conference"><i className="meeting-table"/>{Array.from({length:8},(_,i)=><i key={i}/> )}</div></article>
+        <article><b>Reception · 45 m²</b><small>Reception counter and waiting seats; visitor queue kept out of the inner route.</small><div className="furniture-room reception"><i className="counter"/>{Array.from({length:4},(_,i)=><i key={i}/> )}</div></article>
+        <article><b>Kitchen + dining · 65 m²</b><small>Service counter and four shared tables; kitchen equipment and clearances unresolved.</small><div className="furniture-room dining"><i className="counter"/>{Array.from({length:4},(_,i)=><i key={i}/> )}</div></article>
+        <article><b>Manager office · 18 m²</b><small>Desk, task chair and two visitor chairs.</small><div className="furniture-room office"><i className="counter"/>{Array.from({length:3},(_,i)=><i key={i}/> )}</div></article>
+        <article><b>IT / server + storage</b><small>Rack and shelving footprints only; ventilation, fire protection and access clearances need design.</small><div className="furniture-room support">{Array.from({length:5},(_,i)=><i key={i}/> )}</div></article>
+      </div>
+      <p className="campus-furniture-note">These are programme-level furniture symbols, not fitted layouts. They do not prove that the furniture fits inside the current sector-shaped room bays. The next architectural test must use surveyed internal faces, wall thicknesses, columns, door swings, accessible routes, actual furniture dimensions and required clearances. The classroom 20-desk sketch is a starting test, not a confirmed 20–25 learner capacity; the ODC 25 + 5-flex arrangement is also unverified.</p>
+    </section>
   </div>
 }
