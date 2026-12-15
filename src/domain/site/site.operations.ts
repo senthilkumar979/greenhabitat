@@ -1,4 +1,4 @@
-import { SITE_GEOMETRY, getZoneRect } from './site.geometry'
+import { getZoneRect } from './site.geometry'
 
 export type LocalRect = {
   id: string
