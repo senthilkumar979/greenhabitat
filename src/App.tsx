@@ -21,7 +21,7 @@ export default function App() {
     <header className="topbar">
       <div className="brand"><div className="brand-mark"><Leaf size={19}/></div><div><div className="brand-name">greenhabitat<span>.</span></div><div className="brand-sub">LIVING CAMPUS · DIGITAL TWIN</div></div></div>
       <div className="topbar-center"><span className="live-dot"/> CONCEPT ENVIRONMENT <span className="top-divider"/> DINDIGUL, TAMIL NADU</div>
-      <div className="topbar-actions"><span className="version-tag">BATCH 17 · WATER QUALITY + WASTEWATER</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
+      <div className="topbar-actions"><span className="version-tag">BATCH 18 · WASTE + CIRCULAR ECONOMY</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
     </header>
     <section className="workspace">
       <aside className="left-rail">
@@ -55,6 +55,6 @@ export default function App() {
         <div className="panel-footer"><Droplets size={15}/><span>Planning model only. No live water, feed, energy, production or financial simulation is connected.</span></div>
       </aside>}
     </section>
-    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 08 CANDIDATE</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
+    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 18</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
   </main>
 }
