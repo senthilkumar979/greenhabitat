@@ -43,7 +43,7 @@ const parkingArea = parking.w * parking.h
 const mobilityArea = roadArea + parkingArea
 const totalZoneArea = zoneAreaResults.reduce((sum, z) => sum + z.calculated, 0)
 const zoneAreaSum = polygonZones.reduce((sum, z) => sum + z.area, 0)
-const roadAreaInside = roadRects[1].w * roadRects[1].h
+const roadAreaInside = roadRects[1].w * (roadRects[1].h - 3)
 const perimeterRoadArea = roadArea - roadAreaInside
 const perimeterBand = SIDE * SIDE - INNER * INNER
 const bufferCore = INNER * INNER - totalZoneArea - parkingArea - roadAreaInside
