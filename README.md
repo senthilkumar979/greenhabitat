@@ -314,3 +314,41 @@ All seven inputs are intentionally `null` by default. The project does not yet h
 The model is an operating-demand calculator, not a water-source feasibility study. It does not yet model borewell yield, rainwater harvesting, storage recovery, peak-hour flow, water treatment, wastewater, stormwater, fire reserve or drought scenarios. Potable, livestock, irrigation and aquaculture water-quality specifications must be handled separately.
 
 **Batch 14 status:** the calculation path and input validation are implemented. No water-demand figure or tank capacity is claimed until project-specific inputs are provided.
+
+
+## Batch 15 — water infrastructure and availability screening
+
+Batch 15 adds `src/domain/farm/water-availability.ts`. It keeps water availability separate from the Batch 14 water-demand calculator.
+
+### Rainwater harvesting calculation
+
+The screening equation is:
+
+`harvestable litres/year = roof catchment m² × annual rainfall mm × runoff coefficient × collection efficiency × (1 − first-flush loss fraction)`
+
+The conversion works because 1 mm of rainfall over 1 m² represents 1 litre before losses. The model also reports the annual total divided by 365 as an **annual-average equivalent only**; it is not a dependable daily yield and must not be used as a dry-season supply guarantee.
+
+### Inputs deliberately left unset
+
+All nine inputs default to `null`:
+- Effective connected roof catchment area.
+- Design annual rainfall.
+- Roof runoff coefficient.
+- Collection efficiency.
+- First-flush / discard loss.
+- Usable rainwater storage capacity.
+- Sustainable borewell yield.
+- Confirmed external-source delivery capacity.
+- Dry-season source-availability percentage.
+
+The model returns an incomplete status until every input is supplied and validated. Coefficients are constrained to 0–1 and percentage inputs to 0–100. No local rainfall average, roof size, borewell yield or supplier capacity is invented.
+
+### Storage, dry-season and water-quality limits
+
+Annual harvest potential is not the same as storage adequacy. The entered storage volume is displayed separately; the model does not cap annual harvest by tank capacity or claim that a tank will capture all annual runoff. Tank sizing needs event-level rainfall, demand time series, first-flush diversion, overflow, drawdown rules and dry-season carry-over.
+
+Borewell and external-source capacities are reported separately from harvested rainwater. The dry-season source indicator applies the user-entered availability percentage to the combined rated borewell/external capacity; it is a screening assumption, not a hydrogeological guarantee or utility commitment. A measured pumping test and documented supply schedule are required.
+
+Potable, livestock drinking, irrigation, aquaculture make-up, cleaning and fire-water requirements must remain separate quality / service classes in detailed design. Treatment, disinfection, cross-connection prevention, wastewater, stormwater drainage and aquaculture water-quality controls are not designed by this calculator. Do not combine source capacity with Batch 14 demand until both sides are populated with comparable seasonal and service-level assumptions.
+
+**Batch 15 status:** deterministic calculator and UI readiness reporting added. All availability inputs remain unset, so the current UI correctly publishes no numeric water-supply estimate. This is a planning model, not a water-resource assessment or engineering design.

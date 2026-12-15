@@ -3,6 +3,7 @@ import { SITE_GEOMETRY, auditSiteGeometry, auditZoneAdjacencies } from '../domai
 import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.circulation'
 import { auditFarmCapacity } from '../domain/farm/capacity'
 import { calculateDailyWaterDemand } from '../domain/farm/water-demand'
+import { calculateWaterAvailability } from '../domain/farm/water-availability'
 import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
 const SIDE = SITE_GEOMETRY.sideM
@@ -14,6 +15,7 @@ const zoneAdjacencies = auditZoneAdjacencies()
 const operationalAudit = auditOperationalLayout()
 const farmCapacityAudit = auditFarmCapacity()
 const waterDemandAudit = calculateDailyWaterDemand()
+const waterAvailabilityAudit = calculateWaterAvailability()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -205,6 +207,15 @@ export default function SitePlan2D() {
         Geometry checks: {operationalAudit.boundsPass ? 'all subzones/buffers inside parent envelopes' : 'OUT OF BOUNDS'},
         {operationalAudit.subzonesDoNotOverlap ? ' no subzone overlaps' : ' SUBZONE OVERLAPS DETECTED'}.
         The 2 m width is a configurable modelling assumption, not a statutory or veterinary standard.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 15 · rainwater and source availability.</strong>
+        <b>{waterAvailabilityAudit.status === 'calculated' ? 'CALCULATED' : 'NOT CALCULABLE — SITE INPUTS REQUIRED'}.</b>
+        {waterAvailabilityAudit.status === 'incomplete'
+          ? ` ${waterAvailabilityAudit.missing.length} of 9 availability inputs are unset. No harvest or source-capacity figure is published.`
+          : ` Annual harvestable rainwater: ${(waterAvailabilityAudit.annualHarvestableLitres! / 1000).toFixed(1)} kL/year; annual-average equivalent: ${waterAvailabilityAudit.averageHarvestableLitresPerDay!.toFixed(0)} L/day (not a dependable daily yield). Rated borewell + external capacity: ${waterAvailabilityAudit.ratedSourceCapacityLitresPerDay!.toFixed(0)} L/day; indicative dry-season source availability: ${waterAvailabilityAudit.indicativeDrySeasonSourceLitresPerDay!.toFixed(0)} L/day. Entered rainwater storage: ${waterAvailabilityAudit.storageCapacityM3!.toFixed(1)} m³.`}
+        Formula: roof area × annual rainfall × runoff coefficient × collection efficiency × (1 − first-flush loss).
+        Borewell and external delivery capacity are kept separate from rainwater harvesting. Storage adequacy is not inferred from annual rainfall; it needs event-level rainfall, demand, overflow and operating-rule time series.
       </div>
       <div className="plan2d-warning plan2d-neutral">
         <strong>Batch 14 · water demand and storage sizing.</strong>
