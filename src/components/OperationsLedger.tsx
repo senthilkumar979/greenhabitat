@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
   OPERATION_TYPES, OPERATION_ZONES, OPERATIONS_LEDGER_STORAGE_KEY,
   readOperationsLedger, serialiseOperationsLedger, validateOperationDraft,
@@ -10,7 +10,7 @@ function localDate() {
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')
 }
 function emptyDraft(): OperationDraft {
-  return { date: localDate(), type: 'feeding', zone: 'livestock', quantity: '', unit: 'kg', notes: '' }
+  return { date: localDate(), type: 'feeding', zone: 'livestock', quantity: '', unit: '', notes: '' }
 }
 function loadInitialRecords() {
   try { return readOperationsLedger(window.localStorage.getItem(OPERATIONS_LEDGER_STORAGE_KEY)) }
@@ -22,24 +22,26 @@ export default function OperationsLedger() {
   const [draft, setDraft] = useState<OperationDraft>(emptyDraft)
   const [issues, setIssues] = useState<string[]>([])
   const [storageError, setStorageError] = useState('')
+  const [dirty, setDirty] = useState(false)
   const [loadWarning, setLoadWarning] = useState(initial.status === 'recovered'
     ? 'Some unreadable records were skipped. Export and inspect the remaining data.'
     : initial.status === 'invalid' ? 'Saved data could not be read. New entries can still be recorded in this session.' : '')
   useEffect(() => {
+    if (!dirty) return
     try {
       window.localStorage.setItem(OPERATIONS_LEDGER_STORAGE_KEY, serialiseOperationsLedger(records))
       setStorageError('')
     } catch {
       setStorageError('Browser storage is unavailable or full. Export the log before leaving this page.')
     }
-  }, [records])
+  }, [records, dirty])
   const todayCount = useMemo(() => records.filter(r => r.date === localDate()).length, [records])
   const latest = records.slice(0, 8)
   const updateDraft = (key: keyof OperationDraft, value: string) => {
     setDraft(current => ({ ...current, [key]: value }))
     setIssues([])
   }
-  const addRecord = (event: React.FormEvent<HTMLFormElement>) => {
+  const addRecord = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const validation = validateOperationDraft(draft)
     if (validation.length) { setIssues(validation); return }
@@ -51,9 +53,13 @@ export default function OperationsLedger() {
       notes: draft.notes.trim(), recordedAt: new Date().toISOString(),
     }
     setRecords(current => [record, ...current])
+    setDirty(true)
     setDraft(emptyDraft()); setIssues([]); setLoadWarning('')
   }
-  const removeRecord = (id: string) => setRecords(current => current.filter(r => r.id !== id))
+  const removeRecord = (id: string) => {
+    setRecords(current => current.filter(r => r.id !== id))
+    setDirty(true)
+  }
   const exportRecords = () => {
     const blob = new Blob([serialiseOperationsLedger(records)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
