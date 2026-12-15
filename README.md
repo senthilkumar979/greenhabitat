@@ -1,5 +1,7 @@
 # GreenHabitat — Interactive 3D Digital Twin
 
+GreenHabitat is a concept digital twin for a mixed-use farm and community campus in Tamil Nadu. MentorBridge is planned as an informal, not-for-profit community centre for free mentoring, occasional workshops and community meetups; it is not currently intended as a formal school, college or registered vocational-training institute. The ODC is a separate operational use and requires independent occupancy review.
+
 Batch 04 introduces a coordinate-based 2D reference plan and aligns the 3D zone envelopes to its seven rectangular zone placements.
 
 ## Batch 04 reference geometry
