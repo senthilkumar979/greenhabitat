@@ -86,7 +86,7 @@ export default function SitePlan2D() {
       <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)-5} textAnchor="middle" className="plan2d-label">ARRIVAL</text>
       <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)+12} textAnchor="middle" className="plan2d-dims">15 × 15.69 m</text>
       {roadRects.map((r, i) => <rect key={i} x={toX(r.x)} y={toY(r.y+r.h)} width={r.w/SIDE*720} height={r.h/SIDE*720}
-        fill="#4d91a6" fillOpacity=".56" stroke="#245f75" strokeWidth="1.5"/>)}
+        fill="#4d91a6" stroke="#245f75" strokeWidth="1.5"/>)}
       <text x={toX(1.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(1.5)} ${toY(55)})`}>3 m WEST LANE</text>
       <text x={toX(74.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(74.5)} ${toY(55)})`}>3 m INTERNAL SPINE</text>
       <text x={toX(SIDE/2)} y={toY(SIDE-4.5)} textAnchor="middle" className="plan2d-dims">3 m NORTH CONNECTOR</text>
