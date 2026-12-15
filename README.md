@@ -214,4 +214,4 @@ The coordinate and area packing now passes. This does not yet validate:
 - Drainage, water, soil, flood risk, animal welfare or local planning approval.
 - Construction-level internal building footprints and operational separation.
 
-The 3D zone pads, road network, parking court and both residual perimeter green strips have been updated to these coordinates. Preview build status is tracked on the pull request. Visual QA remains pending because Vercel SSO protects the preview. This is not a surveyed or construction plan.
+The 2D plan shows the elevated hen-house footprint as a dashed overlay on the pond (excluded from land-area totals). The 3D zone pads, raised house, road network, parking court and both residual perimeter green strips use the same coordinates. Preview build status is tracked on the pull request. Visual QA remains pending because Vercel SSO protects the preview. This is not a surveyed or construction plan.
