@@ -17,7 +17,7 @@ export type RoadRect = {
 export const CIRCULATION_CANDIDATE = {
   gate: {
     side: 'south' as const,
-    centreXM: SITE_GEOMETRY.interiorSideM - SITE_GEOMETRY.roadWidthScreeningM / 2,
+    centreXM: SITE_GEOMETRY.interiorSideM - 1.5,
   },
   roads: [
     {
