@@ -7,6 +7,7 @@ import { calculateWaterAvailability } from '../domain/farm/water-availability'
 import { calculateDripIrrigation } from '../domain/farm/drip-irrigation'
 import { auditFertigation, auditWaterQuality, auditWastewater, WATER_TREATMENT_PATHS, WATER_SERVICE_CLASSES, WASTEWATER_STREAMS } from '../domain/farm/water-systems'
 import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
+import { calculateEnergyBalance } from '../domain/farm/energy'
 
 const SIDE = SITE_GEOMETRY.sideM
 const CLEAR = SITE_GEOMETRY.clearanceM
@@ -22,6 +23,7 @@ const dripIrrigationAudit = calculateDripIrrigation()
 const waterQualityAudit = auditWaterQuality()
 const fertigationAudit = auditFertigation()
 const wastewaterAudit = auditWastewater()
+const energyAudit = calculateEnergyBalance()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -143,7 +145,7 @@ export default function SitePlan2D() {
     </div>
 
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 17 · water + wastewater readiness</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 19 · integrated farm systems readiness</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
       <div className="plan2d-warning">
         <strong>Zone geometry: {geometryPass ? 'PASS' : 'FAIL'}.</strong>
         Seven canonical zone rectangles have {geometryAudit.overlaps.length} pairwise overlaps and
@@ -267,6 +269,20 @@ export default function SitePlan2D() {
           : ` Daily demand: ${waterDemandAudit.dailyLitres!.toFixed(0)} L/day. Indicative storage for the configured autonomy: ${waterDemandAudit.storageVolumeM3!.toFixed(2)} m³.`}
         Required inputs: cattle, goat and hen drinking rates; aquaculture make-up water; irrigation demand; cleaning demand; and storage reserve days.
         Separate potable, animal, irrigation and process-water quality requirements, peak-day demand, fire reserve, source yield and drought reliability still require design review.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 19 · site energy, solar PV and battery screening.</strong>
+        <b>{energyAudit.status === 'incomplete' ? 'NOT CALCULABLE — METER / DESIGN INPUTS REQUIRED' : energyAudit.status === 'invalid' ? 'INVALID INPUTS' : energyAudit.screeningChecksPass ? 'DAILY ENERGY SCREENING CHECKS PASS' : 'ENERGY CONSTRAINTS NEED ATTENTION'}.</b>
+        {energyAudit.status === 'incomplete'
+          ? ` ${energyAudit.missing.length} of 23 energy inputs are unset. No demand, PV yield, battery dispatch, grid import or cost estimate is published.`
+          : energyAudit.status === 'invalid'
+            ? ` ${energyAudit.issues.join(' ')}`
+            : ` Daily load: ${energyAudit.dailyDemandKwh!.toFixed(1)} kWh. PV design-day energy: ${energyAudit.pvGenerationKwh!.toFixed(1)} kWh. Direct PV use: ${energyAudit.directPvUseKwh!.toFixed(1)} kWh. Planned battery delivery: ${energyAudit.batteryDeliveryKwh!.toFixed(1)} kWh. Indicative grid import: ${energyAudit.gridImportKwh!.toFixed(1)} kWh/day. PV export surplus: ${energyAudit.pvExportSurplusKwh!.toFixed(1)} kWh/day. Estimated net energy charge: ${energyAudit.estimatedDailyNetEnergyCost!.toFixed(2)} currency/day.`}
+        {energyAudit.status === 'calculated' && energyAudit.issues.length > 0
+          ? ` Constraints: ${energyAudit.issues.join(' ')}`
+          : null}
+        Load groups: campus / ODC, residence, irrigation pumps, aquaculture aeration, livestock, poultry, utilities and cold storage. PV sizing inputs include DC capacity, design-day specific yield, performance ratio, inverter AC rating and direct-use share. Battery inputs include usable energy, reserve, discharge power/window and round-trip efficiency. Grid import capacity and energy tariffs are separately recorded.
+        This is a daily energy-envelope calculation, not hourly dispatch. It does not model interval load profiles, seasonal shading, roof structural capacity, land take, inverter clipping, phase balance, grid export permission, demand charges, outages, battery degradation, generator/biogas integration or protection studies. The gross peak check does not credit PV or battery peak contribution. Confirm sanctioned load, utility interconnection, applicable export settlement, electrical protection, fire safety and vendor warranties before design or procurement.
       </div>
       <div className="plan2d-audit-foot">
         The candidate reduces the original 9,300 m² zone allocation to approximately 6,861.4 m².
