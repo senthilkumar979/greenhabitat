@@ -34,7 +34,7 @@ export default function CampusPlan2D() {
     <div className="campus-plan-meta"><span>CONCEPT FLOOR PLAN · SINGLE STOREY</span><span>NORTH ↑ · NOT TO CONSTRUCTION SCALE</span></div>
     <svg viewBox="0 0 760 760" role="img" aria-label="Conceptual circular campus floor plan with ten functional room areas around a central open courtyard">
       <circle cx="380" cy="380" r="300" fill="#e9e5d8" stroke="#435a47" strokeWidth="3"/>
-      {slices.map((s,i)=><g key={s.name}><path d={s.path} fill={s.color} stroke="#526653" strokeWidth="2"/><text x={s.label[0]} y={s.label[1]-4} textAnchor="middle" className="campus-room-label">{s.name}</text><text x={s.areaLabel[0]} y={s.areaLabel[1]+11} textAnchor="middle" className="campus-room-area">{s.area} m²</text></g>)}
+      {slices.map(s=><g key={s.name}><path d={s.path} fill={s.color} stroke="#526653" strokeWidth="2"/><text x={s.label[0]} y={s.label[1]-4} textAnchor="middle" className="campus-room-label">{s.name}</text><text x={s.areaLabel[0]} y={s.areaLabel[1]+11} textAnchor="middle" className="campus-room-area">{s.area} m²</text></g>)}
       <circle cx="380" cy="380" r="199" fill="#e5eee0" stroke="#5d765d" strokeWidth="2"/>
       <circle cx="380" cy="380" r="150" fill="#c6d6c0" stroke="#5d765d" strokeWidth="2"/>
       <text x="380" y="350" textAnchor="middle" className="campus-centre-title">OPEN COURTYARD</text>
