@@ -1,17 +1,13 @@
 import { zones } from '../data'
+import { SITE_GEOMETRY } from '../domain/site/site.geometry'
 
-const SIDE = 110.184
-const CLEAR = 3
-const INNER = SIDE - CLEAR * 2
-const zones2d = [
-  { id: 'cultivation', x: 0, y: 0, w: 70, h: 40, label: 'Fodder & cultivation', dims: '70 × 40 m' },
-  { id: 'campus', x: 0, y: 40, w: 40, h: 40, label: 'Circular campus', dims: '40 × 40 m' },
-  { id: 'livestock', x: 70, y: 0, w: 30, h: 50, label: 'Dairy & goats', dims: '30 × 50 m' },
-  { id: 'poultry', x: 0, y: 80, w: 50, h: 22, label: 'Poultry system', dims: '50 × 22 m' },
-  { id: 'pond', x: 40, y: 40, w: 25, h: 40, label: 'Fish pond', dims: '25 × 40 m' },
-  { id: 'villa', x: 65, y: 50, w: 26, h: 25, label: 'Private villa', dims: '26 × 25 m' },
-  { id: 'utilities', x: 65, y: 75, w: 25, h: 26, label: 'Utilities', dims: '25 × 26 m' },
-] as const
+const SIDE = SITE_GEOMETRY.sideM
+const CLEAR = SITE_GEOMETRY.clearanceM
+const INNER = SITE_GEOMETRY.interiorSideM
+const zones2d = SITE_GEOMETRY.zones.map(z => ({
+  id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
+  label: z.label, dims: `${z.width} × ${z.depth} m`,
+}))
 // Batch 06: test a 3 m eastern access spine inside the provisional clearance envelope.
 // This is a corridor candidate only; it does not claim that every zone is connected.
 const ROAD_WIDTH = 3
