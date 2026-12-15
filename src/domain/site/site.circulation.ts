@@ -113,20 +113,17 @@ function rectanglesUnionArea(rectangles: Rect[]): number {
   return area
 }
 
-function connectedIds(rectangles: Rect[], gateApproach: Rect): Set<string> {
-  const byId = new Map(rectangles.map(rect=>[('id' in rect ? rect.id : ''),rect]))
+function connectedIds(rectangles: Array<Rect & {id:string}>, gateApproach: Rect): Set<string> {
+  const byId = new Map(rectangles.map(rect=>[rect.id,rect]))
   const connected = new Set<string>()
-  const queue = rectangles
-    .filter(rect=>rectanglesConnect(rect,gateApproach))
-    .map(rect=>('id' in rect ? rect.id : ''))
+  const queue = rectangles.filter(rect=>rectanglesConnect(rect,gateApproach)).map(rect=>rect.id)
   while (queue.length) {
     const id=queue.shift()!
-    if (!id || connected.has(id)) continue
+    if (connected.has(id)) continue
     connected.add(id)
     const rect=byId.get(id)!
     for (const other of rectangles) {
-      const otherId='id' in other ? other.id : ''
-      if (otherId && !connected.has(otherId) && rectanglesConnect(rect,other)) queue.push(otherId)
+      if (!connected.has(other.id) && rectanglesConnect(rect,other)) queue.push(other.id)
     }
   }
   return connected
