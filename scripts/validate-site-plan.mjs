@@ -153,6 +153,7 @@ assert(Math.abs(roadOverlapArea - 18) < EPS, 'Expected exactly two 3 × 3 m road
 
 console.log(JSON.stringify({
   result: 'PASS',
+  regulatoryAccess: 'NOT ASSESSED — 3 m concept routes; see docs/regulatory-access-review.md',
   siteArea,
   zoneArea,
   roadArea,
