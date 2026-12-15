@@ -18,14 +18,14 @@ const polygonZones: PolygonZone[] = [
   { id: 'campus', label: 'Circular campus', area: 1600, dims: '40 × 40 m', points: [[3,3],[43,3],[43,43],[3,43]] },
   { id: 'cultivation', label: 'Fodder & cultivation', area: 2800, dims: '70 × 40 m', points: [[3,43],[73,43],[73,83],[3,83]] },
   { id: 'poultry', label: 'Poultry system', area: 1100, dims: '50 × 22 m', points: [[18,85.184],[68,85.184],[68,107.184],[18,107.184]] },
-  { id: 'pond', label: 'Fish pond', area: 1000, dims: '25 × 40 m', points: [[43,3],[68,3],[68,43],[43,43]] },
-  { id: 'utilities', label: 'Utilities & storage', area: 650, dims: '26 × 25 m · rotated', points: [[73,3],[99,3],[99,28],[73,28]] },
-  { id: 'villa', label: 'Private villa', area: 650, dims: '26 × 25 m', points: [[73,28],[99,28],[99,53],[73,53]] },
-  { id: 'livestock', label: 'Dairy & goats', area: 1500, dims: '30 × 50 m', points: [[73,53],[103,53],[103,103],[73,103]] },
+  { id: 'pond', label: 'Fish pond', area: 1000, dims: '25 × 40 m', points: [[48,3],[73,3],[73,43],[48,43]] },
+  { id: 'utilities', label: 'Utilities & storage', area: 650, dims: '26 × 25 m · rotated', points: [[76,3],[102,3],[102,28],[76,28]] },
+  { id: 'villa', label: 'Private villa', area: 650, dims: '26 × 25 m', points: [[76,28],[102,28],[102,53],[76,53]] },
+  { id: 'livestock', label: 'Dairy & goats', area: 1500, dims: '30 × 50 m', points: [[76,53],[106,53],[106,103],[76,103]] },
 ]
 const roadRects = [
   { x: 0, y: 3, w: 3, h: 107.184 },
-  { x: 107.184, y: 3, w: 3, h: 107.184 },
+  { x: 73, y: 3, w: 3, h: 107.184 },
   { x: 0, y: 107.184, w: 110.184, h: 3 },
   { x: 0, y: 0, w: 3, h: 3 },
 ]
@@ -43,9 +43,11 @@ const parkingArea = parking.w * parking.h
 const mobilityArea = roadArea + parkingArea
 const totalZoneArea = zoneAreaResults.reduce((sum, z) => sum + z.calculated, 0)
 const zoneAreaSum = polygonZones.reduce((sum, z) => sum + z.area, 0)
+const roadAreaInside = roadRects[1].w * roadRects[1].h
+const perimeterRoadArea = roadArea - roadAreaInside
 const perimeterBand = SIDE * SIDE - INNER * INNER
-const bufferCore = INNER * INNER - totalZoneArea - parkingArea
-const perimeterGreen = perimeterBand - roadArea
+const bufferCore = INNER * INNER - totalZoneArea - parkingArea - roadAreaInside
+const perimeterGreen = perimeterBand - perimeterRoadArea
 const greenTotal = bufferCore + perimeterGreen
 const allocationError = Math.abs(totalZoneArea + mobilityArea + greenTotal - SIDE * SIDE)
 const layoutPass = zoneAreaErrors.length === 0 && Math.abs(zoneAreaSum - 9300) < 0.1 &&
@@ -85,10 +87,10 @@ export default function SitePlan2D() {
       <text x={toX(parking.x+parking.w/2)} y={toY(parking.y+parking.h/2)+12} textAnchor="middle" className="plan2d-dims">15 × 15.69 m</text>
       {roadRects.map((r, i) => <rect key={i} x={toX(r.x)} y={toY(r.y+r.h)} width={r.w/SIDE*720} height={r.h/SIDE*720}
         fill="#4d91a6" fillOpacity=".56" stroke="#245f75" strokeWidth="1.5"/>)}
-      <text x={toX(4.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(4.5)} ${toY(55)})`}>3 m WEST LANE</text>
-      <text x={toX(SIDE-4.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(SIDE-4.5)} ${toY(55)})`}>3 m EAST LANE</text>
+      <text x={toX(1.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(1.5)} ${toY(55)})`}>3 m WEST LANE</text>
+      <text x={toX(74.5)} y={toY(55)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(74.5)} ${toY(55)})`}>3 m INTERNAL SPINE</text>
       <text x={toX(SIDE/2)} y={toY(SIDE-4.5)} textAnchor="middle" className="plan2d-dims">3 m NORTH CONNECTOR</text>
-      <text x={toX(4.5)} y={toY(1.5)} textAnchor="middle" className="plan2d-dims">SOUTH GATE</text>
+      <text x={toX(1.5)} y={toY(1.5)} textAnchor="middle" className="plan2d-dims">SOUTH GATE</text>
       <text x="400" y="24" textAnchor="middle" className="plan2d-north">N ↑</text>
       <text x="400" y="786" textAnchor="middle" className="plan2d-axis">SOUTH · X AXIS INCREASES EAST →</text>
       <text x="10" y="400" textAnchor="middle" transform="rotate(-90 10 400)" className="plan2d-axis">WEST · Y AXIS INCREASES NORTH ↑</text>
@@ -112,9 +114,9 @@ export default function SitePlan2D() {
       </div>
       <div className="plan2d-warning"><strong>Area-allocation check: {layoutPass ? 'PASS' : 'FAIL'}.</strong> The seven zone polygons are non-overlapping and their shoelace-calculated areas are checked against the approved programme areas. Campus and cultivation touch the west perimeter lane; poultry and the arrival court touch the north connector. The remaining zones do not yet have dedicated vehicle frontage.</div>
       <div className="plan2d-warning"><strong>Footprint-fit gate: PASS.</strong> All seven approved rectangular modules fit at their required dimensions. <strong>Operational-access gate: NOT PASSED.</strong> Campus, cultivation, poultry and parking touch the perimeter loop; pond, utilities, villa and livestock still need a practical service-access connection.</div>
-      <div className="plan2d-warning"><strong>Mobility allocation:</strong> The west and east perimeter lanes, north connector and south gate approach total {roadArea.toFixed(3)} m² after subtracting the 18 m² corner overlaps. The {parkingArea.toFixed(3)} m² arrival court brings the mobility allocation to {mobilityArea.toFixed(3)} m², within the 1,200 m² budget. The remaining mobility contingency is {(1200-mobilityArea).toFixed(3)} m².</div>
-      <div className="plan2d-warning plan2d-neutral"><strong>Green allocation:</strong> The provisional perimeter band is {perimeterBand.toFixed(3)} m², of which {roadArea.toFixed(3)} m² is assigned to perimeter circulation. The interior green reserve is {bufferCore.toFixed(3)} m². Total green allocation is {greenTotal.toFixed(3)} m² versus the 1,640.6 m² schedule; the 0.086 m² difference is attributable to the rounded 110.184 m reference side.</div>
-      <div className="plan2d-audit-foot">This is a coordinate-based concept candidate, not a surveyed or construction plan. It does not validate statutory access width, vehicle swept paths, fire tender turning, building setbacks, drainage, animal welfare or local permissions. The perimeter circulation lane occupies the provisional 3 m boundary-clearance band; confirm whether this is acceptable for the actual site. Poultry and pond are not vertically integrated in this candidate; the elevated poultry-over-pond concept still requires a separate structural and vertical-layout decision. The 2D layout must not be treated as functionally approved until the campus, pond, villa and livestock sub-footprints fit inside their zones.</div>
+      <div className="plan2d-warning"><strong>Mobility allocation:</strong> The west lane, internal spine, north connector and south gate approach total {roadArea.toFixed(3)} m² after subtracting the 18 m² corner overlaps. The {parkingArea.toFixed(3)} m² arrival court brings the mobility allocation to {mobilityArea.toFixed(3)} m², within the 1,200 m² budget. The remaining mobility contingency is {(1200-mobilityArea).toFixed(3)} m².</div>
+      <div className="plan2d-warning plan2d-neutral"><strong>Green allocation:</strong> The provisional perimeter band is {perimeterBand.toFixed(3)} m², of which {perimeterRoadArea.toFixed(3)} m² is assigned to perimeter circulation and {roadAreaInside.toFixed(3)} m² to the internal spine. The interior green reserve is {bufferCore.toFixed(3)} m². Total green allocation is {greenTotal.toFixed(3)} m² versus the 1,640.6 m² schedule; the 0.086 m² difference is attributable to the rounded 110.184 m reference side.</div>
+      <div className="plan2d-audit-foot">This is a coordinate-based concept candidate, not a surveyed or construction plan. It does not validate statutory access width, vehicle swept paths, fire tender turning, building setbacks, drainage, animal welfare or local permissions. The west lane and north connector occupy the provisional 3 m boundary-clearance band; the internal spine is within the inner planning envelope. Confirm road placement and widths against the actual site. Poultry and pond are not vertically integrated in this candidate; the elevated poultry-over-pond concept still requires a separate structural and vertical-layout decision. The 2D layout must not be treated as functionally approved until the campus, pond, villa and livestock sub-footprints fit inside their zones.</div>
     </div>
     <div className="plan2d-zone-list">{zones.map(z => <div key={z.id}><span style={{background:palette[z.id] || '#d5d9d0'}}/><b>{z.name}</b><small>{z.area} · {z.dimensions}</small></div>)}</div>
   </div>
