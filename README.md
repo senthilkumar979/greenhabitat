@@ -95,3 +95,29 @@ Batch 06 records the agreed south-boundary main entrance assumption and adds a d
 The test uses the current seven zone rectangles in south-west-origin coordinates. It computes corridor/zone intersection area, checks zone-to-zone overlap and checks that every zone rectangle remains inside the provisional 3 m boundary-clearance envelope. The dashed red line in the plan is a rejected diagnostic alignment, not a road.
 
 This is an intermediate validation implementation, **not a completed circulation masterplan**. A single southbound spine test cannot establish connectivity to all seven zones, nor does it polygonise the 1,200 m² mobility allocation, parking, turning heads, fire access or the 1,640.6 m² green buffer. The zone arrangement still needs redesign and a full route-network polygon/graph validation before Batch 06 can be considered complete.
+
+
+## Batch 07 — canonical geometry core (in progress)
+
+Batch 07 introduces `src/domain/site/site.geometry.ts` as the single source of truth for the seven rectangular zone envelopes. The model defines the provisional site dimensions, 3 m clearance assumption, interior coordinate system, rectangle dimensions and conversion from south-west-origin coordinates to centred Three.js X/Z coordinates.
+
+### Changes in this batch
+
+- The 2D plan now reads its seven zone rectangles from the canonical geometry module instead of maintaining a second hard-coded rectangle list.
+- The 3D zone groups now derive their envelope centres from the same model. The poultry envelope and its paddock arrangement have been repositioned within that envelope.
+- A deterministic geometry audit reports pairwise zone intersections, out-of-bounds envelopes, placed area and residual interior area.
+- The UI header identifies the current work as Batch 07.
+
+### Current validation status
+
+The canonical model retains the existing seven zone dimensions and placements for this first integrity pass. It verifies that the seven rectangles are inside the provisional interior envelope and do not overlap. It does **not** solve the circulation masterplan: the 3 m east-side spine remains a diagnostic only, and the zones still do not all have verified connected vehicle access. The provisional 5 m road-width screening target is a design input only, not a confirmed statutory standard.
+
+### Remaining Batch 07 work
+
+- Design and compare revised zone arrangements that create continuous access to every operational zone.
+- Allocate and polygonise the 1,200 m² mobility network, including gate approach, parking, service access and turning areas.
+- Reconcile the green buffer/landscape allocation after the road network is drawn.
+- Add automated tests for geometry bounds, overlap, area reconciliation and route connectivity.
+- Verify that the 2D and 3D renderings remain aligned after zone movement and dimension changes.
+
+This batch is a software geometry correction, not a surveyed or construction-ready site plan. Actual plot dimensions, gate location, road widths, vehicle turning, emergency access, drainage, statutory setbacks, structural requirements and animal-welfare requirements remain subject to local professional and regulatory review.
