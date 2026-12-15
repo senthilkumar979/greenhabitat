@@ -69,6 +69,19 @@ Design intent:
 - Capacity is **not yet fixed**. Do not assign seats or publish a maximum audience until the usable clear area, seating arrangement, stage/platform, accessible routes, exits and emergency dispersal have been planned.
 - Design for accessible step-free access, clear circulation around/through the courtyard, safe surface drainage, shade and rain protection that does not compromise the open-air character, event power/lighting and acoustic control.
 
+
+### Courtyard auditorium — preliminary spatial arrangement
+
+The 18 m diameter open courtyard has a gross circular area of approximately **254.47 m²**. The current 2D and 3D concept now shows:
+- Three curved/concentric seating tiers within the courtyard.
+- A preliminary 9.0 × 2.6 m presentation platform on the south side.
+- A central open area retained between the seating and stage.
+- The surrounding 36 m diameter building ring remains unchanged.
+
+The stage footprint is approximately **23.4 m²**. This is a spatial concept only: the curved seat bands are not a detailed seat count or construction-ready tier design. No audience capacity is assigned. The usable audience area must account for clear aisles, accessible seating and routes, stage access, exit/dispersal paths, handrails/edge protection where needed, drainage, shade/rain strategy, lighting, power and acoustics.
+
+The courtyard is an outdoor gathering space, not additional indoor classroom or conference floor area. The authority and fire-safety professional must assess event occupancy and safe dispersal, including concurrent use of the classrooms and ODC. Do not infer a 50-person exemption merely because the auditorium is open to the sky.
+
 ### Effect on the occupant-load assessment
 
 The earlier 70–80 simultaneous-use figure remains a programme-derived scenario for two classrooms (40–50 people) plus ODC workstations (25–30 people). Moving combined community gatherings into the courtyard does **not** make those occupants disappear and does not, by itself, reduce the number of people on the campus. It changes where the gathering is planned to occur and may reduce pressure to use indoor conference rooms for larger events.
