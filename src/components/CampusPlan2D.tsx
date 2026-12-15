@@ -14,6 +14,19 @@ const rooms: Room[] = [
   { name: 'Manager office', area: 18, color: '#d6c9b8' },
 ]
 const total = rooms.reduce((s, r) => s + r.area, 0)
+
+const radialInner = 11.94
+const radialOuter = 18
+const sectorFactor = 0.5 * (radialOuter ** 2 - radialInner ** 2)
+const dimensions = rooms.map(room => {
+  const angle = room.area / sectorFactor
+  return {
+    ...room,
+    angleDeg: angle * 180 / Math.PI,
+    innerChord: 2 * radialInner * Math.sin(angle / 2),
+    outerChord: 2 * radialOuter * Math.sin(angle / 2),
+  }
+})
 const polar = (r: number, a: number) => [380 + r * Math.cos(a), 380 + r * Math.sin(a)] as const
 const sector = (r1: number, r2: number, a0: number, a1: number) => {
   const p1=polar(r2,a0), p2=polar(r2,a1), p3=polar(r1,a1), p4=polar(r1,a0)
@@ -62,6 +75,16 @@ export default function CampusPlan2D() {
     <div className="campus-plan-note"><strong>Important:</strong> This is a programme adjacency diagram, not a dimensioned architectural floor plan. Room bays are sector-shaped planning modules with nominal area allocations; white gaps on the inner ring indicate conceptual door positions. They are not surveyed net internal areas. The annular circulation band is diagrammed at approximately 2.9 m radial depth, about 190 m² gross. A provisional WC block is shown on the east side. Confirm accessible WC count, fixtures, privacy lobbies, plumbing risers and actual usable dimensions in the architectural plan. Doors, wall thicknesses, accessible turning spaces, fire exits, travel distances, ventilation, daylight and structural grid require architectural coordination. The 753 m² programme remains approximate; the 36 m / 18 m annulus has approximately 763 m² gross area, and the 10.4 m² difference is only gross geometric headroom, not a verified wall allowance.</div>
     <div className="campus-room-list">{rooms.map(r=><div key={r.name}><i style={{background:r.color}}/><b>{r.name}</b><span>{r.area} m²</span>{r.note&&<small>{r.note}</small>}</div>)}</div>
 
+
+    <section className="campus-dimension-study">
+      <div className="campus-furniture-heading"><strong>Room-bay geometry check</strong><span>DERIVED FROM CURRENT SECTOR MODEL</span></div>
+      <p>Every bay has a nominal 6.06 m radial depth. The table shows its inner and outer straight chord widths, not clear room widths. Walls, columns, door openings and finishes reduce usable dimensions.</p>
+      <div className="campus-dimension-table">
+        <div className="campus-dimension-row campus-dimension-head"><b>Room</b><b>Area</b><b>Inner chord</b><b>Outer chord</b></div>
+        {dimensions.map(room=><div className="campus-dimension-row" key={room.name}><b>{room.name}</b><span>{room.area} m²</span><span>{room.innerChord.toFixed(2)} m</span><span>{room.outerChord.toFixed(2)} m</span></div>)}
+      </div>
+      <p className="campus-dimension-warning"><strong>Geometry finding:</strong> The current proportional-sector arrangement produces very narrow inner ends for some rooms: IT/server about 1.97 m, manager office 2.37 m and small conference 3.28 m before wall thicknesses. These are warning signs, not acceptable clear-width claims. The current wedge layout should not be treated as a room-fit solution. Repack the ring using rectangular or trapezoidal room modules with explicit clear dimensions and doors, then recalculate actual net areas.</p>
+    </section>
     <section className="campus-furniture">
       <div className="campus-furniture-heading"><strong>Furniture test-fit study</strong><span>SYMBOLIC BLOCKS · NOT TO SCALE</span></div>
       <div className="campus-furniture-grid">
