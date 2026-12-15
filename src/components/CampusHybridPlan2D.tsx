@@ -29,7 +29,14 @@ export default function CampusHybridPlan2D() {
       <text x="380" y="625" textAnchor="middle" className="campus-room-area">133 m² allocated rooms</text>
       <text x="148" y="365" textAnchor="middle" className="campus-room-label" transform="rotate(-90 148 365)">KITCHEN · STORAGE · IT</text>
       <text x="148" y="385" textAnchor="middle" className="campus-room-area" transform="rotate(-90 148 385)">130 m² allocated rooms</text>
-      <path d="M380 215 V245 M545 380 H515 M380 545 V515 M215 380 H245" stroke="#52775a" strokeWidth="7" strokeLinecap="round"/>
+      <rect x="350" y="185" width="60" height="60" fill="#e9e5d8" stroke="#52775a" strokeWidth="2"/>
+      <rect x="515" y="350" width="60" height="60" fill="#e9e5d8" stroke="#52775a" strokeWidth="2"/>
+      <rect x="350" y="515" width="60" height="60" fill="#e9e5d8" stroke="#52775a" strokeWidth="2"/>
+      <rect x="185" y="350" width="60" height="60" fill="#e9e5d8" stroke="#52775a" strokeWidth="2"/>
+      <text x="380" y="204" textAnchor="middle" className="campus-entry">4 m LINK</text>
+      <text x="555" y="380" textAnchor="middle" className="campus-entry" transform="rotate(90 555 380)">4 m LINK</text>
+      <text x="380" y="555" textAnchor="middle" className="campus-entry">4 m LINK</text>
+      <text x="225" y="380" textAnchor="middle" className="campus-entry" transform="rotate(-90 225 380)">4 m LINK</text>
       <text x="380" y="30" textAnchor="middle" className="campus-dim">NORTH · TWO FLEXIBLE LEARNING ROOMS</text>
       <text x="380" y="715" textAnchor="middle" className="campus-dim">SOUTH · PUBLIC ARRIVAL + CONFERENCE</text>
       <text x="40" y="380" textAnchor="middle" className="campus-dim" transform="rotate(-90 40 380)">WEST · SERVICE</text>
