@@ -242,3 +242,19 @@ The model also calculates the scenario stocking rate from 400 fish and the 800 m
 - TNAU, [Fodder production](https://agritech.tnau.ac.in/expert_system/cattlebuffalo/Fodder%20Production.html).
 
 **Batch 09 status:** the capacity model is a deterministic screening calculation. It does not prove farm self-sufficiency, animal welfare compliance, crop yield, pond carrying capacity or profitability. No site-specific soil, water, climate or animal production data has been supplied.
+
+
+## Batch 10 — zone adjacency and separation audit
+
+Batch 10 adds `auditZoneAdjacencies()` to the canonical site geometry module. It reports pairs of zone envelopes that share a non-zero straight boundary and the length of that shared boundary. The 2D audit panel now surfaces these contacts instead of allowing a non-overlapping rectangle check to imply that the zones are operationally separated.
+
+The current candidate has five shared zone-envelope boundaries:
+- Campus / pond: 40.0 m.
+- Pond / utilities: 30.0 m.
+- Livestock / poultry: 49.592 m.
+- Poultry / villa: 30.0 m.
+- Villa / cultivation: 30.0 m.
+
+This is a contact audit, not a finding that each interface is unsafe or unlawful. Buffers may be designed inside the zone envelopes, but doing so reduces the net usable area. The required separation widths and treatments depend on the actual livestock species and housing, poultry management, drainage direction, manure handling, noise/odour controls, residential privacy, water source and applicable local rules. No generic buffer width is hard-coded as a legal standard.
+
+**Batch 10 status:** the shared-boundary audit is implemented in the canonical geometry module and shown in the 2D plan. No buffer polygons or revised zone dimensions have been approved or created yet.

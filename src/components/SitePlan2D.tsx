@@ -1,5 +1,5 @@
 import { zones } from '../data'
-import { SITE_GEOMETRY, auditSiteGeometry } from '../domain/site/site.geometry'
+import { SITE_GEOMETRY, auditSiteGeometry, auditZoneAdjacencies } from '../domain/site/site.geometry'
 import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.circulation'
 import { auditFarmCapacity } from '../domain/farm/capacity'
 
@@ -158,6 +158,15 @@ export default function SitePlan2D() {
         No harvest losses, storage losses, crop failures or irrigation constraints are included.
         The pond scenario is {farmCapacityAudit.herd.fish} fish in {farmCapacityAudit.pondAreaM2.toFixed(0)} m²
         ({farmCapacityAudit.fishStockingPerHa.toFixed(0)} fish/ha); species, depth, aeration and water quality remain unresolved.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Zone separation review: {zoneAdjacencies.length} shared envelope boundaries.</strong>
+        {zoneAdjacencies.map(pair => (
+          <span key={pair.zoneA + '-' + pair.zoneB}> {pair.zoneA}–{pair.zoneB} ({pair.sharedBoundaryM.toFixed(1)} m); </span>
+        ))}
+        These are touching planning envelopes, not approved operational interfaces.
+        Provide internal setbacks, drainage separation, biosecurity and privacy measures
+        within the affected allocations after the actual activities and local requirements are confirmed.
       </div>
       <div className="plan2d-audit-foot">
         The candidate reduces the original 9,300 m² zone allocation to approximately 6,861.4 m².

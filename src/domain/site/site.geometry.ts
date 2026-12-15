@@ -56,6 +56,27 @@ export function rectangleIntersectionArea(a: SiteRect, b: SiteRect): number {
     Math.max(0, Math.min(a.y+a.depth,b.y+b.depth)-Math.max(a.y,b.y))
 }
 
+export function auditZoneAdjacencies() {
+  const { zones } = SITE_GEOMETRY
+  return zones.flatMap((a, index) => zones.slice(index + 1).flatMap(b => {
+    const verticalOverlap = Math.max(0,
+      Math.min(a.y + a.depth, b.y + b.depth) - Math.max(a.y, b.y))
+    const horizontalOverlap = Math.max(0,
+      Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x))
+    const verticalTouch = Math.abs(a.x + a.width - b.x) <= 1e-6 ||
+      Math.abs(b.x + b.width - a.x) <= 1e-6
+    const horizontalTouch = Math.abs(a.y + a.depth - b.y) <= 1e-6 ||
+      Math.abs(b.y + b.depth - a.y) <= 1e-6
+    const sharedBoundaryM = Math.max(
+      verticalTouch ? verticalOverlap : 0,
+      horizontalTouch ? horizontalOverlap : 0,
+    )
+    return sharedBoundaryM > 1e-6
+      ? [{ zoneA: a.id, zoneB: b.id, sharedBoundaryM }]
+      : []
+  }))
+}
+
 export function auditSiteGeometry() {
   const { zones, interiorSideM } = SITE_GEOMETRY
   const overlaps = zones.flatMap((a, i) => zones.slice(i+1)
