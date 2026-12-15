@@ -221,3 +221,20 @@ The check exposes narrow inner ends in several small bays:
 This is a material warning: an area-only proportional sector allocation can create room shapes that are operationally poor even when the area schedule appears to fit. The existing wedge diagram must therefore remain an adjacency/programme study, not a room-fit design.
 
 The next layout iteration should test a different packing strategy: rectangular or trapezoidal room modules with explicit clear internal dimensions, door locations, wall thicknesses, structure and service shafts. The room schedule must be reconciled against actual net usable areas after those deductions. Do not retain a room's nominal area by silently shrinking circulation, accessible clearances or exit widths.
+
+
+## Batch 07.4 — rectangular-equivalent room packing test
+
+The room schedule was checked using the functional room-band depth remaining after the inner circulation band:
+- Outer radius: 18.00 m.
+- Inner circulation-band outer radius: 11.94 m.
+- Functional room-band depth: 6.06 m.
+- Gross area of this functional room band: approximately **570.0 m²**.
+- Sum of the ten functional room allocations: **563 m²**.
+- Gross residual before partitions, columns, shafts, wall finishes and other deductions: only **7.0 m²**.
+- Midline circumference of the functional room band: approximately **94.06 m**.
+- Combined rectangular-equivalent module run (563 ÷ 6.06): approximately **92.90 m**, leaving only **1.15 m** of nominal midline run before partitions and shape losses.
+
+This test is not a fit plan. It demonstrates that the current room schedule nearly consumes the entire gross functional band. The 7.0 m² residual is not a credible allowance for all partitions and structure. The rectangular-equivalent widths are area/depth metrics; they do not prove that the modules can be placed inside the circular boundary. The inner and outer arcs have different lengths, and a real plan must resolve the resulting tapered residuals, walls, structure, doors, shafts and accessible clearances.
+
+**Design conclusion:** Do not claim that the 753 m² campus programme fits inside the 36 m / 18 m ring. The ring's gross annulus is approximately 763.4 m², but the circulation/toilet allowance consumes approximately 193.4 m², leaving about 570.0 m² gross for functional rooms. The current ten functional rooms total 563 m². This is too tight to call architecturally feasible without a revised room schedule, larger building footprint, or a different circulation/room arrangement. The next iteration must explicitly trade off building diameter, room programme and circulation rather than hide the deficit in unspecified net-to-gross assumptions.
