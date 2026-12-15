@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2, Home, Layers3, Leaf, MapPin, Maximize2, Menu, PawPrint, RotateCcw, Sun, Trees, Users, X, Sprout } from 'lucide-react'
-import SiteScene from './components/SiteScene'
 import SitePlan2D from './components/SitePlan2D'
 import { metrics, zones, initialScenario, type ZoneId } from './data'
 
 type View = 'drone' | 'top' | 'walk' | 'plan'
+const SiteScene = lazy(() => import('./components/SiteScene'))
 const icons: Record<ZoneId, typeof Building2> = { campus: Building2, villa: Home, pond: Fish, poultry: Leaf, livestock: PawPrint, cultivation: Flower2, utilities: Sun, mobility: Compass, buffer: Sprout }
 const colors: Record<ZoneId, string> = { campus: '#d8cdb5', villa: '#c5ad8a', pond: '#5babb2', poultry: '#c7a46d', livestock: '#9aaf83', cultivation: '#7e9f63', utilities: '#7895a0', mobility: '#b4a991', buffer: '#6f9567' }
 
@@ -37,7 +37,7 @@ export default function App() {
       <section className="main-stage">
         <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Dimension-preserving zone layout with a connected 3 m access network, internal service spine and south entrance.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
         <div className="scene-card">
-          {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={setSelected} view={view}/>}
+          {view === 'plan' ? <SitePlan2D/> : <Suspense fallback={<div className="scene-wrap" style={{display:'grid',placeItems:'center',minHeight:'60vh'}}>Loading 3D scene…</div>}><SiteScene selected={selected} onSelect={setSelected} view={view}/></Suspense>}
           {view !== 'plan' && <>
             <div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === 'drone' ? 'DRONE PERSPECTIVE' : view === 'top' ? 'MASTERPLAN TOP VIEW' : 'GROUND PERSPECTIVE'}</div><div className="scene-tools"><button onClick={() => setLegend(v => !v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>
             {legend && <div className="legend-popover"><div className="legend-title">SITE ZONES <button onClick={() => setLegend(false)}><X size={14}/></button></div>{zones.map(z => <button key={z.id} onClick={() => { setSelected(z.id); setLegend(false) }}><i style={{ background: colors[z.id] }}/>{z.name}</button>)}</div>}
