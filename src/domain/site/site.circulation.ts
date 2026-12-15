@@ -114,7 +114,7 @@ function rectanglesUnionArea(rectangles: Rect[]): number {
 }
 
 function connectedIds(rectangles: Array<Rect & {id:string}>, gateApproach: Rect): Set<string> {
-  const byId = new Map(rectangles.map(rect=>[rect.id,rect]))
+  const byId = new Map<string, Rect & {id:string}>(rectangles.map(rect=>[rect.id,rect] as const))
   const connected = new Set<string>()
   const queue = rectangles.filter(rect=>rectanglesConnect(rect,gateApproach)).map(rect=>rect.id)
   while (queue.length) {
