@@ -210,7 +210,7 @@ An independent Shapely audit confirmed valid polygons, no positive-area overlaps
 The coordinate and area packing now passes. This does not yet validate:
 - Vehicle swept paths, turning radii, emergency-vehicle access or actual parking stall layout.
 - Whether roads may occupy the provisional boundary-clearance band under local rules.
-- Structural design and biosecurity for the elevated poultry-over-pond concept; that vertical arrangement is not represented as solved.
+- Structural engineering, access, manure management and fish-water biosecurity for the raised hen house above the pond; the 3D depiction is conceptual only.
 - Drainage, water, soil, flood risk, animal welfare or local planning approval.
 - Construction-level internal building footprints and operational separation.
 
