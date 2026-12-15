@@ -5,6 +5,7 @@ import { auditFarmCapacity } from '../domain/farm/capacity'
 import { calculateDailyWaterDemand } from '../domain/farm/water-demand'
 import { calculateWaterAvailability } from '../domain/farm/water-availability'
 import { calculateDripIrrigation } from '../domain/farm/drip-irrigation'
+import { auditFertigation, auditWaterQuality, auditWastewater, WATER_TREATMENT_PATHS, WATER_SERVICE_CLASSES, WASTEWATER_STREAMS } from '../domain/farm/water-systems'
 import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
 const SIDE = SITE_GEOMETRY.sideM
@@ -18,6 +19,9 @@ const farmCapacityAudit = auditFarmCapacity()
 const waterDemandAudit = calculateDailyWaterDemand()
 const waterAvailabilityAudit = calculateWaterAvailability()
 const dripIrrigationAudit = calculateDripIrrigation()
+const waterQualityAudit = auditWaterQuality()
+const fertigationAudit = auditFertigation()
+const wastewaterAudit = auditWastewater()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -139,7 +143,7 @@ export default function SitePlan2D() {
     </div>
 
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 14 · operating resource readiness</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 17 · water + wastewater readiness</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
       <div className="plan2d-warning">
         <strong>Zone geometry: {geometryPass ? 'PASS' : 'FAIL'}.</strong>
         Seven canonical zone rectangles have {geometryAudit.overlaps.length} pairwise overlaps and
@@ -232,6 +236,28 @@ export default function SitePlan2D() {
           : null}
         Architecture: source isolation → pump → filtration selected for source quality and emitter specification → pressure regulation → mainline → sub-mains → zone valves → drip laterals → emitters. Provide filter flushing, end-of-line flushing, backflow prevention and accessible maintenance points.
         Calculation assumes equal-area zones operated sequentially. Pipe diameters, distributed friction losses, elevation profile and farthest-emitter pressure require hydraulic design; the simplified pressure check is not a pipe-network simulation.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 17 · water quality and treatment segregation.</strong>
+        <b>{waterQualityAudit.status === 'incomplete' ? 'LABORATORY INPUTS REQUIRED' : 'SAMPLES ENTERED — INTERPRETATION REQUIRED'}.</b>
+        {waterQualityAudit.missingParameterCount} of {WATER_SERVICE_CLASSES.length * 8} quality fields are unset across potable, livestock, irrigation, aquaculture and cleaning services. Parameters: pH, EC, turbidity, TDS, hardness, iron, manganese and E. coli indicator. No generic pass/fail thresholds are embedded; use accredited laboratory results and applicable end-use requirements.
+        {WATER_SERVICE_CLASSES.map(service => <span key={service}> {service}: {WATER_TREATMENT_PATHS[service].join(' → ')}. </span>)}
+        Keep service circuits physically separate with approved cross-connection protection. Treatment stages are candidate process trains only and must be selected from source analysis and end-use design.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 17 · drip fertigation safeguards.</strong>
+        <b>{fertigationAudit.status === 'incomplete' ? 'NOT ASSESSED — INPUTS REQUIRED' : fertigationAudit.screeningChecksPass ? 'SCREENING ITEMS RECORDED — DESIGN REVIEW STILL REQUIRED' : 'SAFEGUARDS NEED ATTENTION'}.</b>
+        {fertigationAudit.missing.length} of 8 configuration / safeguard inputs are unset.
+        Required architecture: dedicated compatible stock tanks → calibrated injector (Venturi or dosing pump) → non-return valve and approved backflow protection → flow / pressure interlock → controlled injection point → clean-water flush.
+        Confirm chemical compatibility, dosing calibration, isolation, spill containment, separate storage, operator procedures and no reverse flow to source or potable / livestock / aquaculture circuits. This check does not calculate nutrient dose or approve chemical handling.
+        {fertigationAudit.issues.length ? ' ' + fertigationAudit.issues.join(' ') : ''}
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 17 · wastewater segregation and reuse control.</strong>
+        <b>{wastewaterAudit.status === 'incomplete' ? 'NOT ASSESSED — STREAM DATA REQUIRED' : wastewaterAudit.status === 'invalid' ? 'INVALID FLOW INPUTS' : 'STREAMS RECORDED — APPROVALS STILL REQUIRED'}.</b>
+        {wastewaterAudit.missing.length} of {WASTEWATER_STREAMS.length * 3} stream-volume / treatment / approval fields are unset.
+        {WASTEWATER_STREAMS.map(stream => <span key={stream.id}> {stream.label}: {stream.route} </span>)}
+        Keep sewage, manure washdown, poultry leachate, aquaculture sludge, filter backwash and contaminated runoff separate from clean stormwater. Reuse on edible crops or discharge requires treatment validation, solids/sludge management, monitoring, site risk assessment and applicable written approvals. No wastewater reuse or pond return is assumed.
       </div>
       <div className="plan2d-warning plan2d-neutral">
         <strong>Batch 14 · water demand and storage sizing.</strong>
