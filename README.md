@@ -147,3 +147,64 @@ Road area is calculated as the union of the road rectangles, so overlapping junc
 - The road uses approximately 312.6 m² of the 1,200 m² mobility allocation, leaving approximately 887.4 m² before branches, parking and turning areas.
 
 A continuous 5 m spine across the 104.184 m interior would consume approximately 520.9 m², leaving approximately 679.1 m² for branches and all other mobility functions. This is a budget calculation, not proof that a workable layout can be packed around the spine. The next layout must pass both the geometric packing audit and this gate-rooted connectivity audit. The 5 m value remains a design-screening assumption, not a confirmed statutory road-width requirement.
+
+
+## Batch 08 — reduced-area spatial layout candidate
+
+Batch 08 replaces the rejected east-side 3 m spine and the failed central-cross/T-road concepts with a single south-entry 5 m access road. The seven functional zones remain represented, but their envelopes are reduced from 9,300 m² to approximately 6,861.4 m². This is a material programme reduction of approximately 26.2%, accepted for feasibility exploration; it is not evidence that the revised animal, crop or business programme is viable.
+
+### Coordinate convention
+
+Coordinates below are measured in metres from the south-west corner of the **interior envelope**, after the provisional 3 m perimeter clearance. X increases east; Y increases north. The interior is 104.184 × 104.184 m. The 2D and 3D views read the same canonical geometry.
+
+| Zone | X | Y | Width | Depth | Area |
+|---|---:|---:|---:|---:|---:|
+| Circular campus | 54.592 | 0.000 | 40.000 | 40.000 | 1,600.0 m² |
+| Fish pond | 54.592 | 40.000 | 40.000 | 20.000 | 800.0 m² |
+| Utilities & storage | 54.592 | 60.000 | 30.000 | 18.000 | 540.0 m² |
+| Dairy & goats | 0.000 | 18.000 | 49.592 | 25.000 | 1,239.8 m² |
+| Poultry | 0.000 | 43.000 | 49.592 | 18.000 | 892.7 m² |
+| Private villa | 19.592 | 61.000 | 30.000 | 18.000 | 540.0 m² |
+| Fodder & cultivation | 0.000 | 79.000 | 49.592 | 25.184 | 1,248.9 m² |
+
+### Mobility geometry
+
+| Component | X | Y | Width | Depth | Area |
+|---|---:|---:|---:|---:|---:|
+| Main access road | 49.592 | 0.000 | 5.000 | 86.184 | 430.92 m² |
+| Entrance parking reserve | 29.592 | 0.000 | 20.000 | 18.000 | 360.00 m² |
+| Turning-head reserve | 49.592 | 86.184 | 18.000 | 18.000 | 324.00 m² |
+| **Mobility union** | | | | | **1,114.92 m²** |
+
+The assumed south gate is centred at X=52.092 m and is 5 m wide. The parking polygon shares 18 m of boundary with the access road; the turning head shares 5 m. All seven zones touch the gate-connected road with at least 7.184 m of straight frontage. The minimum frontage is the north-west cultivation zone's contact with the road.
+
+### Deterministic geometry audit
+
+The candidate's axis-aligned rectangle audit reports:
+- Seven zone envelopes: approximately 6,861.381 m².
+- Zone-to-zone overlap area: 0 m².
+- Out-of-bounds zone envelopes: 0.
+- Road/zone and mobility/zone overlap area: 0 m².
+- Road width: 5 m.
+- Gate-connected zone frontage: 7 of 7 zones.
+- Parking and turning polygons connected to the road.
+- Mobility union: 1,114.92 m², within the 1,200 m² allocation by 85.08 m².
+- Remaining interior area after zones and mobility: approximately 2,878.005 m².
+
+These are software geometry checks on rectangles, not civil-engineering validation. The residual is an aggregate area and has not been polygonised into approved landscape parcels.
+
+### Material programme changes and unresolved checks
+
+- Campus remains 40 × 40 m to retain the 36 m circular building envelope.
+- Pond reduces to 800 m²; the 400-fish initial stocking assumption must be reassessed for species, depth, aeration, filtration and water quality.
+- Livestock reduces to approximately 1,240 m² while retaining the illustrative 3-cow/15-goat scenario. Carrying capacity, shelter, handling, exercise and welfare clearances are not validated.
+- Poultry reduces to approximately 893 m² while retaining the illustrative 50-hen scenario. Paddock rotation, biosecurity and welfare require a detailed plan.
+- Cultivation reduces to approximately 1,249 m². Fodder supply and crop-yield assumptions must be recalculated; the previous feed plan must not be reused unchanged.
+- Villa and utilities each reduce to 30 × 18 m. Building footprints, fire separation and service clearances remain conceptual.
+- Visitor and farm-service traffic share one road. The candidate does not provide segregated routes or a separate residential entrance.
+- The 20 × 18 m parking footprint is a reserve only; stall count, accessible bays and aisle geometry have not been independently checked.
+- The 18 × 18 m turning head is not verified for tractors, delivery trucks or fire appliances. A vehicle design schedule and swept-path analysis are required.
+- The 5 m road width is a screening assumption, not a confirmed statutory requirement. The 3 m perimeter clearance and south gate location remain provisional.
+- No actual plot has been surveyed. Boundary, access, drainage, flood risk, soil, statutory setbacks, fire access, animal-welfare requirements and local permissions require site-specific professional review.
+
+**Batch 08 status:** candidate geometry passes the rectangle bounds, overlap, frontage and mobility-area checks. It is not a construction-ready masterplan, and it does not validate the reduced farm programme's operational or financial feasibility.
