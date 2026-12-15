@@ -4,6 +4,7 @@ import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.cir
 import { auditFarmCapacity } from '../domain/farm/capacity'
 import { calculateDailyWaterDemand } from '../domain/farm/water-demand'
 import { calculateWaterAvailability } from '../domain/farm/water-availability'
+import { calculateDripIrrigation } from '../domain/farm/drip-irrigation'
 import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
 const SIDE = SITE_GEOMETRY.sideM
@@ -16,6 +17,7 @@ const operationalAudit = auditOperationalLayout()
 const farmCapacityAudit = auditFarmCapacity()
 const waterDemandAudit = calculateDailyWaterDemand()
 const waterAvailabilityAudit = calculateWaterAvailability()
+const dripIrrigationAudit = calculateDripIrrigation()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -216,6 +218,20 @@ export default function SitePlan2D() {
           : ` Annual harvestable rainwater: ${(waterAvailabilityAudit.annualHarvestableLitres! / 1000).toFixed(1)} kL/year; annual-average equivalent: ${waterAvailabilityAudit.averageHarvestableLitresPerDay!.toFixed(0)} L/day (not a dependable daily yield). Rated borewell + external capacity: ${waterAvailabilityAudit.ratedSourceCapacityLitresPerDay!.toFixed(0)} L/day; indicative dry-season source availability: ${waterAvailabilityAudit.indicativeDrySeasonSourceLitresPerDay!.toFixed(0)} L/day. Entered rainwater storage: ${waterAvailabilityAudit.storageCapacityM3!.toFixed(1)} m³.`}
         Formula: roof area × annual rainfall × runoff coefficient × collection efficiency × (1 − first-flush loss).
         Borewell and external delivery capacity are kept separate from rainwater harvesting. Storage adequacy is not inferred from annual rainfall; it needs event-level rainfall, demand, overflow and operating-rule time series.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 16 · drip irrigation distribution.</strong>
+        <b>{dripIrrigationAudit.status === 'calculated' ? (dripIrrigationAudit.screeningChecksPass ? 'SCREENING CHECKS PASS' : 'DESIGN CHECKS NEED ATTENTION') : dripIrrigationAudit.status === 'invalid' ? 'INVALID INPUTS' : 'NOT CALCULABLE — SYSTEM INPUTS REQUIRED'}.</b>
+        {dripIrrigationAudit.status === 'incomplete'
+          ? ` ${dripIrrigationAudit.missing.length} of 18 drip-system inputs are unset. No flow, runtime or pressure result is published.`
+          : dripIrrigationAudit.status === 'invalid'
+            ? ` ${dripIrrigationAudit.checks.join(' ')}`
+            : ` Gross daily application estimate: ${dripIrrigationAudit.dailyGrossApplicationLitres!.toFixed(0)} L/day. Active-zone flow: ${dripIrrigationAudit.flowPerActiveZoneLitresPerHour!.toFixed(0)} L/h. Runtime per zone: ${dripIrrigationAudit.runtimePerZoneHours!.toFixed(2)} h; sequential total: ${dripIrrigationAudit.totalSequentialRuntimeHours!.toFixed(2)} h/day. Estimated farthest-emitter pressure: ${dripIrrigationAudit.pressureAtFarthestEmitterBar!.toFixed(2)} bar.`}
+        {dripIrrigationAudit.status === 'calculated' && dripIrrigationAudit.checks.length > 0
+          ? ` Checks requiring attention: ${dripIrrigationAudit.checks.join(' ')}`
+          : null}
+        Architecture: source isolation → pump → filtration selected for source quality and emitter specification → pressure regulation → mainline → sub-mains → zone valves → drip laterals → emitters. Provide filter flushing, end-of-line flushing, backflow prevention and accessible maintenance points.
+        Calculation assumes equal-area zones operated sequentially. Pipe diameters, distributed friction losses, elevation profile and farthest-emitter pressure require hydraulic design; the simplified pressure check is not a pipe-network simulation.
       </div>
       <div className="plan2d-warning plan2d-neutral">
         <strong>Batch 14 · water demand and storage sizing.</strong>

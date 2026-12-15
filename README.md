@@ -352,3 +352,40 @@ Borewell and external-source capacities are reported separately from harvested r
 Potable, livestock drinking, irrigation, aquaculture make-up, cleaning and fire-water requirements must remain separate quality / service classes in detailed design. Treatment, disinfection, cross-connection prevention, wastewater, stormwater drainage and aquaculture water-quality controls are not designed by this calculator. Do not combine source capacity with Batch 14 demand until both sides are populated with comparable seasonal and service-level assumptions.
 
 **Batch 15 status:** deterministic calculator and UI readiness reporting added. All availability inputs remain unset, so the current UI correctly publishes no numeric water-supply estimate. This is a planning model, not a water-resource assessment or engineering design.
+
+
+## Batch 16 — water distribution, treatment interfaces and drip irrigation
+
+Batch 16 adds `src/domain/farm/drip-irrigation.ts` and integrates a drip-irrigation readiness panel into the 2D plan.
+
+### Distribution architecture
+
+The conceptual irrigation path is:
+
+`source isolation → pump → filtration → pressure regulation → mainline → sub-mains → zone valves → drip laterals → emitters`
+
+Provide pressure gauges at filter inlet/outlet and representative downstream points, flow measurement, accessible isolation valves, filter flushing, lateral/end-line flushing and backflow prevention. Select media, disc or screen filtration from source-water analysis and the emitter manufacturer's filtration requirement. Fertigation, if adopted, requires compatible injection equipment, non-return/backflow protection and a controlled flushing procedure.
+
+Potable, livestock drinking, irrigation, aquaculture and cleaning/process water remain separate service classes. Do not interconnect them without a designed cross-connection protection strategy. Aquaculture return water and livestock wastewater are not assumed suitable for drip irrigation; reuse requires treatment, crop and soil risk assessment, clogging controls and applicable approvals.
+
+### Drip irrigation calculator
+
+The model accepts 18 configurable inputs covering irrigated area, peak net crop water need, application efficiency, equal-area zone count, emitters per active zone, emitter discharge, daily operating window, pump flow and discharge pressure at the selected duty point, static lift, estimated friction loss, required emitter pressure, filter rating, emitter particle-size limit, and confirmation of zone valves, pressure regulation, filter flushing and backflow prevention.
+
+The screening equations use 1 mm over 1 m² = 1 litre:
+- Net crop volume = irrigated area × peak net crop water depth.
+- Gross application = net crop volume ÷ application efficiency.
+- Active-zone flow = emitters per active zone × emitter discharge.
+- Zone runtime = gross volume allocated to one equal-area zone ÷ active-zone flow.
+- Sequential daily runtime = runtime per zone × zone count.
+- Estimated farthest-emitter pressure = pump duty-point discharge pressure − static lift head (0.0980665 bar/m) − entered friction loss.
+
+The calculator flags insufficient pump flow, excessive runtime, inadequate estimated emitter pressure, filtration coarser than the emitter particle limit, and unconfirmed control/maintenance safeguards.
+
+### Explicit modelling assumptions and limits
+
+All 18 inputs default to `null`; no crop water requirement, emitter specification, pump size, pressure, filter rating or irrigation schedule is invented. The calculation assumes equal-area zones operated sequentially, uniform crop demand and a single emitter-flow specification. It does not calculate pipe diameters, distributed friction losses, pressure variation along laterals, emitter spacing, application uniformity, soil infiltration, root depth, leaching fraction, fertigation dose or crop-specific scheduling. The entered friction-loss value must come from hydraulic calculation or field measurement.
+
+Pump flow and pressure must be read from the same pump-curve duty point; nominal maximum flow and shut-off pressure are not valid simultaneous inputs. A calculated result is a screening check only, not a pump procurement specification or construction design. Final design requires crop/soil data, water analysis, topographic levels, pipe lengths and diameters, emitter manufacturer's pressure/filtration specifications, pump curves and field commissioning.
+
+**Batch 16 status:** the drip calculator and readiness panel are implemented. Because all system inputs remain unset, the current interface correctly withholds numeric demand, flow, runtime and pressure estimates.
