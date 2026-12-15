@@ -476,3 +476,37 @@ This is a daily energy-envelope calculation, not an hourly or 15-minute dispatch
 PV export surplus is an energy estimate, not proof that export is permitted or that the utility will pay the entered credit. Battery charging is assumed to come from the remaining PV energy; grid charging is not assumed. The calculation does not prove that the daily PV surplus and battery discharge occur at compatible times. Final design requires interval load data, a location- and season-specific PV simulation, roof / structural assessment, vendor datasheets, battery fire-safety review, electrical single-line diagrams, protection studies and written utility interconnection conditions.
 
 **Batch 19 status:** deterministic energy screening and a readiness panel are implemented. Because all 23 inputs default to null, the interface publishes no energy yield, grid import or cost estimate until project-specific inputs are supplied. This is not an electrical design, financial forecast or procurement recommendation.
+
+
+## Batch 20 — 24-hour energy dispatch simulation
+
+Batch 20 adds `src/domain/farm/hourly-energy.ts`, a deterministic 24-interval energy allocation model. Each interval is one hour, so a kW average over the interval is numerically equal to kWh for that interval.
+
+### Inputs
+
+The model requires four 24-value hourly series:
+- Site load (kW).
+- PV generation (kW).
+- Grid import tariff (currency/kWh).
+- Grid export credit (currency/kWh).
+
+It also requires battery usable capacity and initial state of charge, minimum reserve, maximum charge / discharge power, separate one-way charge and discharge efficiencies, and grid import / export limits. Every input defaults to `null`; no site load profile, PV profile, tariff, battery specification or grid limit is invented.
+
+### Dispatch order and outputs
+
+For each hour the model:
+1. Allocates PV directly to coincident site load.
+2. Charges the battery from remaining PV, subject to charge power and available capacity.
+3. Discharges the battery to residual load, subject to discharge power and the configured reserve.
+4. Imports remaining load from the grid up to the import limit.
+5. Exports remaining PV up to the export limit and curtails any balance.
+
+The hourly ledger and daily totals include load, PV generation, direct PV use, battery charge input, battery delivery, grid imports / exports, curtailed PV, unserved load, ending state of charge, import cost, export credit, net energy cost and peak grid import / export.
+
+### Assumptions and limitations
+
+This is a fixed one-hour, single-bus screening model. It assumes all load and PV values are interval-average AC-side kW and that the battery power limits and energy values are expressed on a consistent AC-side basis. Charge and discharge efficiencies are separate one-way values. The model uses a simple chronological priority rule; it does not optimise against tariffs or forecast future demand. It does not model sub-hour peaks, AC/DC coupling, inverter conversion losses beyond the entered battery efficiencies, network voltage / losses, phase balance, reactive power, battery degradation, temperature derating, reserve services, generator or biogas dispatch, demand charges, outages, export settlement or utility controls.
+
+The import and export limits are treated as hourly average power limits. A nonzero unserved-load result indicates the entered grid import limit plus available battery dispatch could not serve the hourly load. A zero result does not certify backup operation or islanding capability. Negative tariff values are retained as entered; tax, fixed charges and settlement rules are outside this model.
+
+**Batch 20 status:** the calculator and readiness panel are implemented. All input series and equipment parameters default to null, so the interface publishes no hourly energy or cost results until measured / documented project-specific data is supplied. This is not a dispatch controller, financial forecast, electrical design or procurement recommendation.
