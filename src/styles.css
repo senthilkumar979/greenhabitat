@@ -59,3 +59,5 @@
 .campus-room-list span{font-weight:700;color:#526653}
 .campus-room-list small{grid-column:2/-1;color:#899487;font-size:8px}
 @media(max-width:900px){.campus-program{grid-template-columns:repeat(2,1fr)}}
+
+.campus-wc{font:700 8px 'DM Sans',sans-serif;fill:#526653}
