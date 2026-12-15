@@ -208,3 +208,37 @@ These are software geometry checks on rectangles, not civil-engineering validati
 - No actual plot has been surveyed. Boundary, access, drainage, flood risk, soil, statutory setbacks, fire access, animal-welfare requirements and local permissions require site-specific professional review.
 
 **Batch 08 status:** candidate geometry passes the rectangle bounds, overlap, frontage and mobility-area checks. It is not a construction-ready masterplan, and it does not validate the reduced farm programme's operational or financial feasibility.
+
+
+## Batch 09 — farm capacity screening model
+
+Batch 09 adds a deterministic farm-capacity screening module at `src/domain/farm/capacity.ts` and displays its outputs in the 2D plan.
+
+### Herd dry-fodder screening
+
+The model uses the illustrative herd from `initialScenario` and the following published TNAU allowances:
+- Adult cattle dry fodder: 4–8 kg/head/day, from the cited adult-cattle feeding table.
+- Adult goats: 1.20–1.30 kg/head/day.
+- Annual demand is calculated over 365 days. The result is approximately 10.95–15.88 tonnes/year for 3 cows and 15 adult goats.
+
+These are planning allowances only. They are not a complete ration and do not account for breed, liveweight, milk yield, pregnancy, age, forage quality, grazing or concentrates.
+
+### Cultivation supply scenario
+
+TNAU's fodder-production reference lists 10–15 tonnes/ha dry-matter yield for fodder maize. The model applies this yield to the current 1,248.9 m² cultivation envelope and exposes one-, two- and three-harvest scenarios. Two harvests/year is the displayed baseline assumption, not a guaranteed yield or crop calendar for the actual site.
+
+At two harvests, the calculated gross dry-matter supply is approximately 2.50–3.75 tonnes/year. This is not sufficient to cover the illustrative herd's dry-fodder allowance. The model therefore reports a deficit and estimates the land area required under the same yield and harvest assumptions.
+
+The supply calculation is deliberately optimistic: it excludes harvest, handling and storage losses, crop failure, irrigation constraints, rotation, soil suitability and competing cultivation uses. The displayed comparison is not a ration formulation and must be reviewed by a local livestock nutritionist / veterinarian and agronomist.
+
+### Aquaculture indicator
+
+The model also calculates the scenario stocking rate from 400 fish and the 800 m² pond envelope (5,000 fish/ha). This is only a unit conversion; it does not certify stocking suitability. Species, fingerling size, pond depth, dissolved oxygen, aeration, filtration, water exchange and water quality are still required inputs.
+
+### Source references
+
+- TNAU, [Cattle feeding management](https://agritech.tnau.ac.in/expert_system/cattlebuffalo/feeding_management.html).
+- TNAU, [Sheep and goat FAQs](https://www.agritech.tnau.ac.in/expert_system/sheepgoat/fqs.html).
+- TNAU, [Fodder production](https://agritech.tnau.ac.in/expert_system/cattlebuffalo/Fodder%20Production.html).
+
+**Batch 09 status:** the capacity model is a deterministic screening calculation. It does not prove farm self-sufficiency, animal welfare compliance, crop yield, pond carrying capacity or profitability. No site-specific soil, water, climate or animal production data has been supplied.
