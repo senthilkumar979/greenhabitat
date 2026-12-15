@@ -1,34 +1,32 @@
 import { zones } from '../data'
+import { SITE_GEOMETRY, auditSiteGeometry, auditZoneAdjacencies } from '../domain/site/site.geometry'
+import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.circulation'
+import { auditFarmCapacity } from '../domain/farm/capacity'
+import { calculateDailyWaterDemand } from '../domain/farm/water-demand'
+import { calculateWaterAvailability } from '../domain/farm/water-availability'
+import { calculateDripIrrigation } from '../domain/farm/drip-irrigation'
+import { auditFertigation, auditWaterQuality, auditWastewater, WATER_TREATMENT_PATHS, WATER_SERVICE_CLASSES, WASTEWATER_STREAMS } from '../domain/farm/water-systems'
+import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
-const SIDE = 110.184
-const CLEAR = 3
-const INNER = SIDE - CLEAR * 2
-const zones2d = [
-  { id: 'cultivation', x: 0, y: 0, w: 70, h: 40, label: 'Fodder & cultivation', dims: '70 × 40 m' },
-  { id: 'campus', x: 0, y: 40, w: 40, h: 40, label: 'Circular campus', dims: '40 × 40 m' },
-  { id: 'livestock', x: 70, y: 0, w: 30, h: 50, label: 'Dairy & goats', dims: '30 × 50 m' },
-  { id: 'poultry', x: 0, y: 80, w: 50, h: 22, label: 'Poultry system', dims: '50 × 22 m' },
-  { id: 'pond', x: 40, y: 40, w: 25, h: 40, label: 'Fish pond', dims: '25 × 40 m' },
-  { id: 'villa', x: 65, y: 50, w: 26, h: 25, label: 'Private villa', dims: '26 × 25 m' },
-  { id: 'utilities', x: 65, y: 75, w: 25, h: 26, label: 'Utilities', dims: '25 × 26 m' },
-] as const
-// Batch 06: test a 3 m eastern access spine inside the provisional clearance envelope.
-// This is a corridor candidate only; it does not claim that every zone is connected.
-const ROAD_WIDTH = 3
-const SPINE_X = SIDE - CLEAR - ROAD_WIDTH
-const GATE_X = SPINE_X + ROAD_WIDTH / 2
-const spine = { x: SPINE_X, y: CLEAR, w: ROAD_WIDTH, h: INNER }
-const absoluteZones = zones2d.map(z => ({...z, x: z.x + CLEAR, y: z.y + CLEAR}))
-const intersectionArea = (a: {x:number;y:number;w:number;h:number}, b: {x:number;y:number;w:number;h:number}) =>
-  Math.max(0, Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)) *
-  Math.max(0, Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))
-const spineConflicts = absoluteZones
-  .map(z => ({name:z.label, overlapM2:intersectionArea(spine,z)}))
-  .filter(c => c.overlapM2 > 0.00001)
-const spinePass = spineConflicts.length === 0 && spine.x >= CLEAR && spine.x+spine.w <= SIDE-CLEAR
-const livestockEastEdge = absoluteZones.find(z => z.id === 'livestock')?.x ?? 0
-const spineToLivestockGap = spine.x - (livestockEastEdge + (absoluteZones.find(z => z.id === 'livestock')?.w ?? 0))
-const spineArea = spine.w * spine.h
+const SIDE = SITE_GEOMETRY.sideM
+const CLEAR = SITE_GEOMETRY.clearanceM
+const INNER = SITE_GEOMETRY.interiorSideM
+const geometryAudit = auditSiteGeometry()
+const circulationAudit = auditCirculation()
+const zoneAdjacencies = auditZoneAdjacencies()
+const operationalAudit = auditOperationalLayout()
+const farmCapacityAudit = auditFarmCapacity()
+const waterDemandAudit = calculateDailyWaterDemand()
+const waterAvailabilityAudit = calculateWaterAvailability()
+const dripIrrigationAudit = calculateDripIrrigation()
+const waterQualityAudit = auditWaterQuality()
+const fertigationAudit = auditFertigation()
+const wastewaterAudit = auditWastewater()
+const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
+const zones2d = SITE_GEOMETRY.zones.map(z => ({
+  id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
+  label: z.label, dims: fmt(z.width) + ' × ' + fmt(z.depth) + ' m',
+}))
 const palette: Record<string, string> = {
   cultivation: '#a9bd82', campus: '#d8cdb5', livestock: '#b6c69d',
   poultry: '#d8c18f', pond: '#78b9c3', villa: '#c9b18f', utilities: '#9eafb0',
@@ -37,16 +35,28 @@ const toX = (v: number) => 40 + (v / SIDE) * 720
 const toY = (v: number) => 40 + ((SIDE - v) / SIDE) * 720
 
 export default function SitePlan2D() {
-  const placedArea = zones2d.reduce((sum, z) => sum + z.w * z.h, 0)
-  const boundaryClearanceArea = SIDE * SIDE - INNER * INNER
+  const placedArea = geometryAudit.placedAreaM2
   const siteArea = SIDE * SIDE
-  const remainingInterior = INNER * INNER - placedArea
+  const boundaryClearanceArea = siteArea - INNER * INNER
+  const mobilityArea = circulationAudit.mobilityAreaM2
+  const remainingInterior = INNER * INNER - placedArea - mobilityArea
+  const road = CIRCULATION_CANDIDATE.roads[0]
+  const parking = CIRCULATION_CANDIDATE.parking[0]
+  const turning = CIRCULATION_CANDIDATE.turningAreas[0]
+  const gateX = CLEAR + CIRCULATION_CANDIDATE.gate.centreXM
+  const geometryPass = geometryAudit.zonesDoNotOverlap && geometryAudit.allZonesInsideEnvelope
+  const circulationPass = circulationAudit.completeZoneAccess &&
+    circulationAudit.mobilityConnectedToGate &&
+    circulationAudit.allMobilityInsideEnvelope &&
+    circulationAudit.withinMobilityBudget &&
+    circulationAudit.widthMeetsScreeningTarget
+
   return <div className="plan2d-wrap">
     <div className="plan2d-meta">
       <span>COORDINATE MASTERPLAN · NORTH UP</span>
       <span>1 SVG UNIT = 1 METRE</span>
     </div>
-    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="Dimensioned three-acre GreenHabitat reference site plan">
+    <svg className="plan2d-svg" viewBox="0 0 800 800" role="img" aria-label="GreenHabitat three-acre candidate site plan with connected access road, parking and turning area">
       <defs>
         <pattern id="residual-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="9" height="9" fill="#edf0e7" />
@@ -55,19 +65,65 @@ export default function SitePlan2D() {
       </defs>
       <rect x={toX(0)} y={toY(SIDE)} width={720} height={720} fill="#e2e8d9" stroke="#344b39" strokeWidth="3" />
       <rect x={toX(CLEAR)} y={toY(SIDE-CLEAR)} width={720*INNER/SIDE} height={720*INNER/SIDE} fill="url(#residual-hatch)" stroke="#71836e" strokeWidth="1.5" strokeDasharray="6 4" />
+
       {zones2d.map(z => <g key={z.id}>
         <rect x={toX(CLEAR+z.x)} y={toY(CLEAR+z.y+z.h)} width={z.w/SIDE*720} height={z.h/SIDE*720} fill={palette[z.id]} stroke="#405844" strokeWidth="1.8" />
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)+12} textAnchor="middle" className="plan2d-dims">{z.dims}</text>
       </g>)}
-      {/* Blue strip is the tested 3 m east-side spine; branches are not yet designed. */}
-      <rect x={toX(spine.x)} y={toY(spine.y+spine.h)}
-        width={spine.w/SIDE*720} height={spine.h/SIDE*720}
-        fill="#4d91a6" fillOpacity=".42" stroke="#245f75" strokeWidth="2" />
-      <line x1={toX(GATE_X)} x2={toX(GATE_X)} y1={toY(0)} y2={toY(CLEAR)}
+      {(['livestock','poultry','cultivation'] as const).flatMap(zoneId => {
+        const parent = SITE_GEOMETRY.zones.find(zone => zone.id === zoneId)!
+        return [
+          ...getOperationalBuffers(zoneId).map(item => ({...item, isBuffer:true})),
+          ...getOperationalSubzones(zoneId).map(item => ({...item, isBuffer:false})),
+        ].map(item => {
+          const x = CLEAR + parent.x + item.x
+          const y = CLEAR + parent.y + item.y
+          return <g key={item.id}>
+            <rect x={toX(x)} y={toY(y+item.depth)} width={item.width/SIDE*720} height={item.depth/SIDE*720}
+              fill={item.color} fillOpacity={item.isBuffer ? .62 : .9}
+              stroke={item.isBuffer ? '#9a6b22' : '#405844'} strokeWidth={item.isBuffer ? 1 : 1.2}
+              strokeDasharray={item.isBuffer ? '3 2' : undefined}/>
+            {!item.isBuffer && item.width > 9 && <text x={toX(x+item.width/2)} y={toY(y+item.depth/2)}
+              textAnchor="middle" className="plan2d-dims">{item.label}</text>}
+          </g>
+        })
+      })}
+
+
+      <rect x={toX(CLEAR+road.x)} y={toY(CLEAR+road.y+road.depth)}
+        width={road.width/SIDE*720} height={road.depth/SIDE*720}
+        fill="#4d91a6" fillOpacity=".82" stroke="#245f75" strokeWidth="2" />
+      <text x={toX(CLEAR+road.x+road.width/2)} y={toY(CLEAR+road.y+road.depth/2)}
+        textAnchor="middle" className="plan2d-dims"
+        transform={'rotate(-90 ' + toX(CLEAR+road.x+road.width/2) + ' ' + toY(CLEAR+road.y+road.depth/2) + ')'}>
+        5 m MAIN ACCESS ROAD
+      </text>
+
+      <rect x={toX(CLEAR+parking.x)} y={toY(CLEAR+parking.y+parking.depth)}
+        width={parking.width/SIDE*720} height={parking.depth/SIDE*720}
+        fill="#9ba5a2" fillOpacity=".92" stroke="#4d6260" strokeWidth="2" />
+      {Array.from({length:7},(_,i)=><line key={'bay-'+i}
+        x1={toX(CLEAR+parking.x+(i+1)*parking.width/8)}
+        x2={toX(CLEAR+parking.x+(i+1)*parking.width/8)}
+        y1={toY(CLEAR+parking.y+parking.depth)}
+        y2={toY(CLEAR+parking.y)}
+        stroke="#eef2ed" strokeWidth="1" strokeDasharray="3 2" />)}
+      <line x1={toX(CLEAR+parking.x)} x2={toX(CLEAR+parking.x+parking.width)}
+        y1={toY(CLEAR+parking.y+9)} y2={toY(CLEAR+parking.y+9)}
+        stroke="#eef2ed" strokeWidth="1.2" strokeDasharray="4 2" />
+      <text x={toX(CLEAR+parking.x+parking.width/2)} y={toY(CLEAR+parking.y+parking.depth/2)}
+        textAnchor="middle" className="plan2d-dims">PARKING · 20 × 18 m</text>
+
+      <rect x={toX(CLEAR+turning.x)} y={toY(CLEAR+turning.y+turning.depth)}
+        width={turning.width/SIDE*720} height={turning.depth/SIDE*720}
+        fill="#367d91" fillOpacity=".82" stroke="#245f75" strokeWidth="2" />
+      <text x={toX(CLEAR+turning.x+turning.width/2)} y={toY(CLEAR+turning.y+turning.depth/2)}
+        textAnchor="middle" className="plan2d-dims">TURN · 18 × 18 m</text>
+
+      <line x1={toX(gateX)} x2={toX(gateX)} y1={toY(-CLEAR)} y2={toY(0)}
         stroke="#245f75" strokeWidth="5" />
-      <text x={toX(GATE_X)-8} y={toY(0)-7} textAnchor="end" className="plan2d-dims">SOUTH GATE · TEST POSITION</text>
-      <text x={toX(spine.x+1.5)} y={toY(56)} textAnchor="middle" className="plan2d-dims" transform={`rotate(-90 ${toX(spine.x+1.5)} ${toY(56)})`}>3 m ACCESS SPINE</text>
+      <text x={toX(gateX)+10} y={toY(-1)} textAnchor="start" className="plan2d-dims">SOUTH GATE · 5 m</text>
       <text x="400" y="24" textAnchor="middle" className="plan2d-north">N ↑</text>
       <text x="400" y="786" textAnchor="middle" className="plan2d-axis">SOUTH · X AXIS INCREASES EAST →</text>
       <text x="10" y="400" textAnchor="middle" transform="rotate(-90 10 400)" className="plan2d-axis">WEST · Y AXIS INCREASES NORTH ↑</text>
@@ -78,24 +134,148 @@ export default function SitePlan2D() {
       <text x="765" y="400" transform="rotate(90 765 400)" textAnchor="middle" className="plan2d-dims">110.184 m</text>
       <text x="400" y="58" textAnchor="middle" className="plan2d-clearance">3 m planning clearance</text>
     </svg>
+
     <div className="plan2d-summary">
       <div><strong>{siteArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Reference site area</small></div>
-      <div><strong>{placedArea.toLocaleString('en-US')} m²</strong><small>Seven placed zone envelopes</small></div>
-      <div><strong>{remainingInterior.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Unallocated interior remainder</small></div>
-      <div><strong>{boundaryClearanceArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>3 m perimeter clearance band</small></div>
+      <div><strong>{placedArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Seven zone envelopes</small></div>
+      <div><strong>{mobilityArea.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Road, parking & turning</small></div>
+      <div><strong>{remainingInterior.toLocaleString('en-US', {maximumFractionDigits:1})} m²</strong><small>Interior residual reserve</small></div>
     </div>
+
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 06 · 3 m east-side access-spine test</strong><span>PARTIAL GEOMETRY CHECK · NOT CONSTRUCTION DESIGN</span></div>
-      <div className="plan2d-audit-grid">
-        <div><b>{spineArea.toFixed(1)} m²</b><small>3 m east-side spine area</small></div>
-        <div><b>{(1200-spineArea).toFixed(1)} m²</b><small>Mobility budget remaining</small></div>
-        <div><b>{spine.h.toFixed(3)} m</b><small>Tested spine length</small></div>
-        <div><b>{spineConflicts.length}</b><small>Spine / zone intersections</small></div>
+      <div className="plan2d-audit-head"><strong>Batch 17 · water + wastewater readiness</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-warning">
+        <strong>Zone geometry: {geometryPass ? 'PASS' : 'FAIL'}.</strong>
+        Seven canonical zone rectangles have {geometryAudit.overlaps.length} pairwise overlaps and
+        {geometryAudit.outOfBounds.length} out-of-bounds placements. Total zone allocation:
+        {placedArea.toLocaleString('en-US',{maximumFractionDigits:1})} m².
       </div>
-      <div className="plan2d-warning"><strong>East-side spine collision test: {spinePass ? 'PASS' : 'FAIL'}.</strong> The 3 m strip runs from Y={CLEAR} m to Y={(SIDE-CLEAR).toFixed(3)} m at X={SPINE_X.toFixed(3)}–{(SPINE_X+ROAD_WIDTH).toFixed(3)} m. It intersects {spineConflicts.length} zone footprints. The livestock zone is separated from this spine by {spineToLivestockGap.toFixed(3)} m; it does not yet have a connected access spur. South gate centre is provisionally X={GATE_X.toFixed(3)} m.</div>
-      <div className="plan2d-warning"><strong>Previous layout access audit:</strong> The current zone arrangement leaves a 1 m north-side pinch point and a 2.184 m top strip between the interior zone envelopes and the clearance line. The 50 m² gap between pond and livestock is a separate pocket. These residual spaces do not yet form a verified, continuous, adequately wide route to every zone. A 4 m corridor-width test would fail for the west-side zones without repositioning or reshaping allocations.</div>
-      <div className="plan2d-warning plan2d-neutral"><strong>Area reconciliation:</strong> The 3 m perimeter band is approximately 1,286.2 m². The interior remainder after the seven zones is approximately 1,554.3 m². After reserving 1,200 m² for mobility, approximately 354.3 m² remains for interior landscape. Together these are approximately 1,640.5 m², within 0.1 m² of the 1,640.6 m² schedule because the reference side is rounded to 3 decimals.</div>
-      <div className="plan2d-audit-foot">The blue strip is a measured 3 m access-spine candidate, not a complete road network. It has no zone branches, parking bays or turning head. Only boundary adjacency to livestock is identified; connection to the other six zones is not established. Do not treat this as a completed circulation plan.</div>
+      <div className="plan2d-audit-grid">
+        <div><b>{circulationAudit.roadAreaM2.toFixed(1)} m²</b><small>5 m main road</small></div>
+        <div><b>{circulationAudit.parkingAreaM2.toFixed(1)} m²</b><small>Parking reserve</small></div>
+        <div><b>{circulationAudit.turningAreaM2.toFixed(1)} m²</b><small>Turning-head reserve</small></div>
+        <div><b>{circulationAudit.mobilityBudgetRemainingM2.toFixed(1)} m²</b><small>Mobility budget remaining</small></div>
+      </div>
+      <div className="plan2d-warning">
+        <strong>Gate-connected access: {circulationPass ? 'PASS' : 'FAIL'}.</strong>
+        {circulationAudit.connectedZoneCount}/{circulationAudit.totalZoneCount} zones have at least
+        {SITE_GEOMETRY.roadWidthScreeningM} m of frontage to the gate-connected road. Minimum actual
+        frontage is {circulationAudit.minimumZoneFrontageM.toFixed(3)} m. Parking and turning areas
+        are connected to the road; road/zone and mobility/zone conflicts:
+        {circulationAudit.roadZoneConflicts.length + circulationAudit.mobilityZoneConflicts.length}.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Area reconciliation:</strong> The 3 m perimeter band is approximately
+        {boundaryClearanceArea.toLocaleString('en-US',{maximumFractionDigits:1})} m². The interior
+        residual after zones and mobility is approximately
+        {remainingInterior.toLocaleString('en-US',{maximumFractionDigits:1})} m². This is aggregate
+        unallocated area, not a single surveyed or polygonised landscape parcel.
+      </div>
+      <div className="plan2d-warning">
+        <strong>Roughage DM proxy: {farmCapacityAudit.roughageProxyCoversAllowanceUnderBaseline ? 'SCREENING TARGET MET' : 'NOT MET'}.</strong>
+        The illustrative herd ({farmCapacityAudit.herd.cows} cows and {farmCapacityAudit.herd.adultGoats} adult goats)
+        requires approximately {farmCapacityAudit.annualDryFodderDemandTonnes.min.toFixed(1)}–{farmCapacityAudit.annualDryFodderDemandTonnes.max.toFixed(1)}
+        tonnes of dry fodder annually under the cited screening allowances. The {farmCapacityAudit.cultivationAreaM2.toFixed(0)} m²
+        cultivation envelope produces approximately {farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.max.toFixed(2)}
+        tonnes of gross fodder-maize dry matter in the {farmCapacityAudit.baselineHarvestsPerYear}-harvest scenario.
+        Estimated coverage: {(farmCapacityAudit.baselineCoverage.min*100).toFixed(0)}–{(farmCapacityAudit.baselineCoverage.max*100).toFixed(0)}%.
+        Gross DM proxy gap: {farmCapacityAudit.baselineProxyGapTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineProxyGapTonnes.max.toFixed(2)} tonnes of dry matter.
+        This ratio is a screening proxy, not a one-to-one ration comparison or guaranteed crop forecast.
+        The model estimates {farmCapacityAudit.requiredCultivationAreaHa.min.toFixed(2)}–{farmCapacityAudit.requiredCultivationAreaHa.max.toFixed(2)}
+        hectares to cover that dry-fodder allowance at the same yield and harvest assumptions.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>DM proxy sensitivity:</strong>
+        {farmCapacityAudit.harvestScenarios.map(scenario => (
+          <span key={scenario.harvestsPerYear}> {scenario.harvestsPerYear} crop cycle(s): {scenario.grossSupplyTonnes.min.toFixed(2)}–{scenario.grossSupplyTonnes.max.toFixed(2)} t gross dry matter ({(scenario.coverage.min*100).toFixed(0)}–{(scenario.coverage.max*100).toFixed(0)}% demand coverage); </span>
+        ))}
+        This proxy is not a balanced ration. No harvest losses, storage losses, crop failures or irrigation constraints are included.
+        The pond scenario is {farmCapacityAudit.herd.fish} fish in {farmCapacityAudit.pondAreaM2.toFixed(0)} m²
+        ({farmCapacityAudit.fishStockingPerHa.toFixed(0)} fish/ha); species, depth, aeration and water quality remain unresolved.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Zone separation review: {zoneAdjacencies.length} shared envelope boundaries.</strong>
+        {zoneAdjacencies.map(pair => (
+          <span key={pair.zoneA + '-' + pair.zoneB}> {pair.zoneA}–{pair.zoneB} ({pair.sharedBoundaryM.toFixed(1)} m); </span>
+        ))}
+        These are touching planning envelopes, not approved operational interfaces.
+        Provide internal setbacks, drainage separation, biosecurity and privacy measures
+        within the affected allocations after the actual activities and local requirements are confirmed.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 13 · operational subzones and provisional buffers.</strong>
+        Livestock: cattle shelter, goat shelter, handling yard, quarantine pen and manure pad.
+        Poultry: hen house, two rotation paddocks and a separate house buffer.
+        Cultivation: fodder, vegetable and tree-crop plots. The 2 m buffer assumption creates
+        {operationalAudit.bufferAreaM2.toFixed(1)} m² of internal exclusion area across livestock
+        and poultry envelopes, leaving {operationalAudit.netAreaAfterBuffersM2.toFixed(1)} m²
+        of combined gross area before other access, drainage and welfare clearances.
+        Geometry checks: {operationalAudit.boundsPass ? 'all subzones/buffers inside parent envelopes' : 'OUT OF BOUNDS'},
+        {operationalAudit.subzonesDoNotOverlap ? ' no subzone overlaps' : ' SUBZONE OVERLAPS DETECTED'}.
+        The 2 m width is a configurable modelling assumption, not a statutory or veterinary standard.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 15 · rainwater and source availability.</strong>
+        <b>{waterAvailabilityAudit.status === 'calculated' ? 'CALCULATED' : 'NOT CALCULABLE — SITE INPUTS REQUIRED'}.</b>
+        {waterAvailabilityAudit.status === 'incomplete'
+          ? ` ${waterAvailabilityAudit.missing.length} of 9 availability inputs are unset. No harvest or source-capacity figure is published.`
+          : ` Annual harvestable rainwater: ${(waterAvailabilityAudit.annualHarvestableLitres! / 1000).toFixed(1)} kL/year; annual-average equivalent: ${waterAvailabilityAudit.averageHarvestableLitresPerDay!.toFixed(0)} L/day (not a dependable daily yield). Rated borewell + external capacity: ${waterAvailabilityAudit.ratedSourceCapacityLitresPerDay!.toFixed(0)} L/day; indicative dry-season source availability: ${waterAvailabilityAudit.indicativeDrySeasonSourceLitresPerDay!.toFixed(0)} L/day. Entered rainwater storage: ${waterAvailabilityAudit.storageCapacityM3!.toFixed(1)} m³.`}
+        Formula: roof area × annual rainfall × runoff coefficient × collection efficiency × (1 − first-flush loss).
+        Borewell and external delivery capacity are kept separate from rainwater harvesting. Storage adequacy is not inferred from annual rainfall; it needs event-level rainfall, demand, overflow and operating-rule time series.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 16 · drip irrigation distribution.</strong>
+        <b>{dripIrrigationAudit.status === 'calculated' ? (dripIrrigationAudit.screeningChecksPass ? 'SCREENING CHECKS PASS' : 'DESIGN CHECKS NEED ATTENTION') : dripIrrigationAudit.status === 'invalid' ? 'INVALID INPUTS' : 'NOT CALCULABLE — SYSTEM INPUTS REQUIRED'}.</b>
+        {dripIrrigationAudit.status === 'incomplete'
+          ? ` ${dripIrrigationAudit.missing.length} of 18 drip-system inputs are unset. No flow, runtime or pressure result is published.`
+          : dripIrrigationAudit.status === 'invalid'
+            ? ` ${dripIrrigationAudit.checks.join(' ')}`
+            : ` Gross daily application estimate: ${dripIrrigationAudit.dailyGrossApplicationLitres!.toFixed(0)} L/day. Active-zone flow: ${dripIrrigationAudit.flowPerActiveZoneLitresPerHour!.toFixed(0)} L/h. Runtime per zone: ${dripIrrigationAudit.runtimePerZoneHours!.toFixed(2)} h; sequential total: ${dripIrrigationAudit.totalSequentialRuntimeHours!.toFixed(2)} h/day. Estimated farthest-emitter pressure: ${dripIrrigationAudit.pressureAtFarthestEmitterBar!.toFixed(2)} bar.`}
+        {dripIrrigationAudit.status === 'calculated' && dripIrrigationAudit.checks.length > 0
+          ? ` Checks requiring attention: ${dripIrrigationAudit.checks.join(' ')}`
+          : null}
+        Architecture: source isolation → pump → filtration selected for source quality and emitter specification → pressure regulation → mainline → sub-mains → zone valves → drip laterals → emitters. Provide filter flushing, end-of-line flushing, backflow prevention and accessible maintenance points.
+        Calculation assumes equal-area zones operated sequentially. Pipe diameters, distributed friction losses, elevation profile and farthest-emitter pressure require hydraulic design; the simplified pressure check is not a pipe-network simulation.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 17 · water quality and treatment segregation.</strong>
+        <b>{waterQualityAudit.status === 'incomplete' ? 'LABORATORY INPUTS REQUIRED' : 'SAMPLES ENTERED — INTERPRETATION REQUIRED'}.</b>
+        {waterQualityAudit.missingParameterCount} of {WATER_SERVICE_CLASSES.length * 8} quality fields are unset across potable, livestock, irrigation, aquaculture and cleaning services. Parameters: pH, EC, turbidity, TDS, hardness, iron, manganese and E. coli indicator. No generic pass/fail thresholds are embedded; use accredited laboratory results and applicable end-use requirements.
+        {WATER_SERVICE_CLASSES.map(service => <span key={service}> {service}: {WATER_TREATMENT_PATHS[service].join(' → ')}. </span>)}
+        Keep service circuits physically separate with approved cross-connection protection. Treatment stages are candidate process trains only and must be selected from source analysis and end-use design.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 17 · drip fertigation safeguards.</strong>
+        <b>{fertigationAudit.status === 'incomplete' ? 'NOT ASSESSED — INPUTS REQUIRED' : fertigationAudit.screeningChecksPass ? 'SCREENING ITEMS RECORDED — DESIGN REVIEW STILL REQUIRED' : 'SAFEGUARDS NEED ATTENTION'}.</b>
+        {fertigationAudit.missing.length} of 8 configuration / safeguard inputs are unset.
+        Required architecture: dedicated compatible stock tanks → calibrated injector (Venturi or dosing pump) → non-return valve and approved backflow protection → flow / pressure interlock → controlled injection point → clean-water flush.
+        Confirm chemical compatibility, dosing calibration, isolation, spill containment, separate storage, operator procedures and no reverse flow to source or potable / livestock / aquaculture circuits. This check does not calculate nutrient dose or approve chemical handling.
+        {fertigationAudit.issues.length ? ' ' + fertigationAudit.issues.join(' ') : ''}
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 17 · wastewater segregation and reuse control.</strong>
+        <b>{wastewaterAudit.status === 'incomplete' ? 'NOT ASSESSED — STREAM DATA REQUIRED' : wastewaterAudit.status === 'invalid' ? 'INVALID FLOW INPUTS' : 'STREAMS RECORDED — APPROVALS STILL REQUIRED'}.</b>
+        {wastewaterAudit.missing.length} of {WASTEWATER_STREAMS.length * 3} stream-volume / treatment / approval fields are unset.
+        {WASTEWATER_STREAMS.map(stream => <span key={stream.id}> {stream.label}: {stream.route} </span>)}
+        Keep sewage, manure washdown, poultry leachate, aquaculture sludge, filter backwash and contaminated runoff separate from clean stormwater. Reuse on edible crops or discharge requires treatment validation, solids/sludge management, monitoring, site risk assessment and applicable written approvals. No wastewater reuse or pond return is assumed.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 14 · water demand and storage sizing.</strong>
+        <b>{waterDemandAudit.status === 'calculated' ? 'CALCULATED' : 'NOT CALCULABLE — INPUTS REQUIRED'}.</b>
+        {waterDemandAudit.status === 'incomplete'
+          ? ` ${waterDemandAudit.missing.length} of 7 operating inputs are unset. No daily demand or storage volume is published until measured/design inputs are supplied.`
+          : ` Daily demand: ${waterDemandAudit.dailyLitres!.toFixed(0)} L/day. Indicative storage for the configured autonomy: ${waterDemandAudit.storageVolumeM3!.toFixed(2)} m³.`}
+        Required inputs: cattle, goat and hen drinking rates; aquaculture make-up water; irrigation demand; cleaning demand; and storage reserve days.
+        Separate potable, animal, irrigation and process-water quality requirements, peak-day demand, fire reserve, source yield and drought reliability still require design review.
+      </div>
+      <div className="plan2d-audit-foot">
+        The candidate reduces the original 9,300 m² zone allocation to approximately 6,861.4 m².
+        All seven functions remain represented, but animal carrying capacity, crop/fodder yield,
+        visitor/farm traffic separation, parking stall count, accessible parking and vehicle swept
+        paths are not validated. The 5 m road width is a screening assumption, not a confirmed
+        statutory requirement. The 18 × 18 m turning head is not approved for tractors or fire
+        appliances. The 3 m perimeter clearance remains provisional.
+      </div>
     </div>
     <div className="plan2d-zone-list">{zones.map(z => <div key={z.id}><span style={{background:palette[z.id] || '#d5d9d0'}}/><b>{z.name}</b><small>{z.area} · {z.dimensions}</small></div>)}</div>
   </div>

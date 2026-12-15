@@ -21,7 +21,7 @@ export default function App() {
     <header className="topbar">
       <div className="brand"><div className="brand-mark"><Leaf size={19}/></div><div><div className="brand-name">greenhabitat<span>.</span></div><div className="brand-sub">LIVING CAMPUS · DIGITAL TWIN</div></div></div>
       <div className="topbar-center"><span className="live-dot"/> CONCEPT ENVIRONMENT <span className="top-divider"/> DINDIGUL, TAMIL NADU</div>
-      <div className="topbar-actions"><span className="version-tag">BATCH 06 · SOUTH-ENTRY TEST</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
+      <div className="topbar-actions"><span className="version-tag">BATCH 17 · WATER QUALITY + WASTEWATER</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
     </header>
     <section className="workspace">
       <aside className="left-rail">
@@ -35,7 +35,7 @@ export default function App() {
         <div className="rail-bottom"><span className="rail-avatar">GH</span><span>v0.3.0</span></div>
       </aside>
       <section className="main-stage">
-        <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Coordinate-based 3-acre layout with a proposed south gate and collision-tested access alignment; road network not yet approved.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
+        <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Revised 2D/3D layout with a connected 5 m access road, parking reserve and turning head; vehicle suitability remains unverified.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
         <div className="scene-card">
           {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={setSelected} view={view}/>}
           {view !== 'plan' && <>
@@ -55,6 +55,6 @@ export default function App() {
         <div className="panel-footer"><Droplets size={15}/><span>Planning model only. No live water, feed, energy, production or financial simulation is connected.</span></div>
       </aside>}
     </section>
-    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 06 DRAFT</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
+    <footer className="app-footer"><span>GREENHABITAT <b>·</b> BATCH 08 CANDIDATE</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>
   </main>
 }

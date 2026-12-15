@@ -95,3 +95,322 @@ Batch 06 records the agreed south-boundary main entrance assumption and adds a d
 The test uses the current seven zone rectangles in south-west-origin coordinates. It computes corridor/zone intersection area, checks zone-to-zone overlap and checks that every zone rectangle remains inside the provisional 3 m boundary-clearance envelope. The dashed red line in the plan is a rejected diagnostic alignment, not a road.
 
 This is an intermediate validation implementation, **not a completed circulation masterplan**. A single southbound spine test cannot establish connectivity to all seven zones, nor does it polygonise the 1,200 m² mobility allocation, parking, turning heads, fire access or the 1,640.6 m² green buffer. The zone arrangement still needs redesign and a full route-network polygon/graph validation before Batch 06 can be considered complete.
+
+
+## Batch 07 — canonical geometry core (in progress)
+
+Batch 07 introduces `src/domain/site/site.geometry.ts` as the single source of truth for the seven rectangular zone envelopes. The model defines the provisional site dimensions, 3 m clearance assumption, interior coordinate system, rectangle dimensions and conversion from south-west-origin coordinates to centred Three.js X/Z coordinates.
+
+### Changes in this batch
+
+- The 2D plan now reads its seven zone rectangles from the canonical geometry module instead of maintaining a second hard-coded rectangle list.
+- The 3D zone groups now derive their envelope centres from the same model. The poultry envelope and its paddock arrangement have been repositioned within that envelope.
+- A deterministic geometry audit reports pairwise zone intersections, out-of-bounds envelopes, placed area and residual interior area.
+- The UI header identifies the current work as Batch 07.
+
+### Current validation status
+
+The canonical model retains the existing seven zone dimensions and placements for this first integrity pass. It verifies that the seven rectangles are inside the provisional interior envelope and do not overlap. It does **not** solve the circulation masterplan: the 3 m east-side spine remains a diagnostic only, and the zones still do not all have verified connected vehicle access. The provisional 5 m road-width screening target is a design input only, not a confirmed statutory standard.
+
+### Remaining Batch 07 work
+
+- Design and compare revised zone arrangements that create continuous access to every operational zone.
+- Allocate and polygonise the 1,200 m² mobility network, including gate approach, parking, service access and turning areas.
+- Reconcile the green buffer/landscape allocation after the road network is drawn.
+- Add automated tests for geometry bounds, overlap, area reconciliation and route connectivity.
+- Verify that the 2D and 3D renderings remain aligned after zone movement and dimension changes.
+
+This batch is a software geometry correction, not a surveyed or construction-ready site plan. Actual plot dimensions, gate location, road widths, vehicle turning, emergency access, drainage, statutory setbacks, structural requirements and animal-welfare requirements remain subject to local professional and regulatory review.
+
+
+### Batch 07 circulation diagnostics — follow-up
+
+The candidate east-side spine is now represented in `src/domain/site/site.circulation.ts`, rather than being defined only inside the SVG component. The 2D plan and 3D scene render the same road rectangle through the shared site-coordinate transform.
+
+- Candidate road: 3 m × 104.184 m, approximately 312.6 m².
+- Remaining mobility allocation before parking, turning areas and branches: approximately 887.4 m².
+- The model calculates the minimum rectangle-to-road gap for each zone.
+- The candidate remains 3 m wide, below the provisional 5 m screening target.
+- No zone is currently counted as having verified vehicle access from this spine. A road being near a zone is not the same as a connected entrance.
+
+The south gate centre is aligned with the candidate spine. The 3 m clearance band and all road/gate assumptions remain provisional. The next layout iteration must add connected branches and demonstrate access to each zone while remaining within the 1,200 m² mobility allocation.
+
+
+### Gate-connected road graph validation
+
+The circulation model now treats the south gate as the root of a road graph. A road is considered connected to the gate only when its rectangle has usable boundary contact with the gate approach or with another gate-connected road rectangle. A zone is counted as accessible only when it has usable boundary contact with at least one road in that gate-connected component. Corner-only contact does not qualify.
+
+Road area is calculated as the union of the road rectangles, so overlapping junctions are not double-counted. The current east-side spine begins at the assumed gate but still fails the operational access checks:
+- One road rectangle is connected to the gate.
+- Zero of seven zones have a verified gate-connected road entrance.
+- The 3 m candidate width remains below the provisional 5 m screening target.
+- The road uses approximately 312.6 m² of the 1,200 m² mobility allocation, leaving approximately 887.4 m² before branches, parking and turning areas.
+
+A continuous 5 m spine across the 104.184 m interior would consume approximately 520.9 m², leaving approximately 679.1 m² for branches and all other mobility functions. This is a budget calculation, not proof that a workable layout can be packed around the spine. The next layout must pass both the geometric packing audit and this gate-rooted connectivity audit. The 5 m value remains a design-screening assumption, not a confirmed statutory road-width requirement.
+
+
+## Batch 08 — reduced-area spatial layout candidate
+
+Batch 08 replaces the rejected east-side 3 m spine and the failed central-cross/T-road concepts with a single south-entry 5 m access road. The seven functional zones remain represented, but their envelopes are reduced from 9,300 m² to approximately 6,861.4 m². This is a material programme reduction of approximately 26.2%, accepted for feasibility exploration; it is not evidence that the revised animal, crop or business programme is viable.
+
+### Coordinate convention
+
+Coordinates below are measured in metres from the south-west corner of the **interior envelope**, after the provisional 3 m perimeter clearance. X increases east; Y increases north. The interior is 104.184 × 104.184 m. The 2D and 3D views read the same canonical geometry.
+
+| Zone | X | Y | Width | Depth | Area |
+|---|---:|---:|---:|---:|---:|
+| Circular campus | 54.592 | 0.000 | 40.000 | 40.000 | 1,600.0 m² |
+| Fish pond | 54.592 | 40.000 | 40.000 | 20.000 | 800.0 m² |
+| Utilities & storage | 54.592 | 60.000 | 30.000 | 18.000 | 540.0 m² |
+| Dairy & goats | 0.000 | 18.000 | 49.592 | 25.000 | 1,239.8 m² |
+| Poultry | 0.000 | 43.000 | 49.592 | 18.000 | 892.7 m² |
+| Private villa | 19.592 | 61.000 | 30.000 | 18.000 | 540.0 m² |
+| Fodder & cultivation | 0.000 | 79.000 | 49.592 | 25.184 | 1,248.9 m² |
+
+### Mobility geometry
+
+| Component | X | Y | Width | Depth | Area |
+|---|---:|---:|---:|---:|---:|
+| Main access road | 49.592 | 0.000 | 5.000 | 86.184 | 430.92 m² |
+| Entrance parking reserve | 29.592 | 0.000 | 20.000 | 18.000 | 360.00 m² |
+| Turning-head reserve | 49.592 | 86.184 | 18.000 | 18.000 | 324.00 m² |
+| **Mobility union** | | | | | **1,114.92 m²** |
+
+The assumed south gate is centred at X=52.092 m and is 5 m wide. The parking polygon shares 18 m of boundary with the access road; the turning head shares 5 m. All seven zones touch the gate-connected road with at least 7.184 m of straight frontage. The minimum frontage is the north-west cultivation zone's contact with the road.
+
+### Deterministic geometry audit
+
+The candidate's axis-aligned rectangle audit reports:
+- Seven zone envelopes: approximately 6,861.381 m².
+- Zone-to-zone overlap area: 0 m².
+- Out-of-bounds zone envelopes: 0.
+- Road/zone and mobility/zone overlap area: 0 m².
+- Road width: 5 m.
+- Gate-connected zone frontage: 7 of 7 zones.
+- Parking and turning polygons connected to the road.
+- Mobility union: 1,114.92 m², within the 1,200 m² allocation by 85.08 m².
+- Remaining interior area after zones and mobility: approximately 2,878.005 m².
+
+These are software geometry checks on rectangles, not civil-engineering validation. The residual is an aggregate area and has not been polygonised into approved landscape parcels.
+
+### Material programme changes and unresolved checks
+
+- Campus remains 40 × 40 m to retain the 36 m circular building envelope.
+- Pond reduces to 800 m²; the 400-fish initial stocking assumption must be reassessed for species, depth, aeration, filtration and water quality.
+- Livestock reduces to approximately 1,240 m² while retaining the illustrative 3-cow/15-goat scenario. Carrying capacity, shelter, handling, exercise and welfare clearances are not validated.
+- Poultry reduces to approximately 893 m² while retaining the illustrative 50-hen scenario. Paddock rotation, biosecurity and welfare require a detailed plan.
+- Cultivation reduces to approximately 1,249 m². Fodder supply and crop-yield assumptions must be recalculated; the previous feed plan must not be reused unchanged.
+- Villa and utilities each reduce to 30 × 18 m. Building footprints, fire separation and service clearances remain conceptual.
+- Visitor and farm-service traffic share one road. The candidate does not provide segregated routes or a separate residential entrance.
+- The 20 × 18 m parking footprint is a reserve only; stall count, accessible bays and aisle geometry have not been independently checked.
+- The 18 × 18 m turning head is not verified for tractors, delivery trucks or fire appliances. A vehicle design schedule and swept-path analysis are required.
+- The 5 m road width is a screening assumption, not a confirmed statutory requirement. The 3 m perimeter clearance and south gate location remain provisional.
+- No actual plot has been surveyed. Boundary, access, drainage, flood risk, soil, statutory setbacks, fire access, animal-welfare requirements and local permissions require site-specific professional review.
+
+**Batch 08 status:** candidate geometry passes the rectangle bounds, overlap, frontage and mobility-area checks. It is not a construction-ready masterplan, and it does not validate the reduced farm programme's operational or financial feasibility.
+
+
+## Batch 09 — farm capacity screening model
+
+Batch 09 adds a deterministic farm-capacity screening module at `src/domain/farm/capacity.ts` and displays its outputs in the 2D plan.
+
+### Herd dry-fodder screening
+
+The model uses the illustrative herd from `initialScenario` and the following published TNAU allowances:
+- Adult cattle dry fodder: 4–8 kg/head/day, from the cited adult-cattle feeding table.
+- Adult goats: 1.20–1.30 kg/head/day.
+- Annual demand is calculated over 365 days. The result is approximately 10.95–15.88 tonnes/year for 3 cows and 15 adult goats.
+
+These are planning allowances only. They are not a complete ration and do not account for breed, liveweight, milk yield, pregnancy, age, forage quality, grazing or concentrates.
+
+### Cultivation supply scenario
+
+TNAU's fodder-production reference lists 10–15 tonnes/ha dry-matter yield for fodder maize. The model applies this yield to the current 1,248.9 m² cultivation envelope and exposes one-, two- and three-harvest scenarios. Two harvests/year is the displayed baseline assumption, not a guaranteed yield or crop calendar for the actual site.
+
+At two harvests, the calculated gross dry-matter output is approximately 2.50–3.75 tonnes/year. The model compares this output with the cited dry-fodder allowance to produce an indicative roughage DM proxy gap and estimate land area under the same yield and harvest assumptions. This is not a one-to-one feed substitution calculation.
+
+The supply calculation is deliberately optimistic: it excludes harvest, handling and storage losses, crop failure, irrigation constraints, rotation, soil suitability and competing cultivation uses. More importantly, dry-fodder allowance and fodder-maize dry matter are not nutritionally interchangeable one-for-one. Treat the calculated coverage and gap as a roughage screening proxy only, not a true feed deficit or self-sufficiency result. A balanced ration must be reviewed by a local livestock nutritionist / veterinarian and agronomist.
+
+### Aquaculture indicator
+
+The model also calculates the scenario stocking rate from 400 fish and the 800 m² pond envelope (5,000 fish/ha). This is only a unit conversion; it does not certify stocking suitability. Species, fingerling size, pond depth, dissolved oxygen, aeration, filtration, water exchange and water quality are still required inputs.
+
+### Source references
+
+- TNAU, [Cattle feeding management](https://agritech.tnau.ac.in/expert_system/cattlebuffalo/feeding_management.html).
+- TNAU, [Sheep and goat FAQs](https://www.agritech.tnau.ac.in/expert_system/sheepgoat/fqs.html).
+- TNAU, [Fodder production](https://agritech.tnau.ac.in/expert_system/cattlebuffalo/Fodder%20Production.html).
+
+**Batch 09 status:** the capacity model is a deterministic screening calculation. It does not prove farm self-sufficiency, animal welfare compliance, crop yield, pond carrying capacity or profitability. No site-specific soil, water, climate or animal production data has been supplied.
+
+
+## Batch 10 — zone adjacency and separation audit
+
+Batch 10 adds `auditZoneAdjacencies()` to the canonical site geometry module. It reports pairs of zone envelopes that share a non-zero straight boundary and the length of that shared boundary. The 2D audit panel now surfaces these contacts instead of allowing a non-overlapping rectangle check to imply that the zones are operationally separated.
+
+The current candidate has five shared zone-envelope boundaries:
+- Campus / pond: 40.0 m.
+- Pond / utilities: 30.0 m.
+- Livestock / poultry: 49.592 m.
+- Poultry / villa: 30.0 m.
+- Villa / cultivation: 30.0 m.
+
+This is a contact audit, not a finding that each interface is unsafe or unlawful. Buffers may be designed inside the zone envelopes, but doing so reduces the net usable area. The required separation widths and treatments depend on the actual livestock species and housing, poultry management, drainage direction, manure handling, noise/odour controls, residential privacy, water source and applicable local rules. No generic buffer width is hard-coded as a legal standard.
+
+**Batch 10 status:** the shared-boundary audit is implemented in the canonical geometry module and shown in the 2D plan. No buffer polygons or revised zone dimensions have been approved or created yet.
+
+
+## Batch 11 — make the roughage proxy gap explicit
+
+The 2D farm-capacity panel now reports the baseline gross dry-matter proxy gap and the estimated proxy-coverage range for each one-, two- and three-harvest scenario. This avoids presenting crop output without showing the corresponding comparison.
+
+For the current 1,248.9 m² cultivation envelope, 3 cows and 15 adult goats:
+- Annual dry-fodder allowance: approximately 10.95–15.88 t.
+- Two-harvest gross dry-matter supply: approximately 2.50–3.75 t.
+- Two-harvest gross dry-matter proxy gap: approximately 7.20–13.38 t.
+- Three-harvest scenario still does not reach full coverage under the same yield assumptions.
+
+These are deliberately gross screening figures. The comparison does not account for dry-matter digestibility, species-specific ration balance, harvest/storage losses, crop cycles actually achievable at the site, or alternative feed sources.
+
+
+### Batch 12 — terminology correction
+
+The capacity model and 2D labels now explicitly call the comparison a **roughage dry-matter proxy**. The cited dry-fodder allowance and fodder-maize dry-matter yield are not nutritionally interchangeable one-for-one. The calculated percentage and gap are therefore screening indicators, not a true ration deficit, feed self-sufficiency result or procurement quantity. The model field names and UI copy have been updated to avoid implying otherwise.
+
+
+## Batch 13 — operational subzone concept
+
+Batch 13 adds a canonical operational layout in `src/domain/site/site.operations.ts`. Livestock is divided into cattle shelter, goat shelter, handling yard, quarantine pen and manure pad. Poultry is divided into a hen house and two rotation paddocks. Cultivation is split into fodder, vegetable and tree-crop areas.
+
+### Provisional internal buffers
+
+A 2 m buffer width is represented as four non-overlapping rectangular strips around the cattle shelter and poultry house. The strips are drawn in both 2D and 3D from the same operational geometry. The model calculates 196 m² of internal buffer area across the two parent zones. This reduces the combined livestock/poultry gross envelope area from approximately 2,132.5 m² to approximately 1,936.5 m² before any other access, drainage, welfare or service allowances.
+
+The 2 m value is a configurable software assumption, not a statutory setback, veterinary recommendation or validated biosecurity distance. Actual buffers must be set after the species, housing system, manure/waste route, prevailing wind, drainage, water source, visitor access and applicable local rules are confirmed. The current rectangles are planning overlays, not surveyed or construction-ready polygons.
+
+### Validation limits
+
+The model checks that all operational rectangles remain within their parent zone envelopes and that the operational subzones do not overlap one another. It does not certify livestock capacity, poultry stocking density, paddock recovery periods, quarantine protocols, crop yields, irrigation, manure treatment, environmental approvals or building clearances. The cultivation allocation remains subject to a proper crop and ration plan.
+
+**Batch 13 status:** the operational subzone geometry is shared by the 2D and 3D views. Provisional buffer area is quantified and labelled. Site-specific operational and regulatory validation remains outstanding.
+
+
+## Batch 14 — water-demand model and operating-data readiness
+
+Batch 14 adds `src/domain/farm/water-demand.ts`, a parameterised daily water-demand calculator for the illustrative herd and farm systems. It separates cattle, goat and hen drinking demand, aquaculture make-up water, irrigation and cleaning. It can calculate daily demand and a storage-autonomy volume only when all seven required inputs are supplied and valid.
+
+All seven inputs are intentionally `null` by default. The project does not yet have measured animal water use, aquaculture make-up losses, crop water requirements, cleaning protocols or a water-supply reliability assessment. Consequently, the current user interface correctly reports that demand and storage sizing are not calculable; it does not invent a litres-per-head value or a tank size.
+
+### Inputs required before calculation
+
+- Cattle drinking rate (L/head/day), confirmed for the actual breed, liveweight, lactation and season.
+- Goat drinking rate (L/head/day), confirmed for the actual herd and feed conditions.
+- Hen drinking rate (L/hen/day), confirmed for bird type, age, housing and hot-weather conditions.
+- Aquaculture make-up water (L/day), derived from pond volume, evaporation, seepage, exchange and filtration/backwash.
+- Irrigation demand (L/day), derived from crop calendar, area, soil, irrigation method and seasonal evapotranspiration.
+- Cleaning and washdown demand (L/day), derived from the actual cleaning protocol.
+- Storage autonomy (days), selected after assessing supply reliability, outages, tanker access and separate fire-water requirements.
+
+The model is an operating-demand calculator, not a water-source feasibility study. It does not yet model borewell yield, rainwater harvesting, storage recovery, peak-hour flow, water treatment, wastewater, stormwater, fire reserve or drought scenarios. Potable, livestock, irrigation and aquaculture water-quality specifications must be handled separately.
+
+**Batch 14 status:** the calculation path and input validation are implemented. No water-demand figure or tank capacity is claimed until project-specific inputs are provided.
+
+
+## Batch 15 — water infrastructure and availability screening
+
+Batch 15 adds `src/domain/farm/water-availability.ts`. It keeps water availability separate from the Batch 14 water-demand calculator.
+
+### Rainwater harvesting calculation
+
+The screening equation is:
+
+`harvestable litres/year = roof catchment m² × annual rainfall mm × runoff coefficient × collection efficiency × (1 − first-flush loss fraction)`
+
+The conversion works because 1 mm of rainfall over 1 m² represents 1 litre before losses. The model also reports the annual total divided by 365 as an **annual-average equivalent only**; it is not a dependable daily yield and must not be used as a dry-season supply guarantee.
+
+### Inputs deliberately left unset
+
+All nine inputs default to `null`:
+- Effective connected roof catchment area.
+- Design annual rainfall.
+- Roof runoff coefficient.
+- Collection efficiency.
+- First-flush / discard loss.
+- Usable rainwater storage capacity.
+- Sustainable borewell yield.
+- Confirmed external-source delivery capacity.
+- Dry-season source-availability percentage.
+
+The model returns an incomplete status until every input is supplied and validated. Coefficients are constrained to 0–1 and percentage inputs to 0–100. No local rainfall average, roof size, borewell yield or supplier capacity is invented.
+
+### Storage, dry-season and water-quality limits
+
+Annual harvest potential is not the same as storage adequacy. The entered storage volume is displayed separately; the model does not cap annual harvest by tank capacity or claim that a tank will capture all annual runoff. Tank sizing needs event-level rainfall, demand time series, first-flush diversion, overflow, drawdown rules and dry-season carry-over.
+
+Borewell and external-source capacities are reported separately from harvested rainwater. The dry-season source indicator applies the user-entered availability percentage to the combined rated borewell/external capacity; it is a screening assumption, not a hydrogeological guarantee or utility commitment. A measured pumping test and documented supply schedule are required.
+
+Potable, livestock drinking, irrigation, aquaculture make-up, cleaning and fire-water requirements must remain separate quality / service classes in detailed design. Treatment, disinfection, cross-connection prevention, wastewater, stormwater drainage and aquaculture water-quality controls are not designed by this calculator. Do not combine source capacity with Batch 14 demand until both sides are populated with comparable seasonal and service-level assumptions.
+
+**Batch 15 status:** deterministic calculator and UI readiness reporting added. All availability inputs remain unset, so the current UI correctly publishes no numeric water-supply estimate. This is a planning model, not a water-resource assessment or engineering design.
+
+
+## Batch 16 — water distribution, treatment interfaces and drip irrigation
+
+Batch 16 adds `src/domain/farm/drip-irrigation.ts` and integrates a drip-irrigation readiness panel into the 2D plan.
+
+### Distribution architecture
+
+The conceptual irrigation path is:
+
+`source isolation → pump → filtration → pressure regulation → mainline → sub-mains → zone valves → drip laterals → emitters`
+
+Provide pressure gauges at filter inlet/outlet and representative downstream points, flow measurement, accessible isolation valves, filter flushing, lateral/end-line flushing and backflow prevention. Select media, disc or screen filtration from source-water analysis and the emitter manufacturer's filtration requirement. Fertigation, if adopted, requires compatible injection equipment, non-return/backflow protection and a controlled flushing procedure.
+
+Potable, livestock drinking, irrigation, aquaculture and cleaning/process water remain separate service classes. Do not interconnect them without a designed cross-connection protection strategy. Aquaculture return water and livestock wastewater are not assumed suitable for drip irrigation; reuse requires treatment, crop and soil risk assessment, clogging controls and applicable approvals.
+
+### Drip irrigation calculator
+
+The model accepts 18 configurable inputs covering irrigated area, peak net crop water need, application efficiency, equal-area zone count, emitters per active zone, emitter discharge, daily operating window, pump flow and discharge pressure at the selected duty point, static lift, estimated friction loss, required emitter pressure, filter rating, emitter particle-size limit, and confirmation of zone valves, pressure regulation, filter flushing and backflow prevention.
+
+The screening equations use 1 mm over 1 m² = 1 litre:
+- Net crop volume = irrigated area × peak net crop water depth.
+- Gross application = net crop volume ÷ application efficiency.
+- Active-zone flow = emitters per active zone × emitter discharge.
+- Zone runtime = gross volume allocated to one equal-area zone ÷ active-zone flow.
+- Sequential daily runtime = runtime per zone × zone count.
+- Estimated farthest-emitter pressure = pump duty-point discharge pressure − static lift head (0.0980665 bar/m) − entered friction loss.
+
+The calculator flags insufficient pump flow, excessive runtime, inadequate estimated emitter pressure, filtration coarser than the emitter particle limit, and unconfirmed control/maintenance safeguards.
+
+### Explicit modelling assumptions and limits
+
+All 18 inputs default to `null`; no crop water requirement, emitter specification, pump size, pressure, filter rating or irrigation schedule is invented. The calculation assumes equal-area zones operated sequentially, uniform crop demand and a single emitter-flow specification. It does not calculate pipe diameters, distributed friction losses, pressure variation along laterals, emitter spacing, application uniformity, soil infiltration, root depth, leaching fraction, fertigation dose or crop-specific scheduling. The entered friction-loss value must come from hydraulic calculation or field measurement.
+
+Pump flow and pressure must be read from the same pump-curve duty point; nominal maximum flow and shut-off pressure are not valid simultaneous inputs. A calculated result is a screening check only, not a pump procurement specification or construction design. Final design requires crop/soil data, water analysis, topographic levels, pipe lengths and diameters, emitter manufacturer's pressure/filtration specifications, pump curves and field commissioning.
+
+**Batch 16 status:** the drip calculator and readiness panel are implemented. Because all system inputs remain unset, the current interface correctly withholds numeric demand, flow, runtime and pressure estimates.
+
+
+## Batch 17 — water quality, treatment, fertigation and wastewater controls
+
+Batch 17 adds `src/domain/farm/water-systems.ts` and a water-systems readiness panel to the 2D plan.
+
+### Separate water service classes
+
+Five service classes remain distinct: potable, livestock drinking, irrigation, aquaculture and cleaning/process water. Each has independent nullable sample fields for pH, electrical conductivity, turbidity, total dissolved solids, hardness, iron, manganese and an E. coli indicator. All 40 sample fields default to `null`. The UI reports missing laboratory inputs and does not invent generic quality limits or claim compliance.
+
+Candidate treatment trains are described independently for each end use. They are process-planning sequences only; actual treatment selection, disinfection, storage and monitoring must follow source-water analysis, applicable end-use standards, species/crop requirements and competent design review. Provide physical separation, labelled pipework, isolation and approved backflow / cross-connection protection between incompatible services.
+
+### Drip fertigation safeguards
+
+Eight configuration and safeguard inputs default to `null`: stock-tank count, injector type, injection rate, backflow protection, non-return valve, flow interlock, flushing procedure and chemical-storage segregation. The readiness audit checks completeness and flags explicitly unconfirmed safeguards. It does not calculate fertiliser dose, select chemicals or certify compatibility.
+
+The intended architecture is dedicated stock tanks, a compatible and calibrated Venturi or dosing-pump injector, non-return and backflow protection, flow / pressure interlocks, a controlled injection point and a clean-water flushing procedure. Confirm chemical compatibility, containment, operator procedures and protection of source, potable, livestock and aquaculture circuits before commissioning.
+
+### Wastewater streams and reuse controls
+
+Six streams are explicitly separated: livestock manure / yard washdown, domestic sewage, poultry litter / leachate, aquaculture discharge / sludge, filter backwash and irrigation runoff. Each stream has nullable daily volume, treatment-route confirmation and discharge/reuse approval fields. All 18 fields default to `null`.
+
+The model documents candidate handling routes but does not infer that any stream is safe to discharge or reuse. In particular, it does not permit assumed return of aquaculture discharge to the pond or untreated reuse on edible crops. Design must address screening and solids separation, sludge storage / dewatering, containment, treatment performance, monitoring, safe disposal, stormwater separation and applicable written permissions.
+
+**Batch 17 status:** water-quality, fertigation and wastewater readiness structures are implemented with unset site inputs. No water-quality compliance, treatment sizing, wastewater capacity, discharge approval or reuse permission is claimed. Laboratory analysis, flow measurement, site-specific process design and regulatory review remain prerequisites.
