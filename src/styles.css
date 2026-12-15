@@ -82,3 +82,15 @@
 .furniture-room.support i{width:22px;height:30px;background:#d9d7c8;border-color:#8e8b70}
 .campus-furniture-note{margin:0;background:#f4f7f1;border:1px solid #dbe4d7;border-radius:6px;padding:9px 11px;font-size:8px;line-height:1.55;color:#6b7568}
 @media(max-width:600px){.campus-furniture-grid{grid-template-columns:1fr}.campus-furniture-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+
+/* Batch 07.3: derived room-bay geometry schedule */
+.campus-dimension-study{width:min(100%,700px);display:flex;flex-direction:column;gap:7px}
+.campus-dimension-study>p{margin:0;font-size:8px;line-height:1.5;color:#6b7568}
+.campus-dimension-table{width:100%;border:1px solid #dfe5da;border-radius:6px;overflow:hidden;background:#fff}
+.campus-dimension-row{display:grid;grid-template-columns:1.7fr .65fr .8fr .8fr;gap:6px;padding:6px 8px;border-bottom:1px solid #edf0e9;font-size:8px;color:#59685a}
+.campus-dimension-row:last-child{border-bottom:0}
+.campus-dimension-row b{font-weight:600;color:#405344}
+.campus-dimension-head{background:#edf2e9;font-weight:700;color:#667764}
+.campus-dimension-head b{font-size:7px;letter-spacing:.3px}
+.campus-dimension-warning{background:#fff8e9;border:1px solid #e8d9b8;border-radius:6px;padding:9px 11px}
+.campus-dimension-warning strong{color:#765c2c}
