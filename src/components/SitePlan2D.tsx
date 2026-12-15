@@ -135,7 +135,7 @@ export default function SitePlan2D() {
     </div>
 
     <div className="plan2d-audit">
-      <div className="plan2d-audit-head"><strong>Batch 08 · revised spatial layout</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
+      <div className="plan2d-audit-head"><strong>Batch 14 · operating resource readiness</strong><span>CANDIDATE GEOMETRY · NOT CONSTRUCTION DESIGN</span></div>
       <div className="plan2d-warning">
         <strong>Zone geometry: {geometryPass ? 'PASS' : 'FAIL'}.</strong>
         Seven canonical zone rectangles have {geometryAudit.overlaps.length} pairwise overlaps and
