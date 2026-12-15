@@ -18,11 +18,16 @@ const total = rooms.reduce((s, r) => s + r.area, 0)
 const radialInner = 11.94
 const radialOuter = 18
 const sectorFactor = 0.5 * (radialOuter ** 2 - radialInner ** 2)
+const roomDepth = radialOuter - radialInner
+const roomBandGrossArea = Math.PI * (radialOuter ** 2 - radialInner ** 2)
+const midlineCircumference = 2 * Math.PI * ((radialOuter + radialInner) / 2)
+const equivalentRun = total / roomDepth
 const dimensions = rooms.map(room => {
   const angle = room.area / sectorFactor
   return {
     ...room,
     angleDeg: angle * 180 / Math.PI,
+    equivalentRectWidth: room.area / roomDepth,
     innerChord: 2 * radialInner * Math.sin(angle / 2),
     outerChord: 2 * radialOuter * Math.sin(angle / 2),
   }
@@ -78,12 +83,12 @@ export default function CampusPlan2D() {
 
     <section className="campus-dimension-study">
       <div className="campus-furniture-heading"><strong>Room-bay geometry check</strong><span>DERIVED FROM CURRENT SECTOR MODEL</span></div>
-      <p>Every bay has a nominal 6.06 m radial depth. The table shows its inner and outer straight chord widths, not clear room widths. Walls, columns, door openings and finishes reduce usable dimensions.</p>
+      <p>The functional room band is 6.06 m deep. A first alternative test treats each room as a rectangular-equivalent module: area ÷ depth gives its nominal width. This is a packing metric only; a true circular ring needs curved/faceted boundaries and residual geometry.</p>
       <div className="campus-dimension-table">
-        <div className="campus-dimension-row campus-dimension-head"><b>Room</b><b>Area</b><b>Inner chord</b><b>Outer chord</b></div>
-        {dimensions.map(room=><div className="campus-dimension-row" key={room.name}><b>{room.name}</b><span>{room.area} m²</span><span>{room.innerChord.toFixed(2)} m</span><span>{room.outerChord.toFixed(2)} m</span></div>)}
+        <div className="campus-dimension-row campus-dimension-head"><b>Room</b><b>Area</b><b>Eq. width</b><b>Depth</b></div>
+        {dimensions.map(room=><div className="campus-dimension-row" key={room.name}><b>{room.name}</b><span>{room.area} m²</span><span>{room.equivalentRectWidth.toFixed(2)} m</span><span>{roomDepth.toFixed(2)} m</span></div>)}
       </div>
-      <p className="campus-dimension-warning"><strong>Geometry finding:</strong> The current proportional-sector arrangement produces very narrow inner ends for some rooms: IT/server about 1.97 m, manager office 2.37 m and small conference 3.28 m before wall thicknesses. These are warning signs, not acceptable clear-width claims. The current wedge layout should not be treated as a room-fit solution. Repack the ring using rectangular or trapezoidal room modules with explicit clear dimensions and doors, then recalculate actual net areas.</p>
+      <div className="campus-dimension-warning"><strong>Critical area finding:</strong> The room band between the 2.9 m circulation zone and the outer wall has about {roomBandGrossArea.toFixed(1)} m² gross area. The ten functional rooms consume 563 m², leaving only {(roomBandGrossArea-total).toFixed(1)} m² for all partitions, columns, shafts and other deductions. That is not a credible net-to-gross allowance. The rectangular-equivalent modules require {equivalentRun.toFixed(1)} m of combined width against {midlineCircumference.toFixed(1)} m of midline circumference, leaving only {(midlineCircumference-equivalentRun).toFixed(1)} m before partitions and shape losses. This is a feasibility warning, not proof of fit. The 753 m² programme cannot be treated as accommodated inside the current 36 m / 18 m ring without redesigning room depths, circulation, programme areas or the building footprint.</div>
     </section>
     <section className="campus-furniture">
       <div className="campus-furniture-heading"><strong>Furniture test-fit study</strong><span>SYMBOLIC BLOCKS · NOT TO SCALE</span></div>
