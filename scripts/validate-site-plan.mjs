@@ -4,13 +4,13 @@ const CLEAR = 3
 const CORE = { x: CLEAR, y: CLEAR, w: SIDE - CLEAR * 2, h: SIDE - CLEAR * 2 }
 
 const zones = [
-  { id: 'campus', x: 3, y: 3, w: 40, h: 40, area: 1600 },
-  { id: 'cultivation', x: 3, y: 43, w: 70, h: 40, area: 2800 },
-  { id: 'poultry', x: 18, y: 85.184, w: 50, h: 22, area: 1100 },
-  { id: 'pond', x: 48, y: 3, w: 25, h: 40, area: 1000 },
-  { id: 'utilities', x: 76, y: 3, w: 26, h: 25, area: 650 },
-  { id: 'villa', x: 76, y: 28, w: 26, h: 25, area: 650 },
-  { id: 'livestock', x: 76, y: 53, w: 30, h: 50, area: 1500 },
+  { id: 'campus', x: 3, y: 3, w: 40, h: 40, area: 1600, module: [40, 40] },
+  { id: 'cultivation', x: 3, y: 43, w: 70, h: 40, area: 2800, module: [70, 40] },
+  { id: 'poultry', x: 18, y: 85.184, w: 50, h: 22, area: 1100, module: [50, 22] },
+  { id: 'pond', x: 48, y: 3, w: 25, h: 40, area: 1000, module: [25, 40] },
+  { id: 'utilities', x: 76, y: 3, w: 26, h: 25, area: 650, module: [25, 26] },
+  { id: 'villa', x: 76, y: 28, w: 26, h: 25, area: 650, module: [26, 25] },
+  { id: 'livestock', x: 76, y: 53, w: 30, h: 50, area: 1500, module: [30, 50] },
 ]
 
 const roads = [
@@ -75,9 +75,18 @@ const allocationError = Math.abs(zoneArea + mobilityArea + greenArea - siteArea)
 
 for (const zone of zones) {
   assert(Math.abs(area(zone) - zone.area) < EPS, `Area mismatch for ${zone.id}`)
+  const actualModule = [zone.w, zone.h].sort((a, b) => a - b)
+  const expectedModule = [...zone.module].sort((a, b) => a - b)
+  assert(actualModule[0] === expectedModule[0] && actualModule[1] === expectedModule[1], `Module dimension mismatch for ${zone.id}`)
   assert(inside(zone, CORE), `${zone.id} is outside the inner planning envelope`)
 }
 assert(inside(parking, CORE), 'Parking court is outside the inner planning envelope')
+const siteBounds = { x: 0, y: 0, w: SIDE, h: SIDE }
+for (const road of roads) {
+  assert(inside(road, siteBounds), `Road ${road.id} is outside the site`)
+  assert(Math.abs(road.w - 3) < EPS || Math.abs(road.h - 3) < EPS, `Road ${road.id} is not 3 m wide`)
+  assert(overlapArea(road, parking) < EPS, `Road/parking overlap: ${road.id}`)
+}
 
 for (let i = 0; i < zones.length; i += 1) {
   for (let j = i + 1; j < zones.length; j += 1) {
