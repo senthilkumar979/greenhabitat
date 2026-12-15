@@ -1,4 +1,4 @@
-import type { ZoneId } from '../data'
+import type { ZoneId } from '../../data'
 
 /**
  * Canonical site geometry. Coordinates are metres from the south-west
