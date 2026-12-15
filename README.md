@@ -51,7 +51,7 @@ No actual plot has been acquired or surveyed. Boundary shape, entrance location,
 
 React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei.
 
-Use `pnpm install`, `pnpm dev`, `pnpm typecheck` and `pnpm build`.
+Use `pnpm install`, `pnpm dev`, `pnpm typecheck`, `pnpm validate:site-plan` and `pnpm build`. The production build runs the geometry validator before TypeScript and Vite.
 
 Production: https://greenhabitat-omega.vercel.app/
 Repository: https://github.com/senthilkumar979/greenhabitat
