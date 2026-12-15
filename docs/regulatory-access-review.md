@@ -200,3 +200,24 @@ The next architectural test must replace the sector-area assumptions with actual
 7. IT/server cooling, security, electrical isolation and fire protection.
 
 The current ring geometry still has approximately 763.4 m² gross annular area against a 753 m² programme allowance. The approximately 10.4 m² difference is gross geometric headroom only; it is not a validated allowance for walls, columns, shafts or dimensional tolerances. The furniture diagrams must not be used to claim that the current room schedule is feasible until an architect produces a dimensioned room-by-room plan and area schedule.
+
+
+## Batch 07.3 — derived room-bay geometry check
+
+A geometric check was added to the campus-plan view to test whether the proportional sector bays provide plausible room frontages. With the current ring:
+- Outer radius: 18.00 m.
+- Inner courtyard radius: 9.00 m.
+- Inner circulation-band outer radius: 11.94 m.
+- Functional room radial depth: **6.06 m**.
+- Functional room bays are sectors whose areas are proportional to the programme allowances.
+
+For each sector, the inner and outer chord widths are derived from its angular span. These are geometric boundary widths, not clear internal dimensions. Wall thicknesses, columns, door openings and finishes will reduce the usable width.
+
+The check exposes narrow inner ends in several small bays:
+- IT/server (15 m²): approximately **1.97 m** inner chord.
+- Manager office (18 m²): approximately **2.37 m** inner chord.
+- Small conference (25 m²): approximately **3.28 m** inner chord.
+
+This is a material warning: an area-only proportional sector allocation can create room shapes that are operationally poor even when the area schedule appears to fit. The existing wedge diagram must therefore remain an adjacency/programme study, not a room-fit design.
+
+The next layout iteration should test a different packing strategy: rectangular or trapezoidal room modules with explicit clear internal dimensions, door locations, wall thicknesses, structure and service shafts. The room schedule must be reconciled against actual net usable areas after those deductions. Do not retain a room's nominal area by silently shrinking circulation, accessible clearances or exit widths.
