@@ -134,3 +134,16 @@ The candidate east-side spine is now represented in `src/domain/site/site.circul
 - No zone is currently counted as having verified vehicle access from this spine. A road being near a zone is not the same as a connected entrance.
 
 The south gate centre is aligned with the candidate spine. The 3 m clearance band and all road/gate assumptions remain provisional. The next layout iteration must add connected branches and demonstrate access to each zone while remaining within the 1,200 m² mobility allocation.
+
+
+### Gate-connected road graph validation
+
+The circulation model now treats the south gate as the root of a road graph. A road is considered connected to the gate only when its rectangle has usable boundary contact with the gate approach or with another gate-connected road rectangle. A zone is counted as accessible only when it has usable boundary contact with at least one road in that gate-connected component. Corner-only contact does not qualify.
+
+Road area is calculated as the union of the road rectangles, so overlapping junctions are not double-counted. The current east-side spine begins at the assumed gate but still fails the operational access checks:
+- One road rectangle is connected to the gate.
+- Zero of seven zones have a verified gate-connected road entrance.
+- The 3 m candidate width remains below the provisional 5 m screening target.
+- The road uses approximately 312.6 m² of the 1,200 m² mobility allocation, leaving approximately 887.4 m² before branches, parking and turning areas.
+
+A continuous 5 m spine across the 104.184 m interior would consume approximately 520.9 m², leaving approximately 679.1 m² for branches and all other mobility functions. This is a budget calculation, not proof that a workable layout can be packed around the spine. The next layout must pass both the geometric packing audit and this gate-rooted connectivity audit. The 5 m value remains a design-screening assumption, not a confirmed statutory road-width requirement.
