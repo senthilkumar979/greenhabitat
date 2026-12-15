@@ -85,6 +85,19 @@ The stage is a conceptual platform, not a detailed performance structure. Its ap
 
 No audience capacity is assigned. The usable audience area must account for clear aisles, accessible seating and routes, stage access, exit/dispersal paths, edge protection, drainage, shade/rain strategy, lighting, power and acoustics. The courtyard is an outdoor gathering space, not additional indoor classroom or conference floor area. The authority and fire-safety professional must assess event occupancy and safe dispersal, including concurrent use of the classrooms and ODC. Do not infer a 50-person exemption merely because the auditorium is open to the sky.
 
+
+### Courtyard shade and rain strategy — concept
+
+The current concept adds a **segmented peripheral pergola/tensile-style canopy** over the north-side audience tiers. It is intentionally not a full courtyard roof:
+- Keep the centre of the courtyard open to the sky.
+- Keep the southern stage zone open for presentation sightlines and performance access.
+- Keep the eastern accessible route unobstructed; canopy supports must not reduce its clear width.
+- Use separated lightweight canopy panels rather than a continuous roof, allowing daylight, ventilation and tree/landscape integration.
+- Provide gutters or controlled drip edges only where needed; direct runoff to a designed rainwater collection/drainage system, never onto the accessible route, stage approach or building entrances.
+- Use corrosion-resistant supports and UV-/weather-resistant membrane or slatted shade material suitable for local wind and monsoon conditions.
+
+The model is a massing placeholder only. It does not specify material, membrane tension, wind uplift, foundations, column sizes, gutter sizing, fire performance or structural connections. A local structural engineer must design the canopy for site wind/rain loads and verify that it does not obstruct fire access, exits, lighting, sightlines or emergency dispersal. The canopy should be removable/maintainable and must not convert the courtyard into an enclosed assembly hall.
+
 ### Effect on the occupant-load assessment
 
 The earlier 70–80 simultaneous-use figure remains a programme-derived scenario for two classrooms (40–50 people) plus ODC workstations (25–30 people). Moving combined community gatherings into the courtyard does **not** make those occupants disappear and does not, by itself, reduce the number of people on the campus. It changes where the gathering is planned to occur and may reduce pressure to use indoor conference rooms for larger events.
