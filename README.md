@@ -276,3 +276,20 @@ These are deliberately gross screening figures. The comparison does not account 
 ### Batch 12 — terminology correction
 
 The capacity model and 2D labels now explicitly call the comparison a **roughage dry-matter proxy**. The cited dry-fodder allowance and fodder-maize dry-matter yield are not nutritionally interchangeable one-for-one. The calculated percentage and gap are therefore screening indicators, not a true ration deficit, feed self-sufficiency result or procurement quantity. The model field names and UI copy have been updated to avoid implying otherwise.
+
+
+## Batch 13 — operational subzone concept
+
+Batch 13 adds a canonical operational layout in `src/domain/site/site.operations.ts`. Livestock is divided into cattle shelter, goat shelter, handling yard, quarantine pen and manure pad. Poultry is divided into a hen house and two rotation paddocks. Cultivation is split into fodder, vegetable and tree-crop areas.
+
+### Provisional internal buffers
+
+A 2 m buffer width is represented as four non-overlapping rectangular strips around the cattle shelter and poultry house. The strips are drawn in both 2D and 3D from the same operational geometry. The model calculates 196 m² of internal buffer area across the two parent zones. This reduces the combined livestock/poultry gross envelope area from approximately 2,132.5 m² to approximately 1,936.5 m² before any other access, drainage, welfare or service allowances.
+
+The 2 m value is a configurable software assumption, not a statutory setback, veterinary recommendation or validated biosecurity distance. Actual buffers must be set after the species, housing system, manure/waste route, prevailing wind, drainage, water source, visitor access and applicable local rules are confirmed. The current rectangles are planning overlays, not surveyed or construction-ready polygons.
+
+### Validation limits
+
+The model checks that all operational rectangles remain within their parent zone envelopes and that the operational subzones do not overlap one another. It does not certify livestock capacity, poultry stocking density, paddock recovery periods, quarantine protocols, crop yields, irrigation, manure treatment, environmental approvals or building clearances. The cultivation allocation remains subject to a proper crop and ration plan.
+
+**Batch 13 status:** the operational subzone geometry is shared by the 2D and 3D views. Provisional buffer area is quantified and labelled. Site-specific operational and regulatory validation remains outstanding.

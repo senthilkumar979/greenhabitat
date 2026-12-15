@@ -1,13 +1,13 @@
 import { zones } from '../data'
 import { SITE_GEOMETRY, auditSiteGeometry, auditZoneAdjacencies } from '../domain/site/site.geometry'
 import { CIRCULATION_CANDIDATE, auditCirculation } from '../domain/site/site.circulation'
-import { auditFarmCapacity } from '../domain/farm/capacity'
+import { auditFarmCapacity } from '../domain/farm/capacity'\nimport { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
 const SIDE = SITE_GEOMETRY.sideM
 const CLEAR = SITE_GEOMETRY.clearanceM
 const INNER = SITE_GEOMETRY.interiorSideM
 const geometryAudit = auditSiteGeometry()
-const circulationAudit = auditCirculation()
+const circulationAudit = auditCirculation()\nconst zoneAdjacencies = auditZoneAdjacencies()\nconst operationalAudit = auditOperationalLayout()
 const fmt = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(3)
 const zones2d = SITE_GEOMETRY.zones.map(z => ({
   id: z.id, x: z.x, y: z.y, w: z.width, h: z.depth,
@@ -57,6 +57,25 @@ export default function SitePlan2D() {
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)-5} textAnchor="middle" className="plan2d-label">{z.label}</text>
         <text x={toX(CLEAR+z.x+z.w/2)} y={toY(CLEAR+z.y+z.h/2)+12} textAnchor="middle" className="plan2d-dims">{z.dims}</text>
       </g>)}
+      {(['livestock','poultry','cultivation'] as const).flatMap(zoneId => {
+        const parent = SITE_GEOMETRY.zones.find(zone => zone.id === zoneId)!
+        return [
+          ...getOperationalBuffers(zoneId).map(item => ({...item, isBuffer:true})),
+          ...getOperationalSubzones(zoneId).map(item => ({...item, isBuffer:false})),
+        ].map(item => {
+          const x = CLEAR + parent.x + item.x
+          const y = CLEAR + parent.y + item.y
+          return <g key={item.id}>
+            <rect x={toX(x)} y={toY(y+item.depth)} width={item.width/SIDE*720} height={item.depth/SIDE*720}
+              fill={item.color} fillOpacity={item.isBuffer ? .62 : .9}
+              stroke={item.isBuffer ? '#9a6b22' : '#405844'} strokeWidth={item.isBuffer ? 1 : 1.2}
+              strokeDasharray={item.isBuffer ? '3 2' : undefined}/>
+            {!item.isBuffer && item.width > 9 && <text x={toX(x+item.width/2)} y={toY(y+item.depth/2)}
+              textAnchor="middle" className="plan2d-dims">{item.label}</text>}
+          </g>
+        })
+      })}
+
 
       <rect x={toX(CLEAR+road.x)} y={toY(CLEAR+road.y+road.depth)}
         width={road.width/SIDE*720} height={road.depth/SIDE*720}
@@ -146,7 +165,7 @@ export default function SitePlan2D() {
         cultivation envelope produces approximately {farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDryMatterSupplyTonnes.max.toFixed(2)}
         tonnes of gross fodder-maize dry matter in the {farmCapacityAudit.baselineHarvestsPerYear}-harvest scenario.
         Estimated coverage: {(farmCapacityAudit.baselineCoverage.min*100).toFixed(0)}–{(farmCapacityAudit.baselineCoverage.max*100).toFixed(0)}%.
-        Gross DM proxy gap: {farmCapacityAudit.baselineGrossDeficitTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineGrossDeficitTonnes.max.toFixed(2)} tonnes of dry matter.
+        Gross DM proxy gap: {farmCapacityAudit.baselineProxyGapTonnes.min.toFixed(2)}–{farmCapacityAudit.baselineProxyGapTonnes.max.toFixed(2)} tonnes of dry matter.
         This ratio is a screening proxy, not a one-to-one ration comparison or guaranteed crop forecast.
         The model estimates {farmCapacityAudit.requiredCultivationAreaHa.min.toFixed(2)}–{farmCapacityAudit.requiredCultivationAreaHa.max.toFixed(2)}
         hectares to cover that dry-fodder allowance at the same yield and harvest assumptions.
@@ -168,6 +187,18 @@ export default function SitePlan2D() {
         These are touching planning envelopes, not approved operational interfaces.
         Provide internal setbacks, drainage separation, biosecurity and privacy measures
         within the affected allocations after the actual activities and local requirements are confirmed.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 13 · operational subzones and provisional buffers.</strong>
+        Livestock: cattle shelter, goat shelter, handling yard, quarantine pen and manure pad.
+        Poultry: hen house, two rotation paddocks and a separate house buffer.
+        Cultivation: fodder, vegetable and tree-crop plots. The 2 m buffer assumption creates
+        {operationalAudit.bufferAreaM2.toFixed(1)} m² of internal exclusion area across livestock
+        and poultry envelopes, leaving {operationalAudit.netAreaAfterBuffersM2.toFixed(1)} m²
+        of combined gross area before other access, drainage and welfare clearances.
+        Geometry checks: {operationalAudit.boundsPass ? 'all subzones/buffers inside parent envelopes' : 'OUT OF BOUNDS'},
+        {operationalAudit.subzonesDoNotOverlap ? ' no subzone overlaps' : ' SUBZONE OVERLAPS DETECTED'}.
+        The 2 m width is a configurable modelling assumption, not a statutory or veterinary standard.
       </div>
       <div className="plan2d-audit-foot">
         The candidate reduces the original 9,300 m² zone allocation to approximately 6,861.4 m².
