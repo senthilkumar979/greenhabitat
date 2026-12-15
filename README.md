@@ -214,4 +214,4 @@ The coordinate and area packing now passes. This does not yet validate:
 - Drainage, water, soil, flood risk, animal welfare or local planning approval.
 - Construction-level internal building footprints and operational separation.
 
-The 3D zone pads, road network, parking court and both residual perimeter green strips have been updated to these coordinates. The current preview build is READY; visual QA remains pending because Vercel SSO protects the preview. This is not a surveyed or construction plan.
+The 3D zone pads, road network, parking court and both residual perimeter green strips have been updated to these coordinates. Preview build status is tracked on the pull request. Visual QA remains pending because Vercel SSO protects the preview. This is not a surveyed or construction plan.
