@@ -180,7 +180,7 @@ export default function SiteScene({selected,onSelect,view}:Props) {
       <color attach="background" args={['#dbe5d7']}/>
       <fog attach="fog" args={['#dbe5d7',140,240]}/>
       <ambientLight intensity={1.15}/>
-      <hemisphereLight args={['#eff8ee','#7b8d68',1.1}/>
+      <hemisphereLight args={['#eff8ee','#7b8d68',1.1]}/>
       <directionalLight position={[45,85,-25]} intensity={2} castShadow shadow-mapSize={[2048,2048]}/>
       <Site selected={selected} onSelect={onSelect}/>
       <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>
