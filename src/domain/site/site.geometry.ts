@@ -1,9 +1,9 @@
 import type { ZoneId } from '../../data'
 
 /**
- * Canonical site geometry. Coordinates are metres from the south-west
- * corner of the provisional 3 m clearance envelope (not the property line).
- * X increases east; Y increases north. 2D and 3D views must consume this file.
+ * Batch 08 candidate geometry. Coordinates are metres from the south-west
+ * corner of the provisional 3 m clearance envelope. X increases east; Y north.
+ * All dimensions remain conceptual until a boundary survey is available.
  */
 export const SITE_GEOMETRY = {
   sideM: 110.184,
@@ -11,13 +11,13 @@ export const SITE_GEOMETRY = {
   interiorSideM: 104.184,
   roadWidthScreeningM: 5,
   zones: [
-    { id: 'cultivation', x: 0, y: 0, width: 70, depth: 40, label: 'Fodder & cultivation' },
-    { id: 'campus', x: 0, y: 40, width: 40, depth: 40, label: 'Circular campus' },
-    { id: 'livestock', x: 70, y: 0, width: 30, depth: 50, label: 'Dairy & goats' },
-    { id: 'poultry', x: 0, y: 80, width: 50, depth: 22, label: 'Poultry system' },
-    { id: 'pond', x: 40, y: 40, width: 25, depth: 40, label: 'Fish pond' },
-    { id: 'villa', x: 65, y: 50, width: 26, depth: 25, label: 'Private villa' },
-    { id: 'utilities', x: 65, y: 75, width: 25, depth: 26, label: 'Utilities' },
+    { id: 'campus', x: 54.592, y: 0, width: 40, depth: 40, label: 'Circular campus' },
+    { id: 'pond', x: 54.592, y: 40, width: 40, depth: 20, label: 'Fish pond' },
+    { id: 'utilities', x: 54.592, y: 60, width: 30, depth: 18, label: 'Utilities & storage' },
+    { id: 'livestock', x: 0, y: 18, width: 49.592, depth: 25, label: 'Dairy & goats' },
+    { id: 'poultry', x: 0, y: 43, width: 49.592, depth: 18, label: 'Poultry system' },
+    { id: 'villa', x: 19.592, y: 61, width: 30, depth: 18, label: 'Private villa' },
+    { id: 'cultivation', x: 0, y: 79, width: 49.592, depth: 25.184, label: 'Fodder & cultivation' },
   ] satisfies Array<{id: ZoneId; x:number; y:number; width:number; depth:number; label:string}>,
 } as const
 
