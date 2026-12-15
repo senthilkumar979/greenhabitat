@@ -21,6 +21,15 @@ const roads = [
 ]
 
 const parking = { x: 3, y: 91.4944, w: 15, h: 15.6896 }
+const parkingStalls = Array.from({ length: 6 }, (_, index) => ({
+  id: `stall-${index + 1}`,
+  x: 3 + index * 2.5,
+  y: 102.184,
+  w: 2.5,
+  h: 5,
+}))
+const parkingAisle = { x: 3, y: 96.184, w: 15, h: 6 }
+const parkingLandscapeMargin = { x: 3, y: 91.4944, w: 15, h: 4.6896 }
 
 function area(rect) {
   return rect.w * rect.h
@@ -126,6 +135,17 @@ for (const [zoneId, length] of Object.entries(frontage)) {
 }
 const parkingFrontage = roads.reduce((sum, road) => sum + sharedEdgeLength(parking, road), 0)
 assert(parkingFrontage > EPS, 'Parking court does not connect to the road network')
+for (const stall of parkingStalls) {
+  assert(inside(stall, parking), `${stall.id} is outside the parking court`)
+  assert(Math.abs(area(stall) - 12.5) < EPS, `${stall.id} dimensions are invalid`)
+  assert(overlapArea(stall, parkingAisle) < EPS, `${stall.id} overlaps the manoeuvring aisle`)
+}
+for (let i = 0; i < parkingStalls.length; i += 1) {
+  for (let j = i + 1; j < parkingStalls.length; j += 1) {
+    assert(overlapArea(parkingStalls[i], parkingStalls[j]) < EPS, 'Parking stalls overlap')
+  }
+}
+assert(Math.abs(parkingStalls.reduce((sum, stall) => sum + area(stall), 0) + area(parkingAisle) + area(parkingLandscapeMargin) - parkingArea) < EPS, 'Parking court sub-areas do not reconcile')
 assert(Math.abs(mobilityArea - 1200) < EPS, `Mobility allocation is ${mobilityArea}, expected 1,200 m²`)
 assert(interiorGreen >= -EPS && perimeterGreen >= -EPS, 'Green allocation is negative')
 assert(allocationError < EPS, `Site area reconciliation error: ${allocationError}`)
@@ -145,4 +165,7 @@ console.log(JSON.stringify({
   roadComponents: 1,
   frontage,
   parkingFrontage,
+  parkingStalls: parkingStalls.length,
+  parkingAisleArea: area(parkingAisle),
+  parkingLandscapeMarginArea: area(parkingLandscapeMargin),
 }, null, 2))
