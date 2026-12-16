@@ -778,3 +778,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved all inward-facing room doors, room plaques, threshold details, the single north-side everyday campus gateway, 16 room modules, internal courtyard circulation and 28 ODC desk placeholders.
 
 **Scope and limitations:** window frames and glazing divisions are conceptual visual details only. They do not specify glass build-up, safety glazing, thermal performance, solar control, ventilation, weatherproofing, fire performance, fall protection, structural support or code compliance. The existing glazing panel is a visual overlay and does not model a verified wall opening or construction assembly. Confirm daylight, ventilation, energy, fire and façade requirements through architectural design.
+
+
+## Batch 46 — campus exterior facade framing
+
+- Added two shallow vertical facade piers at the outer corners of each room module's exterior-facing wall.
+- Added a low base band and a head band to visually frame the exterior window composition.
+- Kept the outward-facing wall closed and retained the window as glazing only; all room doors remain courtyard-facing.
+- Preserved the single north-side everyday campus gateway, all 16 room modules, internal courtyard circulation, room plaques, threshold details and 28 ODC desk placeholders.
+
+**Scope and limitations:** facade piers and bands are conceptual visual elements, not structural columns, lintels or verified wall assemblies. No load path, reinforcement, foundation, thermal bridge, weatherproofing, fire performance, façade fixing or code compliance is designed. Confirm the final facade build-up and structural details through architectural and engineering design.
