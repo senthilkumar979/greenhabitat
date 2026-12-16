@@ -266,6 +266,42 @@ function MobilityTile({rect,color,label}:{rect:SceneRect;color:string;label:stri
   </group>
 }
 
+function FarmAccessPath({points,width=1.8}:{points:Array<[number,number]>;width?:number}) {
+  return <group>
+    {points.slice(0,-1).map((point,i)=>{
+      const next=points[i+1]
+      const dx=next[0]-point[0], dz=next[1]-point[1]
+      const length=Math.hypot(dx,dz)
+      const rotation=Math.atan2(dx,dz)
+      const centre:[number,number,number]=[(point[0]+next[0])/2,.13,(point[1]+next[1])/2]
+      return <group key={'access-path-'+i} position={centre} rotation={[0,rotation,0]}>
+        <mesh receiveShadow><boxGeometry args={[width,.12,length]}/><meshStandardMaterial color="#c2b69a" roughness={1}/></mesh>
+        {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.06),.068,0]}>
+          <boxGeometry args={[.055,.025,length]}/><meshStandardMaterial color="#887f6b" roughness={1}/>
+        </mesh>)}
+      </group>
+    })}
+  </group>
+}
+
+function InternalAccessPaths() {
+  // Conceptual pedestrian/service links only; route alignment and levels require site survey.
+  return <group>
+    {/* Poultry: connect the candidate access-road edge to the existing hen-house entry apron. */}
+    <FarmAccessPath points={[[-2.5,10.5],[-15.3,10.5]]} width={1.8}/>
+    {/* Livestock: continuous service strip along the shelter fronts, clear of current animal placements. */}
+    <FarmAccessPath points={[[-2.5,23.8],[-47.3,23.8]]} width={1.8}/>
+    {/* Private villa: short direct approach to the existing building entrance. */}
+    <FarmAccessPath points={[[-2.5,-12.4],[-17.5,-12.4]]} width={1.6}/>
+    {/* Utilities: approach to the existing utility-building frontage, offset from tank placeholders. */}
+    <FarmAccessPath points={[[4.5,-14.9],[20.5,-14.9]]} width={1.6}/>
+    {/* Pond: follow the south-bank service margin to the existing inspection landing. */}
+    <FarmAccessPath points={[[4.5,-6.9],[14.5,-6.9]]} width={1.5}/>
+    {/* Cultivation: link the end of the candidate access road to the greenhouse door approach. */}
+    <FarmAccessPath points={[[0,-34.1],[-14.8,-40.8]]} width={1.8}/>
+  </group>
+}
+
 function OperationalTiles({zoneId}:{zoneId:'livestock'|'poultry'|'cultivation'}) {
   const parent=getZoneRect(zoneId)
   const items=[...getOperationalBuffers(zoneId),...getOperationalSubzones(zoneId)]
@@ -642,6 +678,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
       <edgesGeometry args={[new THREE.BoxGeometry(SITE.sideM,.1,SITE.sideM)]}/><lineBasicMaterial color="#e4e6d3"/>
     </lineSegments>
     <PerimeterLandscape/>
+    <InternalAccessPaths/>
     <WaterDistributionRoutes/>
 
     <SceneZone id="campus" active={campusActive} onSelect={onSelect}><Campus active={campusActive}/><AssetTarget id="campus" position={[0,2,0]} size={[37,4,37]} onSelect={onAssetSelect} active={selectedAsset==='campus'}/></SceneZone>
