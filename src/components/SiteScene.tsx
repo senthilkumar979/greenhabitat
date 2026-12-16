@@ -332,6 +332,49 @@ function Campus({active}:{active:boolean}) {
   </group>
 }
 
+
+function PipeRun({points,color='#5d8990'}:{points:Array<[number,number,number]>;color?:string}) {
+  return <group>
+    {points.slice(0,-1).map((point,i)=>{
+      const next=points[i+1]
+      const dx=next[0]-point[0], dz=next[2]-point[2]
+      const length=Math.hypot(dx,dz)
+      return <mesh key={'pipe-'+i} position={[(point[0]+next[0])/2,(point[1]+next[1])/2,(point[2]+next[2])/2]} rotation={[0,-Math.atan2(dz,dx),0]}>
+        <boxGeometry args={[length,.16,.16]}/>
+        <meshStandardMaterial color={color} metalness={.28} roughness={.48}/>
+      </mesh>
+    })}
+    {points.slice(1,-1).map((point,i)=><mesh key={'pipe-joint-'+i} position={point}>
+      <sphereGeometry args={[.13,10,8]}/>
+      <meshStandardMaterial color={color} metalness={.25} roughness={.5}/>
+    </mesh>)}
+  </group>
+}
+function WaterValve({position,label}:{position:[number,number,number];label:string}) {
+  return <group position={position}>
+    <mesh position={[0,.18,0]}><cylinderGeometry args={[.22,.22,.38,12]}/><meshStandardMaterial color="#b6a36f" metalness={.3}/></mesh>
+    <mesh position={[0,.43,0]}><cylinderGeometry args={[.045,.045,.42,8]}/><meshStandardMaterial color="#596d61"/></mesh>
+    <mesh position={[0,.66,0]}><torusGeometry args={[.2,.035,8,16]}/><meshStandardMaterial color="#c6a85e" metalness={.35}/></mesh>
+    <Label>{label}</Label>
+  </group>
+}
+function WaterDistributionRoutes() {
+  // Schematic visual corridors only: no surveyed route, burial depth, diameter or hydraulic duty.
+  const pondRoute:[[number,number,number],[number,number,number],[number,number,number],[number,number,number]]=[
+    [30.5,.52,-19.9],[30.5,.52,-8.25],[-.6,.52,-8.25],[-.6,.52,2.1],
+  ]
+  const greenhouseRoute:[[number,number,number],[number,number,number],[number,number,number],[number,number,number],[number,number,number]]=[
+    [30.5,.52,-19.9],[48.5,.52,-19.9],[48.5,.52,-51.35],[-14.3,.52,-51.35],[-14.3,.52,-44.3],
+  ]
+  return <group>
+    <PipeRun points={pondRoute}/>
+    <PipeRun points={greenhouseRoute} color="#668f78"/>
+    <WaterValve position={[30.5,.52,-8.25]} label="POND BRANCH VALVE · CONCEPT"/>
+    <WaterValve position={[-.6,.52,-8.25]} label="POND ISOLATION · CONCEPT"/>
+    <WaterValve position={[-14.3,.52,-51.35]} label="IRRIGATION ZONE VALVE · CONCEPT"/>
+  </group>
+}
+
 function Pond({active}:{active:boolean}) {
   const zone=getZoneRect('pond')
   const fishPositions=[[-10,-3],[0,-3],[10,-3],[-10,3],[0,3],[10,3]]
@@ -352,6 +395,13 @@ function Pond({active}:{active:boolean}) {
       <mesh position={[0,.34,0]} rotation={[0,0,(i%2?-.12:.12)]}><cylinderGeometry args={[.025,.045,.68,5]}/><meshStandardMaterial color="#657d4b"/></mesh>
       <mesh position={[.08,.56,0]} rotation={[0,0,-.35]}><coneGeometry args={[.055,.42,5]}/><meshStandardMaterial color="#7c9657"/></mesh>
     </group>))}
+    {/* Repeated shallow gravel shelves and edge stones clarify the conceptual bank transition. */}
+    {[-1,1].flatMap(side=>[-1,1].map(edge=><group key={'bank-shelf-'+side+'-'+edge} position={[side*(zone.width/2-2.1),.31,edge*(zone.depth/2-2.1)]}>
+      <mesh><boxGeometry args={[1.15,.12,1.15]}/><meshStandardMaterial color="#c0ad85" roughness={1}/></mesh>
+      {[0,1,2].map(i=><mesh key={i} position={[(i-1)*.25,.1,.12]}><dodecahedronGeometry args={[.13,0]}/><meshStandardMaterial color={i===1?'#8f876f':'#a59a7d'} roughness={1}/></mesh>)}
+    </group>))}
+    <mesh position={[0,.32,zone.depth/2-1.55]}><boxGeometry args={[zone.width-5,.09,.55]}/><meshStandardMaterial color="#b4a17d" roughness={1}/></mesh>
+    <mesh position={[0,.32,-zone.depth/2+1.55]}><boxGeometry args={[zone.width-5,.09,.55]}/><meshStandardMaterial color="#b4a17d" roughness={1}/></mesh>
     {/* Stone / grass edge markers make the water-to-bank transition readable. */}
     {[-1,1].flatMap(side=>[-1,1].map(edge=><mesh key={'bank-edge-'+side+'-'+edge} position={[side*(zone.width/2-3),.53,edge*(zone.depth/2-3)]}><boxGeometry args={[.32,.16,.32]}/><meshStandardMaterial color="#81765e" roughness={1}/></mesh>))}
     {/* Feed platform with a short, clearly separated service approach. */}
@@ -523,6 +573,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
       <edgesGeometry args={[new THREE.BoxGeometry(SITE.sideM,.1,SITE.sideM)]}/><lineBasicMaterial color="#e4e6d3"/>
     </lineSegments>
     <PerimeterLandscape/>
+    <WaterDistributionRoutes/>
 
     <SceneZone id="campus" active={campusActive} onSelect={onSelect}><Campus active={campusActive}/><AssetTarget id="campus" position={[0,2,0]} size={[37,4,37]} onSelect={onAssetSelect} active={selectedAsset==='campus'}/></SceneZone>
     <SceneZone id="pond" active={pondActive} onSelect={onSelect}><Pond active={pondActive}/><AssetTarget id="pond-aerator" position={[getZoneRect('pond').width/2-5,1,0]} size={[3,2,3]} onSelect={onAssetSelect} active={selectedAsset==='pond-aerator'}/></SceneZone>
@@ -574,6 +625,15 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
             <mesh position={[0,3.5,0]}><sphereGeometry args={[.12,8,6]}/><meshStandardMaterial color="#547e7d"/></mesh>
           </group>)}
         </group>
+        {/* Visible low-level tank outlets and a shared header; pipework is schematic, not sized. */}
+        <PipeRun points={[[8,.58,-3],[8,.58,-4.1],[13,.58,-4.1],[13,.58,-3]]} color="#5d8990"/>
+        <PipeRun points={[[13,.58,-4.1],[13,.58,-6.0],[15,.58,-6.0]]} color="#5d8990"/>
+        <group position={[15,.16,-6.0]}>
+          <mesh position={[0,.32,0]}><boxGeometry args={[2.2,.64,1.25]}/><meshStandardMaterial color="#7d9186" metalness={.18}/></mesh>
+          <mesh position={[0,.72,0]}><cylinderGeometry args={[.42,.42,.18,16]}/><meshStandardMaterial color="#596f67" metalness={.25}/></mesh>
+          <Label>PUMP / FILTER SKID · CONCEPT</Label>
+        </group>
+        <WaterValve position={[13,.58,-4.1]} label="TANK HEADER VALVE"/>
         <AssetTarget id="water-storage" position={[10.5,2,-3]} size={[11,4,5]} onSelect={onAssetSelect} active={selectedAsset==='water-storage'}/><Label active={utilitiesActive}>WATER · SOLAR · STORAGE</Label>
       </group>
     </SceneZone>
