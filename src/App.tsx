@@ -21,14 +21,15 @@ const colors: Record<ZoneId, string> = { campus: '#d8cdb5', villa: '#c5ad8a', po
 export default function App() {
   const [selected, setSelected] = useState<ZoneId>('campus')
   const [selectedAsset, setSelectedAsset] = useState<SiteAssetId|null>(null)
+  const [tourRoomIndex, setTourRoomIndex] = useState<number|null>(null)
   const asset = selectedAsset ? assetDetails[selectedAsset] : null
-  const selectAsset = (id:SiteAssetId) => { setSelectedAsset(id); setSelected(assetDetails[id].zone) }
+  const selectAsset = (id:SiteAssetId) => { setSelectedAsset(id); setSelected(assetDetails[id].zone); setTourRoomIndex(null) }
   const [view, setView] = useState<View>('plan')
   const [panel, setPanel] = useState(true)
   const [legend, setLegend] = useState(false)
   const zone = useMemo(() => zones.find(z => z.id === selected)!, [selected])
   const Icon = icons[selected]
-  const reset = () => { setSelected('campus'); setSelectedAsset(null); setView('plan') }
+  const reset = () => { setSelected('campus'); setSelectedAsset(null); setTourRoomIndex(null); setView('plan') }
 
   return <main className="app-shell">
     <header className="topbar">
@@ -50,7 +51,16 @@ export default function App() {
       <section className="main-stage">
         <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : view === 'walk' ? 'Walk through GreenHabitat.' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Revised 2D/3D layout with a connected 5 m access road, parking reserve and turning head; vehicle suitability remains unverified.' : view === 'walk' ? 'Enter the scene, look around with your mouse and walk through the conceptual farm at human height.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
         <div className="scene-card">
-          {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={id=>{setSelected(id);setSelectedAsset(null)}} onAssetSelect={selectAsset} selectedAsset={selectedAsset} view={view}/>}
+          {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={id=>{setSelected(id);setSelectedAsset(null);setTourRoomIndex(null)}} onAssetSelect={selectAsset} selectedAsset={selectedAsset} view={view} tourRoomIndex={tourRoomIndex}/>}
+          {view === 'walk' && <div className="tour-navigator">
+            <div className="tour-nav-heading"><strong>VIRTUAL TOUR</strong><span>{zone.name}</span></div>
+            <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null) }}>{z.name}</button>)}</div>
+            {selected === 'campus' && <div className="tour-room-section">
+              <div className="tour-room-title">CAMPUS INTERIORS <span>16 ROOMS</span></div>
+              <div className="tour-room-grid">{Array.from({length:16},(_,i)=><button key={i} className={tourRoomIndex===i?'active':''} onClick={()=>setTourRoomIndex(i)}><span>{String(i+1).padStart(2,'0')}</span>{i<7?'ODC workspace':i<9?'Training room':i===9?'Conference':i===10?'Reception':i===11?'Library':'Support room'}</button>)}</div>
+              <button className="tour-courtyard" onClick={()=>setTourRoomIndex(null)}>Return to campus courtyard</button>
+            </div>}
+          </div>}
           {view !== 'plan' && <>
             <div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === 'drone' ? 'DRONE PERSPECTIVE' : view === 'top' ? 'MASTERPLAN TOP VIEW' : 'FIRST-PERSON WALK'}</div><div className="scene-tools"><button onClick={() => setLegend(v => !v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>
             {legend && <div className="legend-popover"><div className="legend-title">SITE ZONES <button onClick={() => setLegend(false)}><X size={14}/></button></div>{zones.map(z => <button key={z.id} onClick={() => { setSelected(z.id); setLegend(false) }}><i style={{ background: colors[z.id] }}/>{z.name}</button>)}</div>}
