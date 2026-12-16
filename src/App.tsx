@@ -3,6 +3,7 @@ import { Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2, Home
 import SiteScene, { type SiteAssetId } from './components/SiteScene'
 import SitePlan2D from './components/SitePlan2D'
 import OperationsLedger from './components/OperationsLedger'
+import CropPlanningDashboard from './components/CropPlanningDashboard'
 import { metrics, zones, initialScenario, type ZoneId } from './data'
 
 type View = 'drone' | 'top' | 'walk' | 'plan'
@@ -58,6 +59,7 @@ export default function App() {
         </div>
         <div className="metrics-grid">{metrics.map((m, i) => <div className="metric-card" key={m.label}><div className="metric-top"><span>{m.label}</span>{i === 0 ? <MapPin size={16}/> : i === 1 ? <Fish size={16}/> : i === 2 ? <PawPrint size={16}/> : <Users size={16}/>}</div><div className="metric-value">{m.value}</div><div className="metric-note">{m.note}</div></div>)}</div>
         <OperationsLedger/>
+        <CropPlanningDashboard/>
         <div className="bottom-note"><span><Activity size={14}/> CONCEPT MODEL</span><span>Road access and buffer geometry remain under feasibility review; this plan is not construction-ready.</span></div>
       </section>
       {panel && <aside className="detail-panel">
