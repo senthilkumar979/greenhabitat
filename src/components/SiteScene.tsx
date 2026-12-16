@@ -29,10 +29,38 @@ function Tree({position,scale=1}:{position:[number,number,number];scale?:number}
     <mesh position={[0,2.4,0]} castShadow><sphereGeometry args={[1.2,9,8]}/><meshStandardMaterial color="#39784a"/></mesh>
   </group>
 }
-function Barn({x,z,w,d,color='#c5b99f',h=3}:{x:number;z:number;w:number;d:number;color?:string;h?:number}) {
+function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:number;d:number;color?:string;h?:number;roof?:string}) {
+  const rise=Math.min(1.45,w*.11)
+  const slopeLength=Math.sqrt((w/2)*(w/2)+rise*rise)
+  const roofAngle=Math.atan2(rise,w/2)
+  const doorWidth=Math.min(2.2,w*.24)
+  const gable=new THREE.Shape()
+  gable.moveTo(-w/2,0); gable.lineTo(w/2,0); gable.lineTo(0,rise); gable.closePath()
   return <group position={[x,0,z]}>
-    <mesh position={[0,h/2,0]} castShadow><boxGeometry args={[w,h,d]}/><meshStandardMaterial color={color}/></mesh>
-    <mesh position={[0,h+.55,0]} castShadow><coneGeometry args={[Math.sqrt(w*w+d*d)/1.9,1.1,4]}/><meshStandardMaterial color="#52695b"/></mesh>
+    <mesh position={[0,h/2,0]} castShadow receiveShadow><boxGeometry args={[w,h,d]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>
+    <mesh position={[0,h+rise/3,d/2+.012]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
+    <mesh position={[0,h+rise/3,-d/2-.012]} rotation={[0,Math.PI,0]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
+    <mesh position={[-w/4,h+rise/2,0]} rotation={[0,0,roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
+    <mesh position={[w/4,h+rise/2,0]} rotation={[0,0,-roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
+    <mesh position={[0,1.12,d/2+.075]}><boxGeometry args={[doorWidth,2.24,.12]}/><meshStandardMaterial color="#66513d"/></mesh>
+    {[-1,1].map(side=><group key={side}>
+      <mesh position={[side*w*.32, h*.58, d/2+.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
+      <mesh position={[side*w*.32, h*.58, -d/2-.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
+    </group>)}
+    <mesh position={[0,h+rise+.12,0]}><boxGeometry args={[.18,.18,d+.7]}/><meshStandardMaterial color="#384a3d"/></mesh>
+  </group>
+}
+function FarmAnimal({position,kind='cow',rotation=0}:{position:[number,number,number];kind?:'cow'|'goat'|'hen';rotation?:number}) {
+  const isHen=kind==='hen', isGoat=kind==='goat'
+  const scale=isHen ? 0.38 : isGoat ? 0.72 : 1
+  const bodyColor=kind==='cow'?'#f0eee3':kind==='goat'?'#d8c6a5':'#b77a43'
+  return <group position={position} rotation={[0,rotation,0]} scale={scale}>
+    <mesh position={[0,.72,0]} castShadow><sphereGeometry args={[isHen ? 0.42 : 0.72,12,10]}/><meshStandardMaterial color={bodyColor}/></mesh>
+    <mesh position={[0,.78,.62]} castShadow><sphereGeometry args={[isHen ? 0.22 : isGoat ? 0.28 : 0.34,10,8]}/><meshStandardMaterial color={bodyColor}/></mesh>
+    {!isHen && [-.42,.42].flatMap(x=>[-.38,.38].map(z=><mesh key={x+'-'+z} position={[x,.28,z]} castShadow><cylinderGeometry args={[.075,.09,.55,7]}/><meshStandardMaterial color={kind==='cow'?'#4c493f':'#786047'}/></mesh>))}
+    {isHen && <mesh position={[0,1.04,.8]}><coneGeometry args={[.13,.32,5]}/><meshStandardMaterial color="#d58a36"/></mesh>}
+    {isGoat && <>{[-.18,.18].map(x=><mesh key={x} position={[x,1.15,.62]} rotation={[.35,0,x*2]}><coneGeometry args={[.055,.34,6]}/><meshStandardMaterial color="#8c7657"/></mesh>)}</>}
+    {kind==='cow' && <mesh position={[0,.95,-.8]} rotation={[.2,0,.2]}><cylinderGeometry args={[.035,.035,.65,6]}/><meshStandardMaterial color="#51483e"/></mesh>}
   </group>
 }
 function SceneZone({id,onSelect,children}:{id:ZoneId;active:boolean;onSelect:(id:ZoneId)=>void;children:ReactNode}) {
@@ -108,6 +136,7 @@ function Poultry({active}:{active:boolean}) {
       <mesh position={[x,.85,z]}><boxGeometry args={[8.5,1.45,7.5]}/><meshStandardMaterial color="#e1e2d0" wireframe transparent opacity={.32}/></mesh>
       <Label>{'PADDOCK '+(i+1)}</Label>
     </group>)}
+    {Array.from({length:50},(_,i)=><FarmAnimal key={'hen-'+i} kind="hen" position={[-15+(i%10)*1.45,.18,-7+Math.floor(i/10)*2.4]} rotation={(i%4)*.35}/>)}
     <OperationalTiles zoneId="poultry"/>
     <Label active={active}>50 HENS · ROTATIONAL GRAZING</Label>
   </group>
@@ -161,6 +190,8 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
         <Barn x={-13} z={-3} w={13} d={10}/>
         <Barn x={3} z={-3} w={9} d={8} color="#c4b391"/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
+        {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
+        {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
         <Label active={livestockActive}>3 COWS + 15 GOATS · CAPACITY REVIEW</Label>
       </group>
@@ -181,6 +212,13 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
         <Pad x={0} z={0} w={utilities.width} d={utilities.depth} color="#b8c1b6" active={utilitiesActive}/>
         <Barn x={-4} z={-2} w={10} d={8} color="#aeb6a5"/>
         {Array.from({length:4},(_,i)=><mesh key={i} position={[-6+i*4,1.1,5]} rotation={[-.22,0,0]}><boxGeometry args={[3.2,.12,3.6]}/><meshStandardMaterial color="#365a72" metalness={.4}/></mesh>)}
+        <group position={[8,0,-3]}>
+          {[0,1].map(i=><group key={i} position={[i*5,0,0]}>
+            <mesh position={[0,1.7,0]} castShadow><cylinderGeometry args={[1.45,1.45,3.4,24]}/><meshStandardMaterial color="#d5e0dc" metalness={.25} roughness={.32}/></mesh>
+            <mesh position={[0,3.42,0]}><cylinderGeometry args={[1.45,1.45,.12,24]}/><meshStandardMaterial color="#7d9c9b"/></mesh>
+            <mesh position={[0,3.5,0]}><sphereGeometry args={[.12,8,6]}/><meshStandardMaterial color="#547e7d"/></mesh>
+          </group>)}
+        </group>
         <Label active={utilitiesActive}>WATER · SOLAR · STORAGE</Label>
       </group>
     </SceneZone>

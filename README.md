@@ -532,3 +532,22 @@ The loader validates the snapshot version and individual records. Unreadable rec
 This is browser-local prototype storage only. It does not synchronise across devices or users, provide authentication, encryption, server-side backups, immutable audit history, conflict resolution, access control or regulatory traceability. Browser storage can be cleared or unavailable. Do not enter personal, veterinary or other sensitive data. Export records regularly.
 
 **Batch 21 status:** local activity capture, basic validation, browser persistence and JSON export are implemented. The next production step is a secured shared data service with explicit user permissions, audit events, backup/retention policy and a migration path for existing local JSON exports.
+
+
+## Batch 23 — detailed 3D farm model
+
+Batch 23 starts the visual farm-model work in the existing Three.js / React Three Fiber scene. The shared site geometry and selectable zone model remain the spatial source of truth.
+
+### 3D improvements
+
+- Replaced the generic pyramid-roof barn primitive with a gable-roof agricultural building: wall massing, pitched roof planes, gable ends, doors and glazed side openings.
+- Added simple 3D cow and goat representations in the livestock zone, using the current illustrative scenario counts (3 cows and 15 goats).
+- Added 50 small hen representations across the poultry paddock area.
+- Added two vertical water-storage tank forms in the utilities zone.
+- Retained selectable zones, 2D plan and shared operational subzone overlays.
+
+### Scope and limitations
+
+These are visual placeholders at conceptual scale, not fabrication-ready BIM assets. Animal dimensions, shelter dimensions, paddock capacity, fence design, tank capacity, building structure, materials and clearances are not engineering or animal-welfare approvals. The current model does not yet include detailed interior layouts, doors that open, walkable paths, individual asset selection, live animal movement or operational simulation. The site boundary, access, drainage, statutory setbacks and all construction conditions still require surveyed/site-specific validation.
+
+**Batch 23 status:** initial detailed visual pass implemented in the 3D scene. The next 3D iteration should add more accurate campus, greenhouse, poultry-house, cattle-shed, goat-shed and pond-edge assets, followed by interaction at the individual building/asset level.
