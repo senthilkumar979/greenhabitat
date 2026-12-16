@@ -185,6 +185,14 @@ function Campus({active}:{active:boolean}) {
     <mesh position={[0,.14,0]}><cylinderGeometry args={[8.8,8.8,.2,64]}/><meshStandardMaterial color="#7f9b72"/></mesh>
     <mesh position={[0,.26,0]}><cylinderGeometry args={[3.8,3.8,.12,48]}/><meshStandardMaterial color="#6e9a9c"/></mesh>
     {Array.from({length:16},(_,i)=><CampusModule key={i} index={i} angle={i*Math.PI*2/16}/>)}
+    {Array.from({length:8},(_,i)=>{
+      const angle=i*Math.PI/4
+      const x=Math.sin(angle)*19.2, z=Math.cos(angle)*19.2
+      return <group key={'campus-light-'+i} position={[x,0,z]}>
+        <mesh position={[0,1.7,0]}><cylinderGeometry args={[.065,.09,3.4,8]}/><meshStandardMaterial color="#53685d" metalness={.4}/></mesh>
+        <mesh position={[0,3.45,0]}><sphereGeometry args={[.18,10,8]}/><meshStandardMaterial color="#e5d9a8" emissive="#d4b96c" emissiveIntensity={.22}/></mesh>
+      </group>
+    })}
     <group position={[0,0,16.8]}>
       {[-3.4,3.4].map(x=><mesh key={x} position={[x,1.45,0]}><boxGeometry args={[.2,2.9,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
       <mesh position={[0,2.95,0]}><boxGeometry args={[7.2,.22,3.4]}/><meshStandardMaterial color="#536d5b"/></mesh>
@@ -250,9 +258,29 @@ function Poultry({active}:{active:boolean}) {
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#d5c79f" active={active}/>
     <group position={[12,3.2,0]}>
       <Barn x={0} z={0} w={10.8} d={7.8} h={3} color="#d0bd96"/>
+      <mesh position={[0,.18,0]}><boxGeometry args={[9.9,.12,6.9]}/><meshStandardMaterial color="#b49d76" roughness={1}/></mesh>
+      {[-3.1,-1.55,0,1.55,3.1].map(x=><mesh key={'roost-'+x} position={[x,1.05,-1.65]}><cylinderGeometry args={[.055,.055,2.6,8]}/><meshStandardMaterial color="#8a6c4c"/></mesh>)}
+      {[-1,0,1].map(x=><group key={'nest-'+x} position={[x*2.7,.95,2.35]}>
+        <mesh><boxGeometry args={[1.45,.85,.85]}/><meshStandardMaterial color="#8c7454"/></mesh>
+        <mesh position={[0,.44,.03]}><boxGeometry args={[1.5,.08,.9]}/><meshStandardMaterial color="#b69a70"/></mesh>
+      </group>)}
+      {[-2.8,0,2.8].map(x=><group key={'feeder-'+x} position={[x,.45,.25]}>
+        <mesh><cylinderGeometry args={[.28,.34,.65,12]}/><meshStandardMaterial color="#c6a45f"/></mesh>
+        <mesh position={[0,-.37,0]}><cylinderGeometry args={[.48,.48,.12,12]}/><meshStandardMaterial color="#a77f46"/></mesh>
+      </group>)}
+      {[-2,2].map(x=><mesh key={'drinker-'+x} position={[x,.65,-2.7]}><cylinderGeometry args={[.14,.14,.95,10]}/><meshStandardMaterial color="#779a9b"/></mesh>)}
       {[-5.2,5.2].flatMap(x=>[-3.6,3.6].map(z=><mesh key={x+'-'+z} position={[x,-1.15,z]}><cylinderGeometry args={[.2,.25,6,10]}/><meshStandardMaterial color="#65736b"/></mesh>))}
-      <Label active={active}>HEN HOUSE</Label>
+      <Label active={active}>HEN HOUSE · INTERIOR FIXTURE PLACEHOLDERS</Label>
     </group>
+    <group position={[5,.16,0]}>
+      <mesh><boxGeometry args={[1.6,.12,17]}/><meshStandardMaterial color="#b5a68a" roughness={1}/></mesh>
+      {Array.from({length:9},(_,i)=><mesh key={i} position={[0,.08,-7.2+i*1.8]}><boxGeometry args={[1.15,.035,1.35]}/><meshStandardMaterial color="#d0c3a9" roughness={.95}/></mesh>)}
+      <Label>POULTRY SERVICE WALKWAY · CONCEPT</Label>
+    </group>
+    {[-1,1].map(side=><group key={'poultry-light-'+side} position={[side*19,.0,-7]}>
+      <mesh position={[0,1.8,0]}><cylinderGeometry args={[.07,.1,3.6,8]}/><meshStandardMaterial color="#53685d" metalness={.45}/></mesh>
+      <mesh position={[0,3.65,0]}><cylinderGeometry args={[.22,.18,.18,10]}/><meshStandardMaterial color="#e5d9a8" emissive="#d4b96c" emissiveIntensity={.18}/></mesh>
+    </group>)}
     {paddocks.map(([x,z],i)=><group key={i}>
       <mesh position={[x,.14,z]}><boxGeometry args={[8.5,.2,7.5]}/><meshStandardMaterial color={i%2?'#a4b77f':'#c0bd87'}/></mesh>
       {[-1,1].map(side=><group key={'fence-'+side}>
