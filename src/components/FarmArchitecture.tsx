@@ -33,7 +33,7 @@ function GableOutbuilding({position,width,depth,height=2.7,wall='#c8bea7',roof='
       <boxGeometry args={[.14,.16,depth+.45]}/>
       <meshStandardMaterial color="#35483e"/>
     </mesh>
-    <mesh position={[0,doorWidth*.0+1.02,depth/2+.085]}>
+    <mesh position={[0,1.02,depth/2+.085]}>
       <boxGeometry args={[doorWidth,2.04,.12]}/>
       <meshStandardMaterial color="#6e5942"/>
     </mesh>
@@ -70,24 +70,24 @@ export function PoultryServiceAnnex() {
 
 // A covered equipment room is set on the opposite bank from the current filter skid.
 export function PondEquipmentShelter() {
-  return <GableOutbuilding position={[13,0,7.0]} width={6.2} depth={4.2} height={2.45} label="POND EQUIPMENT ROOM · CONCEPT" wall="#b8c5bb" roof="#526f68" doorWidth={1.25}/>
+  return <GableOutbuilding position={[0,0,8.8]} width={6.2} depth={2.2} height={2.45} label="POND EQUIPMENT ROOM · CONCEPT" wall="#b8c5bb" roof="#526f68" doorWidth={1.25}/>
 }
 
 // Small crop handling / potting room, kept east of the greenhouse.
 export function CropHandlingShed() {
-  return <GableOutbuilding position={[20.6,0,-1.45]} width={6.0} depth={4.2} height={2.55} label="POTTING / CROP HANDLING · CONCEPT" wall="#c6b99b" roof="#667a65" doorWidth={1.3}/>
+  return <GableOutbuilding position={[20.8,0,2.2]} width={6.0} depth={4.2} height={2.55} label="POTTING / CROP HANDLING · CONCEPT" wall="#c6b99b" roof="#667a65" doorWidth={1.3}/>
 }
 
 // Facade details upgrade the existing utilities barn without changing its footprint.
 export function UtilitiesWorkshopFacade() {
   return <group position={[-4,0,-2]}>
-    <mesh position={[0,2.82,4.16]} castShadow><boxGeometry args={[3.5,.16,1.35]}/><meshStandardMaterial color="#657a6b" roughness={.82}/></mesh>
-    {[-1,1].map(side=><mesh key={'awning-post-'+side} position={[side*1.55,1.35,4.68]}><boxGeometry args={[.12,2.7,.12]}/><meshStandardMaterial color="#6b705f"/></mesh>)}
-    {[-1,1].map(side=><group key={'workshop-vent-'+side} position={[side*3.65,2.05,4.08]}>
+    <mesh position={[0,2.82,2.72]} castShadow><boxGeometry args={[3.5,.16,1.35]}/><meshStandardMaterial color="#657a6b" roughness={.82}/></mesh>
+    {[-1,1].map(side=><mesh key={'awning-post-'+side} position={[side*1.55,1.35,3.25]}><boxGeometry args={[.12,2.7,.12]}/><meshStandardMaterial color="#6b705f"/></mesh>)}
+    {[-1,1].map(side=><group key={'workshop-vent-'+side} position={[side*3.65,2.05,2.08]}>
       <mesh><boxGeometry args={[1.15,.62,.12]}/><meshStandardMaterial color="#65776a"/></mesh>
       {Array.from({length:6},(_,i)=><mesh key={i} position={[-.46+i*.184,0,.08]}><boxGeometry args={[.045,.52,.06]}/><meshStandardMaterial color="#d6c6a5"/></mesh>)}
     </group>)}
-    <mesh position={[0,.12,4.9]}><boxGeometry args={[5.2,.18,1.35]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
+    <mesh position={[0,.12,3.45]}><boxGeometry args={[5.2,.18,1.35]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
     <Html center position={[0,4.35,0]} distanceFactor={30} style={{pointerEvents:'none',whiteSpace:'nowrap'}}>
       <div className="scene-label">FARM WORKSHOP · CONCEPT</div>
     </Html>
