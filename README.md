@@ -750,3 +750,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the central courtyard, courtyard planting and seating, campus module count, main campus zone envelope and existing internal room layouts.
 
 **Scope and limitations:** this is a conceptual 3D access arrangement, not a surveyed architectural or security design. The boundary, gate opening, route widths, door clearances, accessibility, egress capacity, fire strategy, emergency access, structural details, lighting levels and statutory compliance require review by the campus architect, accessibility / fire-safety specialists and local authorities. The revised module spacing and internal circulation need visual and dimensional validation against actual furniture, wall thicknesses and occupancy requirements.
+
+
+## Batch 43 — single-gateway architectural and wayfinding detail
+
+- Added a pair of conceptual gate leaves shown swung inward at the existing north-side opening; they form one gate at the one campus entrance, not additional access points.
+- Added a simple campus identity sign to the existing entrance canopy.
+- Preserved the perimeter wall segments, single gate opening, inward-facing room doors, internal courtyard circulation, 16 room modules, 28 ODC desk placeholders, central courtyard and campus footprint.
+
+**Scope and limitations:** gate leaves and signage are visual placeholders only. No access-control system, gate automation, security rating, clear opening compliance, emergency-release mechanism, accessible approach, structural support, wind loading, fire strategy or statutory approval is represented. The single entrance arrangement and emergency egress strategy require professional review; a single everyday entrance must not be interpreted as permission to omit legally required emergency exits.
