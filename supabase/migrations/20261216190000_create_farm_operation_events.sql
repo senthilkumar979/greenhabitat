@@ -14,7 +14,7 @@ create table private.farm_operation_events (
   occurred_on date,
   operation_type text,
   operation_zone text,
-  quantity numeric(14, 3),
+  quantity numeric(20, 6),
   quantity_unit text,
   notes text,
   void_reason text,
@@ -25,11 +25,13 @@ create table private.farm_operation_events (
     (
       event_type = 'created'
       and occurred_on is not null
+      and operation_type is not null
       and operation_type in (
         'feeding', 'milk', 'eggs', 'fish-feed', 'fish-harvest',
         'crop-sowing', 'crop-harvest', 'animal-health', 'mortality',
         'water-test', 'maintenance', 'waste-transfer'
       )
+      and operation_zone is not null
       and operation_zone in (
         'livestock', 'poultry', 'pond', 'cultivation',
         'utilities', 'campus', 'site'
@@ -37,6 +39,7 @@ create table private.farm_operation_events (
       and (quantity is null or quantity >= 0)
       and (quantity is null or length(trim(coalesce(quantity_unit, ''))) between 1 and 24)
       and (quantity is not null or quantity_unit is null)
+      and (notes is null or length(notes) <= 500)
       and void_reason is null
     )
     or
