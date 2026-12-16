@@ -728,3 +728,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Connected the repeated module approaches to one legible circulation loop; the existing main campus entry remains the visual arrival point.
 
 **Scope and limitations:** this is a conceptual landscape / circulation visual only. It does not establish accessible route widths, turning spaces, gradients, crossfalls, handrails, step-free thresholds, door clearances, emergency egress, fire strategy, lighting levels, slip resistance, drainage or statutory compliance. The ring and link dimensions are illustrative and require architectural, accessibility, fire-safety and site-level review before implementation.
+
+
+## Batch 41 — campus courtyard landscaping and outdoor seating
+
+- Added four low planted courtyard islands with simple raised edges and compact shrub forms in the open space between the central feature and the campus circulation loop.
+- Added four simple outdoor bench placeholders around the courtyard, oriented toward the shared central space.
+- Kept the central courtyard feature, campus pedestrian loop, 16 radial links, room-module positions, entry canopy, perimeter light poles and campus zone envelope unchanged.
+- Kept the new landscape elements within the existing courtyard footprint and clear of the module entrance approaches.
+
+**Scope and limitations:** these are conceptual 3D landscape props only. Planter dimensions, planting selection, soil volumes, species, irrigation, drainage, shade, seating ergonomics, accessible clearances, maintenance access, fire egress and landscape durability are not designed or validated. Confirm all clearances and planting choices with the site survey, campus architect, accessibility and fire-safety reviews before implementation.
