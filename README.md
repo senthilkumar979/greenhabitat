@@ -687,3 +687,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the existing panel count, utilities-zone envelope, water tanks, pump skid and all other farm / campus placements.
 
 **Scope and limitations:** the PV panels, mounting members, cabinets, isolator and conduit are visual placeholders only. No panel make, module rating, array capacity, mounting angle, foundation, wind load, shading study, inverter specification, battery storage, cable sizing, voltage drop, earthing, lightning protection, fire access, electrical protection or grid-interconnection design is established. The model does not assert that a battery is installed or that the array can meet site demand. A qualified designer must validate the ground conditions, solar resource, structural loads, electrical single-line design, protection and utility requirements.
+
+
+## Batch 37 — poultry-house architecture and paddock detail
+
+- Added conceptual high-level louvre bands, gable vent panels and a raised ridge-vent feature to make the poultry-house envelope more legible.
+- Added a covered entry apron, canopy and simple threshold detail at the existing house entrance.
+- Refined all four existing paddock fence visuals with intermediate posts and rails, gate-leaf cues and sparse ground-cover tufts.
+- Preserved the existing poultry-house footprint and position, paddock centres and dimensions, poultry zone envelope, hen placements and 50-hen illustrative scenario.
+
+**Scope and limitations:** these are visual placeholders only. The vent features do not establish ventilation rates, temperature or humidity control, air quality, disease control or animal-welfare compliance. The entry canopy and apron are not structural or accessibility designs. Fence and gate geometry does not establish predator exclusion, containment, biosecurity, safe clearances or a rotational-grazing operating plan. No stocking-density, feed / water provision, drainage, lighting-level or statutory compliance claim is made. Site-specific architectural, veterinary, animal-welfare and engineering review remains necessary.
