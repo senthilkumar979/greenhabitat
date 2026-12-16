@@ -798,3 +798,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the single north-side everyday campus gateway, all inward-facing room doors, 16 room modules, internal courtyard circulation and 28 ODC desk placeholders.
 
 **Scope and limitations:** these are conceptual 3D shading elements only. Their dimensions and positions are not based on a site-specific solar-path, daylight, glare, wind-load, rainwater or facade-engineering study. No structural connections, waterproofing, thermal-bridge treatment, fire performance, maintenance access or statutory compliance is designed. Validate orientation-specific shading performance and facade details with the architect and relevant engineers.
+
+
+## Batch 48 — campus roof-edge rainwater details
+
+- Added a conceptual gutter run and end details along the outward-facing roof edge of each of the 16 campus room modules.
+- Added one visible downpipe with simple fixing clips and a lower outlet bend cue per module.
+- Kept the rainwater details on the exterior facade and roof edge; no room doors or campus access points were changed.
+- Preserved the single north-side everyday campus gateway, all inward-facing room doors, 16 room modules, internal courtyard circulation, window shading and 28 ODC desk placeholders.
+
+**Scope and limitations:** gutters, downpipes and outlet bends are visual placeholders only. No roof falls, catchment calculations, rainfall intensity, gutter sizing, pipe diameter validation, overflow provision, discharge destination, storage connection, waterproofing, maintenance access or stormwater compliance is designed. Do not treat these details as an operational rainwater-harvesting system; confirm the roof drainage strategy through site-specific civil and architectural design.
