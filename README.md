@@ -677,3 +677,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept the existing pond footprint, site zones, building envelopes, tank count, greenhouse position and animal / crop placements unchanged.
 
 **Scope and limitations:** all new pipework, valves, pump / filter equipment and bank details are visual placeholders only. The depicted routes are not surveyed or coordinated with underground services, foundations, roads, drainage, access or planting. Pipe diameters, materials, burial depth, gradients, flow, pressure, pump duty, filtration performance, water quality, tank capacity, backflow prevention, disinfection, irrigation zoning and electrical protection are not specified. The model does not establish potable-water separation, cross-connection control, pond turnover, fish-system performance or irrigation adequacy. Hydraulic design requires verified source yield, demand profiles, water-quality testing, site levels, utility coordination and competent mechanical / civil / electrical design.
+
+
+## Batch 36 — solar-array mounting and electrical equipment visuals
+
+- Developed the existing four illustrative ground-mounted PV panels with visible support legs and mounting rails.
+- Added separate inverter / isolator and electrical-control cabinet placeholders within the utilities zone.
+- Added a contrasting schematic conduit corridor to communicate a possible connection between the PV array and the electrical cabinets.
+- Preserved the existing panel count, utilities-zone envelope, water tanks, pump skid and all other farm / campus placements.
+
+**Scope and limitations:** the PV panels, mounting members, cabinets, isolator and conduit are visual placeholders only. No panel make, module rating, array capacity, mounting angle, foundation, wind load, shading study, inverter specification, battery storage, cable sizing, voltage drop, earthing, lightning protection, fire access, electrical protection or grid-interconnection design is established. The model does not assert that a battery is installed or that the array can meet site demand. A qualified designer must validate the ground conditions, solar resource, structural loads, electrical single-line design, protection and utility requirements.
