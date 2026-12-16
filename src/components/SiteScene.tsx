@@ -368,6 +368,14 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
       <mesh position={[side*1.12,2.02,depth/2+.22]} castShadow><boxGeometry args={[.1,1.28,.32]}/><meshStandardMaterial color="#536d5b" roughness={.78}/></mesh>
       <mesh position={[side*.82,2.64,depth/2+.22]}><boxGeometry args={[.1,.48,.12]}/><meshStandardMaterial color="#536d5b" roughness={.78}/></mesh>
     </group>)}
+    {/* Conceptual rainwater collection details along the exterior roof edge; no drainage capacity is implied. */}
+    <mesh position={[0,3.08,depth/2+.24]}><boxGeometry args={[width+.18,.12,.16]}/><meshStandardMaterial color="#596e63" metalness={.12} roughness={.7}/></mesh>
+    {[-1,1].map(side=><mesh key={'gutter-end-'+side} position={[side*(width/2+.02),3.08,depth/2+.24]}><boxGeometry args={[.08,.16,.2]}/><meshStandardMaterial color="#596e63" metalness={.12} roughness={.7}/></mesh>)}
+    <group position={[width/2-.28,1.62,depth/2+.25]}>
+      <mesh><cylinderGeometry args={[.045,.045,2.82,8]}/><meshStandardMaterial color="#657a6b" metalness={.18} roughness={.62}/></mesh>
+      {[-.82,0,.82].map(y=><mesh key={'downpipe-clip-'+y} position={[0,y,0]}><torusGeometry args={[.052,.012,6,12]}/><meshStandardMaterial color="#4d5f55" metalness={.25}/></mesh>)}
+      <mesh position={[0,-1.43,.04]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.07,.025,6,12,Math.PI/2]}/><meshStandardMaterial color="#657a6b" metalness={.18}/></mesh>
+    </group>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
       <mesh position={[0,.55,0]}><boxGeometry args={[1.15,.12,.62]}/><meshStandardMaterial color="#987c5d"/></mesh>
       {[-.48,.48].flatMap(dx=>[-.22,.22].map(dz=><mesh key={dx+'-'+dz} position={[dx,.28,dz]}><boxGeometry args={[.06,.55,.06]}/><meshStandardMaterial color="#5b655b"/></mesh>))}
