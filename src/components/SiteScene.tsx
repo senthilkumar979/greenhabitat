@@ -338,6 +338,14 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     <mesh position={[0,2.25,-depth/2+.02]}><boxGeometry args={[1.22,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
     <mesh position={[0,2.68,-depth/2+.08]}><boxGeometry args={[1.15,.55,.12]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
     <mesh position={[.36,1.1,-depth/2-.015]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
+    {/* Room identification is mounted above the courtyard-facing entrance only. */}
+    <group position={[0,2.62,-depth/2-.22]}>
+      <mesh><boxGeometry args={[1.18,.38,.07]}/><meshStandardMaterial color="#536d5b" roughness={.72}/></mesh>
+      <mesh position={[0,0,.041]}><boxGeometry args={[1.04,.26,.018]}/><meshStandardMaterial color="#e1d8c5" roughness={.82}/></mesh>
+      <Label>{'ROOM '+String(index+1).padStart(2,'0')}</Label>
+    </group>
+    {/* A slim threshold strip clarifies the transition from courtyard path into the room. */}
+    <mesh position={[0,.19,-depth/2-.24]}><boxGeometry args={[1.22,.08,.42]}/><meshStandardMaterial color="#9b8a6b" roughness={1}/></mesh>
     <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
     <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
