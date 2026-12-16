@@ -617,7 +617,27 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
       <group position={getSceneZoneCenter('utilities')}>
         <Pad x={0} z={0} w={utilities.width} d={utilities.depth} color="#b8c1b6" active={utilitiesActive}/>
         <Barn x={-4} z={-2} w={10} d={8} color="#aeb6a5"/>
-        {Array.from({length:4},(_,i)=><mesh key={i} position={[-6+i*4,1.1,5]} rotation={[-.22,0,0]}><boxGeometry args={[3.2,.12,3.6]}/><meshStandardMaterial color="#365a72" metalness={.4}/></mesh>)}
+        {/* Ground-mounted PV panel placeholders with visible rack members. */}
+        {Array.from({length:4},(_,i)=><group key={'pv-rack-'+i} position={[-6+i*4,0,5]}>
+          <mesh position={[0,1.1,0]} rotation={[-.22,0,0]} castShadow><boxGeometry args={[3.2,.12,3.6]}/><meshStandardMaterial color="#365a72" metalness={.4} roughness={.35}/></mesh>
+          {[-1,1].map(side=><mesh key={'pv-leg-'+side} position={[side*1.25,.48,side*.35]}><boxGeometry args={[.1,.96,.1]}/><meshStandardMaterial color="#697a79" metalness={.35}/></mesh>)}
+          {[-1,1].map(side=><mesh key={'pv-rail-'+side} position={[0,.88,side*1.38]} rotation={[-.22,0,0]}><boxGeometry args={[3.35,.09,.12]}/><meshStandardMaterial color="#778783" metalness={.35}/></mesh>)}
+        </group>)}
+        {/* Electrical cabinets and conduit are schematic; no equipment rating or battery is implied. */}
+        <group position={[-12,0,-3]}>
+          <mesh position={[0,.9,0]} castShadow><boxGeometry args={[1.35,1.8,.85]}/><meshStandardMaterial color="#d2d7cf" metalness={.18} roughness={.62}/></mesh>
+          <mesh position={[0,.92,.44]}><boxGeometry args={[.72,1.12,.035]}/><meshStandardMaterial color="#657d7b" metalness={.25}/></mesh>
+          <mesh position={[.42,1.48,.47]}><sphereGeometry args={[.055,8,6]}/><meshStandardMaterial color="#c6a85e" emissive="#8a6d2d" emissiveIntensity={.18}/></mesh>
+          <Label>PV INVERTER / ISOLATOR · CONCEPT</Label>
+        </group>
+        <group position={[-12,0,0]}>
+          <mesh position={[0,.78,0]} castShadow><boxGeometry args={[1.35,1.55,.85]}/><meshStandardMaterial color="#b9c3bc" metalness={.16} roughness={.65}/></mesh>
+          <mesh position={[0,.8,.44]}><boxGeometry args={[.72,.92,.035]}/><meshStandardMaterial color="#687e7a" metalness={.2}/></mesh>
+          <Label>ELECTRICAL CONTROL CABINET · CONCEPT</Label>
+        </group>
+        <PipeRun points={[[-6,.22,5],[-10,.22,5],[-10,.22,-3],[-12,.22,-3]]} color="#c18a48"/>
+        <PipeRun points={[[-12,.22,-3],[-12,.22,0]]} color="#c18a48"/>
+        <WaterValve position={[-10,.22,5]} label="PV DC ISOLATION · CONCEPT"/>
         <group position={[8,0,-3]}>
           {[0,1].map(i=><group key={i} position={[i*5,0,0]}>
             <mesh position={[0,1.7,0]} castShadow><cylinderGeometry args={[1.45,1.45,3.4,24]}/><meshStandardMaterial color="#d5e0dc" metalness={.25} roughness={.32}/></mesh>
