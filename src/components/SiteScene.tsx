@@ -1,13 +1,13 @@
-import {Html,OrbitControls,PerspectiveCamera} from '@react-three/drei'
-import type {ThreeEvent} from '@react-three/fiber'
-import {Canvas} from '@react-three/fiber'
-import {type ReactNode} from 'react'
+import { Html, OrbitControls, PerspectiveCamera } from '@react-three/drei'
+import type { ThreeEvent } from '@react-three/fiber'
+import { Canvas } from '@react-three/fiber'
+import { type ReactNode } from 'react'
 import * as THREE from 'three'
-import type {ZoneId} from '../data'
-import {SITE} from '../data'
-import {getSceneRectCenter,getSceneZoneCenter,getZoneRect} from '../domain/site/site.geometry'
-import {CIRCULATION_CANDIDATE} from '../domain/site/site.circulation'
-import {getOperationalBuffers,getOperationalSubzones} from '../domain/site/site.operations'
+import type { ZoneId } from '../data'
+import { SITE } from '../data'
+import { CIRCULATION_CANDIDATE } from '../domain/site/site.circulation'
+import { getSceneRectCenter, getSceneZoneCenter, getZoneRect } from '../domain/site/site.geometry'
+import { getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
 type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
@@ -71,7 +71,9 @@ function LivestockShelter({x,z,width,depth,kind}:{x:number;z:number;width:number
     <mesh position={[0,.86,depth/2-.5]}><boxGeometry args={[troughLength-.15,.05,.58]}/><meshStandardMaterial color="#b4c9bd" metalness={.25}/></mesh>
     <mesh position={[width*.32,.42,-depth*.22]}><boxGeometry args={[1.1,.55,.65]}/><meshStandardMaterial color="#7fa3a0"/></mesh>
     {kind==='goat' && [-1,1].map(side=><mesh key={'loft-'+side} position={[side*width*.25,1.0,-depth*.18]}><boxGeometry args={[width*.32,.18,depth*.34]}/><meshStandardMaterial color="#b6a27d"/></mesh>)}
-    <Label>{kind==='cattle'?'CATTLE SHED':'GOAT SHED'} · OPEN-SIDED CONCEPT</Label>
+    <Label>
+      {kind==='cattle' ? 'CATTLE SHED' : 'GOAT SHED'}
+    </Label>
   </group>
 }
 function LivestockPens() {
@@ -311,7 +313,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
       <group position={getSceneZoneCenter('cultivation')}>
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
         <CropBeds/>
-        <Greenhouse position={[13,.18,-4.8}/><AssetTarget id="greenhouse" position={[13,2,-4.8]} size={[10,4.5,6]} onSelect={onAssetSelect} active={selectedAsset==='greenhouse'}/>
+        <Greenhouse position={[13,.18,-4.8]} /><AssetTarget id="greenhouse" position={[13,2,-4.8]} size={[10,4.5,6]} onSelect={onAssetSelect} active={selectedAsset==='greenhouse'}/>
         {Array.from({length:6},(_,i)=><Tree key={i} position={[-19+(i%6)*7.5,.2,9.2]} scale={.42}/>)}
         <OperationalTiles zoneId="cultivation"/>
         <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
