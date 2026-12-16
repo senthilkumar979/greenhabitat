@@ -612,7 +612,9 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Added a conceptual service walkway between the poultry-house / paddock areas, with repeated paving slabs.
 - Added low-detail light-pole fixtures around the campus perimeter and poultry service area to make circulation legible in the 3D view.
 - These objects are visual placeholders only. They do not specify poultry stocking density, perch/nest ratios, equipment selection, lighting levels, electrical circuits, path gradients, accessibility, fire access or animal-welfare compliance.
-- Lighting output, lux levels, glare, energy use, pole foundations, cable routing and electrical protection are not modelled. Site-specific design and validation are required.\n\n## Batch 29 — aquaculture pond environment
+- Lighting output, lux levels, glare, energy use, pole foundations, cable routing and electrical protection are not modelled. Site-specific design and validation are required.
+
+## Batch 29 — aquaculture pond environment
 
 - Reworked the pond into a stepped conceptual earth-bank, inspection-margin and recessed-water composition to make the water edge legible in 3D.
 - Added a small fish-feeding platform and a separate service-access landing on the south side of the pond.
