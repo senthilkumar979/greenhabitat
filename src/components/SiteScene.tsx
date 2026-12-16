@@ -9,9 +9,13 @@ import {getSceneRectCenter,getSceneZoneCenter,getZoneRect} from '../domain/site/
 import {CIRCULATION_CANDIDATE} from '../domain/site/site.circulation'
 import {getOperationalBuffers,getOperationalSubzones} from '../domain/site/site.operations'
 
-type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk'}
+export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
+type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
 type SceneRect={x:number;y:number;width:number;depth:number}
 
+function AssetTarget({id,position,size,onSelect,active=false}:{id:SiteAssetId;position:[number,number,number];size:[number,number,number];onSelect:(id:SiteAssetId)=>void;active?:boolean}) {
+  return <mesh position={position} onClick={e=>{e.stopPropagation();onSelect(id)}}><boxGeometry args={size}/><meshBasicMaterial color={active?'#f0c75e':'#ffffff'} transparent opacity={active?.22:0.001} depthWrite={false}/></mesh>
+}
 function Label({children,active=false}:{children:string;active?:boolean}) {
   return <Html center distanceFactor={34} style={{pointerEvents:'none',whiteSpace:'nowrap'}}>
     <div className={'scene-label '+(active?'scene-label-active':'')}>{children}</div>
@@ -246,7 +250,7 @@ function Poultry({active}:{active:boolean}) {
     <Label active={active}>50 HENS · ROTATIONAL GRAZING</Label>
   </group>
 }
-function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) {
+function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;onSelect:(id:ZoneId)=>void;onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}) {
   const campusActive=selected==='campus'
   const pondActive=selected==='pond'
   const poultryActive=selected==='poultry'
@@ -276,8 +280,8 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
       <edgesGeometry args={[new THREE.BoxGeometry(SITE.sideM,.1,SITE.sideM)]}/><lineBasicMaterial color="#e4e6d3"/>
     </lineSegments>
 
-    <SceneZone id="campus" active={campusActive} onSelect={onSelect}><Campus active={campusActive}/></SceneZone>
-    <SceneZone id="pond" active={pondActive} onSelect={onSelect}><Pond active={pondActive}/></SceneZone>
+    <SceneZone id="campus" active={campusActive} onSelect={onSelect}><Campus active={campusActive}/><AssetTarget id="campus" position={[0,2,0]} size={[37,4,37]} onSelect={onAssetSelect} active={selectedAsset==='campus'}/></SceneZone>
+    <SceneZone id="pond" active={pondActive} onSelect={onSelect}><Pond active={pondActive}/><AssetTarget id="pond-aerator" position={[getZoneRect('pond').width/2-2,1,0]} size={[3,2,3]} onSelect={onAssetSelect} active={selectedAsset==='pond-aerator'}/></SceneZone>
     <SceneZone id="poultry" active={poultryActive} onSelect={onSelect}><Poultry active={poultryActive}/></SceneZone>
 
     <SceneZone id="villa" active={villaActive} onSelect={onSelect}>
@@ -292,8 +296,8 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
     <SceneZone id="livestock" active={livestockActive} onSelect={onSelect}>
       <group position={getSceneZoneCenter('livestock')}>
         <Pad x={0} z={0} w={livestock.width} d={livestock.depth} color="#b5bd9d" active={livestockActive}/>
-        <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/>
-        <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/>
+        <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/><AssetTarget id="cattle-shelter" position={[-13,2,-3]} size={[13,4,10]} onSelect={onAssetSelect} active={selectedAsset==='cattle-shelter'}/>
+        <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/><AssetTarget id="goat-shelter" position={[3,2,-3]} size={[9,4,8]} onSelect={onAssetSelect} active={selectedAsset==='goat-shelter'}/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
         <LivestockPens/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
@@ -307,7 +311,7 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
       <group position={getSceneZoneCenter('cultivation')}>
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
         <CropBeds/>
-        <Greenhouse position={[13,.18,-4.8]}/>
+        <Greenhouse position={[13,.18,-4.8}/><AssetTarget id="greenhouse" position={[13,2,-4.8]} size={[10,4.5,6]} onSelect={onAssetSelect} active={selectedAsset==='greenhouse'}/>
         {Array.from({length:6},(_,i)=><Tree key={i} position={[-19+(i%6)*7.5,.2,9.2]} scale={.42}/>)}
         <OperationalTiles zoneId="cultivation"/>
         <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
@@ -326,7 +330,7 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
             <mesh position={[0,3.5,0]}><sphereGeometry args={[.12,8,6]}/><meshStandardMaterial color="#547e7d"/></mesh>
           </group>)}
         </group>
-        <Label active={utilitiesActive}>WATER · SOLAR · STORAGE</Label>
+        <AssetTarget id="water-storage" position={[10.5,2,-3]} size={[11,4,5]} onSelect={onAssetSelect} active={selectedAsset==='water-storage'}/><Label active={utilitiesActive}>WATER · SOLAR · STORAGE</Label>
       </group>
     </SceneZone>
 
@@ -341,7 +345,7 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
   </>
 }
 
-export default function SiteScene({selected,onSelect,view}:Props) {
+export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset}:Props) {
   const camera=view==='top'?[0,145,.01]:view==='walk'?[18,5.5,-48]:[88,83,-104]
   const target:[number,number,number]=view==='walk'?[0,1.5,0]:[0,0,0]
   return <div className="scene-wrap">
@@ -352,7 +356,7 @@ export default function SiteScene({selected,onSelect,view}:Props) {
       <ambientLight intensity={1.15}/>
       <hemisphereLight args={['#eff8ee','#7b8d68',1.1]}/>
       <directionalLight position={[45,85,-25]} intensity={2} castShadow shadow-mapSize={[2048,2048]}/>
-      <Site selected={selected} onSelect={onSelect}/>
+      <Site selected={selected} onSelect={onSelect} onAssetSelect={onAssetSelect} selectedAsset={selectedAsset}/>
       <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>
     </Canvas>
     <div className="scene-compass"><span>N</span><div className="compass-arrow"/></div>
