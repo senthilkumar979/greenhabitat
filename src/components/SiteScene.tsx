@@ -159,7 +159,7 @@ function FarmAnimal({position,kind='cow',rotation=0}:{position:[number,number,nu
       </group>))}
       {/* Ears and eyes on both sides of the head */}
       {[-1,1].map(side=><group key={'head-detail-'+side}>
-        <mesh position={[side*(isGoat?.38:.43),1.02,.52]} rotation={[0,0,side*(isGoat?.22:.55)]} scale={isGoat?[1.5,.42,.55]:[1,.55,.65]}>
+        <mesh position={[side*(isGoat ? .38 : .43),1.02,.52]} rotation={[0,0,side*(isGoat ? .22 : .55)]} scale={isGoat?[1.5,.42,.55]:[1,.55,.65]}>
           <sphereGeometry args={[.22,10,8]}/><meshStandardMaterial color={isGoat?'#b99f7b':'#eee5d7'}/>
         </mesh>
         <mesh position={[side*.17,.9,.91]}><sphereGeometry args={[.055,8,6]}/><meshStandardMaterial color="#f5eee0"/></mesh>
