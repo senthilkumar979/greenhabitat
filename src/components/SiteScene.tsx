@@ -8,6 +8,7 @@ import { SITE } from '../data'
 import { CIRCULATION_CANDIDATE } from '../domain/site/site.circulation'
 import { getSceneRectCenter, getSceneZoneCenter, getZoneRect } from '../domain/site/site.geometry'
 import { getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
+import { CropHandlingShed, LivestockStoreBuildings, PondEquipmentShelter, PoultryServiceAnnex, UtilitiesWorkshopFacade } from './FarmArchitecture'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
 type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
@@ -155,19 +156,7 @@ function LivestockServiceYard() {
     <mesh position={[3,.105,2.2]} receiveShadow><boxGeometry args={[13,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
     {[-19,-16,-13,-10,-7].map(x=><mesh key={'cattle-service-joint-'+x} position={[x,.195,2.2]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
     {[-2,1,4,7,10].map(x=><mesh key={'goat-service-joint-'+x} position={[x,.195,2.2]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
-    {/* Feed-store / tool-store visual props are kept as loose, non-structural objects. */}
-    <group position={[-22,.0,-8]}>
-      <mesh position={[0,.7,0]} castShadow><boxGeometry args={[2.8,1.4,2.0]}/><meshStandardMaterial color="#a68b62" roughness={1}/></mesh>
-      <mesh position={[0,1.45,0]}><boxGeometry args={[3.0,.12,2.2]}/><meshStandardMaterial color="#52695b"/></mesh>
-      <mesh position={[0,.45,1.06]}><boxGeometry args={[.85,.82,.06]}/><meshStandardMaterial color="#6e5942"/></mesh>
-      <Label>FEED / TOOL STORE · PLACEHOLDER</Label>
-    </group>
-    <group position={[11,.0,-8]}>
-      <mesh position={[0,.65,0]} castShadow><boxGeometry args={[2.2,1.3,1.8]}/><meshStandardMaterial color="#b7ad99" roughness={1}/></mesh>
-      <mesh position={[0,1.32,0]}><boxGeometry args={[2.4,.12,2.0]}/><meshStandardMaterial color="#657a6b"/></mesh>
-      <mesh position={[0,.42,.96]}><boxGeometry args={[.7,.76,.06]}/><meshStandardMaterial color="#6e5942"/></mesh>
-      <Label>UTILITY STORE · PLACEHOLDER</Label>
-    </group>
+    {/* Store placeholders upgraded to enclosed farm outbuildings in Phase 2. */}
     {/* Water point and wash-down hose reel are representational, not plumbing design. */}
     <group position={[-5,.0,5.4]}>
       <mesh position={[0,.62,0]}><cylinderGeometry args={[.16,.2,1.2,10]}/><meshStandardMaterial color="#779a9b" metalness={.2}/></mesh>
@@ -683,6 +672,7 @@ function Pond({active}:{active:boolean}) {
     {[0,1,2,3].map(i=><mesh key={i} position={[zone.width/2-5,.82,0]} rotation={[0,i*Math.PI/2,0]}><boxGeometry args={[1.1,.08,.14]}/><meshStandardMaterial color="#718d7c"/></mesh>)}
     <mesh position={[zone.width/2-5,.5,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[1.25,1.5,32]}/><meshStandardMaterial color="#b6d2c7" transparent opacity={.45}/></mesh>
     {fishPositions.map(([x,z],i)=><mesh key={i} position={[x,.5,z]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[.62,20]}/><meshStandardMaterial color="#4e8265"/></mesh>)}
+    <PondEquipmentShelter/>
     <Label active={active}>800 m² POND · 400 FISH TARGET · CONCEPT</Label>
   </group>
 }
@@ -776,6 +766,7 @@ function Poultry({active}:{active:boolean}) {
       <mesh position={[0,.22,5.22]}><boxGeometry args={[2.8,.12,.55]}/><meshStandardMaterial color="#8f8c7c" roughness={1}/></mesh>
       <Label active={active}>HEN HOUSE · VENT / ENTRY DETAIL CONCEPT</Label>
     </group>
+    <PoultryServiceAnnex/>
     <group position={[5,.16,0]}>
       <mesh><boxGeometry args={[1.6,.12,17]}/><meshStandardMaterial color="#b5a68a" roughness={1}/></mesh>
       {Array.from({length:9},(_,i)=><mesh key={i} position={[0,.08,-7.2+i*1.8]}><boxGeometry args={[1.15,.035,1.35]}/><meshStandardMaterial color="#d0c3a9" roughness={.95}/></mesh>)}
@@ -864,7 +855,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/><AssetTarget id="cattle-shelter" position={[-13,2,-3]} size={[13,4,10]} onSelect={onAssetSelect} active={selectedAsset==='cattle-shelter'}/>
         <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/><AssetTarget id="goat-shelter" position={[3,2,-3]} size={[9,4,8]} onSelect={onAssetSelect} active={selectedAsset==='goat-shelter'}/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
-        <LivestockPens/><LivestockServiceYard/>
+        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
         {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
@@ -877,6 +868,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
         <CropBeds/>
         <Greenhouse position={[13,.18,-4.8]} /><AssetTarget id="greenhouse" position={[13,2,-4.8]} size={[10,4.5,6]} onSelect={onAssetSelect} active={selectedAsset==='greenhouse'}/>
+        <CropHandlingShed/>
         {Array.from({length:6},(_,i)=><Tree key={i} position={[-19+(i%6)*7.5,.2,9.2]} scale={.42}/>)}
         <OperationalTiles zoneId="cultivation"/>
         <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
@@ -887,6 +879,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
       <group position={getSceneZoneCenter('utilities')}>
         <Pad x={0} z={0} w={utilities.width} d={utilities.depth} color="#b8c1b6" active={utilitiesActive}/>
         <Barn x={-4} z={-2} w={10} d={8} color="#aeb6a5"/>
+        <UtilitiesWorkshopFacade/>
         {/* Ground-mounted PV panel placeholders with visible rack members. */}
         {Array.from({length:4},(_,i)=><group key={'pv-rack-'+i} position={[-6+i*4,0,5]}>
           <mesh position={[0,1.1,0]} rotation={[-.22,0,0]} castShadow><boxGeometry args={[3.2,.12,3.6]}/><meshStandardMaterial color="#365a72" metalness={.4} roughness={.35}/></mesh>
