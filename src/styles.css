@@ -33,3 +33,38 @@
 .plan2d-neutral strong{color:#435c43}
 .plan2d-audit-foot{font-size:9px;line-height:1.5;color:#6b7568;padding:0 2px}
 @media(max-width:900px){.plan2d-audit-grid{grid-template-columns:repeat(2,1fr)}.plan2d-audit-head{align-items:flex-start;flex-direction:column}}
+
+
+/* Batch 21: local farm operations ledger */
+.operations-ledger{margin-top:16px;background:#fafbf7;border:1px solid #dfe5da;border-radius:10px;padding:16px;min-width:0}
+.operations-ledger-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.operations-ledger-head h2{font:700 18px Manrope,sans-serif;letter-spacing:-.5px;color:#2d4434;margin:5px 0}
+.operations-ledger-head p{font-size:10px;line-height:1.5;color:#7a877a;margin:0}
+.operations-ledger-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.operations-ledger-stats div{background:#fff;border:1px solid #e1e6dd;border-radius:7px;padding:9px;display:flex;flex-direction:column;gap:2px}
+.operations-ledger-stats strong{font:700 17px Manrope,sans-serif;color:#314936}
+.operations-ledger-stats span{font-size:8px;color:#879285}
+.operations-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.operations-form label{display:flex;flex-direction:column;gap:4px;font-size:9px;font-weight:600;color:#627363;min-width:0}
+.operations-form input,.operations-form select,.operations-form textarea{width:100%;min-width:0;border:1px solid #dce3d8;background:#fff;border-radius:6px;padding:8px;font:10px 'DM Sans',sans-serif;color:#344b39}
+.operations-form input:focus,.operations-form select:focus,.operations-form textarea:focus{outline:2px solid #a9c5a0;outline-offset:1px}
+.operations-notes{grid-column:span 2}
+.operations-form textarea{resize:vertical}
+.operations-submit{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.operations-submit>span,.operations-alert{font-size:9px;color:#9a5c35;line-height:1.45}
+.operations-alert{background:#fff6e9;border:1px solid #ead8b8;border-radius:6px;padding:8px 10px}
+.operations-list-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px;color:#536653;font-size:10px}
+.operations-list-head span{font-size:8px;color:#929c90}
+.operations-empty{font-size:10px;color:#899587;padding:9px 0}
+.operations-list{display:flex;flex-direction:column;gap:5px}
+.operations-record{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #e4e9e1;border-radius:7px;padding:9px}
+.operations-record-main{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.operations-record-main strong{font-size:10px;color:#425744}
+.operations-record-main span{font-size:8px;color:#899587}
+.operations-record-main p{font-size:9px;color:#68776a;margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.operations-record-value{font-size:9px;font-weight:700;color:#5a7059;white-space:nowrap;padding-top:1px}
+.operations-remove{border:0;background:transparent;color:#9b7770;font-size:17px;line-height:1;padding:0 3px}
+.operations-remove:hover{color:#8e4035}
+.operations-ledger-foot{border-top:1px solid #e6ebe3;margin-top:12px;padding-top:9px;font-size:8px;line-height:1.5;color:#899487}
+@media(max-width:900px){.operations-form{grid-template-columns:repeat(2,minmax(0,1fr))}.operations-notes{grid-column:span 2}}
+@media(max-width:560px){.operations-ledger{padding:11px}.operations-ledger-head{flex-direction:column}.operations-form{grid-template-columns:1fr}.operations-notes{grid-column:auto}.operations-ledger-stats strong{font-size:15px}}

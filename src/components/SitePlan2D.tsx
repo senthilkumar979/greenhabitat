@@ -8,6 +8,7 @@ import { calculateDripIrrigation } from '../domain/farm/drip-irrigation'
 import { auditFertigation, auditWaterQuality, auditWastewater, WATER_TREATMENT_PATHS, WATER_SERVICE_CLASSES, WASTEWATER_STREAMS } from '../domain/farm/water-systems'
 import { auditOperationalLayout, getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 import { calculateEnergyBalance } from '../domain/farm/energy'
+import { calculateHourlyEnergyDispatch } from '../domain/farm/hourly-energy'
 import { auditWasteStreams, auditCompostBatch, auditBiogas, auditNutrientReuse, auditDisposalRecord, WASTE_STREAMS } from '../domain/farm/waste-management'
 
 const SIDE = SITE_GEOMETRY.sideM
@@ -25,6 +26,7 @@ const waterQualityAudit = auditWaterQuality()
 const fertigationAudit = auditFertigation()
 const wastewaterAudit = auditWastewater()
 const energyAudit = calculateEnergyBalance()
+const hourlyEnergyAudit = calculateHourlyEnergyDispatch()
 const wasteStreamAudit = auditWasteStreams()
 const compostBatchAudit = auditCompostBatch()
 const biogasAudit = auditBiogas()
@@ -341,6 +343,19 @@ export default function SitePlan2D() {
           : null}
         Load groups: campus / ODC, residence, irrigation pumps, aquaculture aeration, livestock, poultry, utilities and cold storage. PV sizing inputs include DC capacity, design-day specific yield, performance ratio, inverter AC rating and direct-use share. Battery inputs include usable energy, reserve, discharge power/window and round-trip efficiency. Grid import capacity and energy tariffs are separately recorded.
         This is a daily energy-envelope calculation, not hourly dispatch. It does not model interval load profiles, seasonal shading, roof structural capacity, land take, inverter clipping, phase balance, grid export permission, demand charges, outages, battery degradation, generator/biogas integration or protection studies. The gross peak check does not credit PV or battery peak contribution. Confirm sanctioned load, utility interconnection, applicable export settlement, electrical protection, fire safety and vendor warranties before design or procurement.
+      </div>
+      <div className="plan2d-warning plan2d-neutral">
+        <strong>Batch 20 · 24-hour energy dispatch simulation.</strong>
+        <b>{hourlyEnergyAudit.status === 'incomplete' ? 'NOT CALCULABLE — HOURLY PROFILES REQUIRED' : hourlyEnergyAudit.status === 'invalid' ? 'INVALID INPUTS' : hourlyEnergyAudit.issues.length ? 'DISPATCH CONSTRAINTS NEED ATTENTION' : 'HOURLY DISPATCH SCREENING COMPLETE'}.</b>
+        {hourlyEnergyAudit.status === 'incomplete'
+          ? ` ${hourlyEnergyAudit.missing.length} of 13 hourly profile, battery and grid input groups are incomplete. No hourly dispatch, peak or cost result is published.`
+          : hourlyEnergyAudit.status === 'invalid'
+            ? ` ${hourlyEnergyAudit.issues.join(' ')}`
+            : ` Daily load: ${hourlyEnergyAudit.totals.loadKwh.toFixed(1)} kWh. PV generation: ${hourlyEnergyAudit.totals.pvGenerationKwh.toFixed(1)} kWh. Direct PV use: ${hourlyEnergyAudit.totals.directPvToLoadKwh.toFixed(1)} kWh. Battery charge input: ${hourlyEnergyAudit.totals.batteryChargeInputKwh.toFixed(1)} kWh. Battery delivery: ${hourlyEnergyAudit.totals.batteryDeliveryKwh.toFixed(1)} kWh. Grid import / export: ${hourlyEnergyAudit.totals.gridImportKwh.toFixed(1)} / ${hourlyEnergyAudit.totals.gridExportKwh.toFixed(1)} kWh. Curtailed PV: ${hourlyEnergyAudit.totals.curtailedPvKwh.toFixed(1)} kWh. Unserved load: ${hourlyEnergyAudit.totals.unservedLoadKwh.toFixed(1)} kWh. Peak grid import: ${hourlyEnergyAudit.totals.peakGridImportKw.toFixed(1)} kW. Net energy cost: ${hourlyEnergyAudit.totals.netEnergyCost.toFixed(2)} currency/day.`}
+        {hourlyEnergyAudit.status === 'calculated' && hourlyEnergyAudit.issues.length > 0
+          ? ` Constraints: ${hourlyEnergyAudit.issues.join(' ')}`
+          : null}
+        Dispatch priority is direct PV to load, PV surplus to battery, battery to residual load, then grid import; remaining PV is exported within the entered limit and otherwise curtailed. The 24 intervals are fixed one-hour periods. This is a deterministic screening model, not an inverter controller, forecast, outage-resilience certification or electrical design. It does not model sub-hour peaks, network losses, AC/DC coupling, reactive power, battery degradation, thermal derating, generator / biogas dispatch, demand charges or utility settlement rules.
       </div>
       <div className="plan2d-audit-foot">
         The candidate reduces the original 9,300 m² zone allocation to approximately 6,861.4 m².
