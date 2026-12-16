@@ -21,13 +21,16 @@ export function auditCropPlan() {
   const cultivation = getZoneRect('cultivation')
   const subzones = getOperationalSubzones('cultivation')
   const cropSubzones = subzones.filter(item => item.kind === 'crop')
+  const areaFor = (id: CropPlotId) => {
+    const plot = cropSubzones.find(item => item.id === id)
+    return plot ? plot.width * plot.depth : 0
+  }
   const plots: CropPlot[] = [
     {
       id: 'fodder-plot',
       name: 'Fodder field',
       cropSystem: 'Fodder maize · seasonal field crop',
-      areaM2: cropSubzones.find(item => item.id === 'fodder-plot')?.width! *
-        cropSubzones.find(item => item.id === 'fodder-plot')?.depth!,
+      areaM2: areaFor('fodder-plot'),
       status: 'Planned',
       planningNote: 'Two harvests per year is a screening scenario, not a local yield guarantee.',
     },
@@ -35,8 +38,7 @@ export function auditCropPlan() {
       id: 'vegetable-plot',
       name: 'Vegetable beds',
       cropSystem: 'Mixed seasonal vegetables',
-      areaM2: cropSubzones.find(item => item.id === 'vegetable-plot')?.width! *
-        cropSubzones.find(item => item.id === 'vegetable-plot')?.depth!,
+      areaM2: areaFor('vegetable-plot'),
       status: 'Planned',
       planningNote: 'Choose crop families and sowing dates from soil, water and local market conditions.',
     },
@@ -44,8 +46,7 @@ export function auditCropPlan() {
       id: 'tree-crop-strip',
       name: 'Tree-crop strip',
       cropSystem: 'Perennial fruit / agroforestry',
-      areaM2: cropSubzones.find(item => item.id === 'tree-crop-strip')?.width! *
-        cropSubzones.find(item => item.id === 'tree-crop-strip')?.depth!,
+      areaM2: areaFor('tree-crop-strip'),
       status: 'Planned',
       planningNote: 'Species, spacing, establishment water and mature canopy size remain to be selected.',
     },
