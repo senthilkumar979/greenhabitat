@@ -718,3 +718,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - No new vehicle roads, crossings, ramps, steps, kerbs, gradients or drainage routes were introduced.
 
 **Scope and limitations:** these are conceptual visual alignments only, not a pedestrian-accessibility, occupational-safety, fire-access or vehicle-access design. Widths and finishes are illustrative; gradients, crossfalls, levels, turning areas, surface build-ups, slip resistance, lighting, drainage, clean / dirty separation, utility conflicts and safe separation from animals require site survey and competent design. The path network does not establish statutory access compliance or construction readiness.
+
+
+## Batch 40 — campus pedestrian circulation
+
+- Added a continuous conceptual pedestrian loop outside the radial campus room fronts.
+- Added 16 short radial path links aligned with the existing module entrance faces.
+- Kept the central courtyard, room-module positions, 28 desk placeholders, entry canopy, campus zone envelope and all building geometry unchanged.
+- Connected the repeated module approaches to one legible circulation loop; the existing main campus entry remains the visual arrival point.
+
+**Scope and limitations:** this is a conceptual landscape / circulation visual only. It does not establish accessible route widths, turning spaces, gradients, crossfalls, handrails, step-free thresholds, door clearances, emergency egress, fire strategy, lighting levels, slip resistance, drainage or statutory compliance. The ring and link dimensions are illustrative and require architectural, accessibility, fire-safety and site-level review before implementation.

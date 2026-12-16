@@ -382,6 +382,27 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     <Label>{moduleName}</Label>
   </group>
 }
+function CampusCirculation() {
+  // A continuous pedestrian loop outside the radial room fronts, with short links to each module.
+  return <group>
+    <mesh position={[0,.37,0]} rotation={[-Math.PI/2,0,0]}>
+      <ringGeometry args={[16.0,17.1,96]}/>
+      <meshStandardMaterial color="#c2b69a" roughness={1}/>
+    </mesh>
+    {Array.from({length:16},(_,i)=>{
+      const angle=i*Math.PI*2/16
+      const x=Math.sin(angle)*16.0
+      const z=Math.cos(angle)*16.0
+      return <group key={'campus-walk-link-'+i} position={[x,.38,z]} rotation={[0,angle,0]}>
+        <mesh receiveShadow><boxGeometry args={[1.25,.12,1.35]}/><meshStandardMaterial color="#c2b69a" roughness={1}/></mesh>
+        <mesh position={[-.57,.068,0]}><boxGeometry args={[.045,.025,1.28]}/><meshStandardMaterial color="#887f6b" roughness={1}/></mesh>
+        <mesh position={[.57,.068,0]}><boxGeometry args={[.045,.025,1.28]}/><meshStandardMaterial color="#887f6b" roughness={1}/></mesh>
+      </group>
+    })}
+    <Label>CAMPUS PEDESTRIAN LOOP · CONCEPT</Label>
+  </group>
+}
+
 function Campus({active}:{active:boolean}) {
   const zone=getZoneRect('campus')
   return <group position={getSceneZoneCenter('campus')}>
@@ -389,6 +410,7 @@ function Campus({active}:{active:boolean}) {
     <mesh position={[0,.18,0]}><cylinderGeometry args={[18.5,18.5,.32,80]}/><meshStandardMaterial color="#b8ad96"/></mesh>
     <mesh position={[0,.37,0]} rotation={[Math.PI/2,0,0]}><ringGeometry args={[9.2,10.2,80]}/><meshStandardMaterial color="#d6cdb9"/></mesh>
     <mesh position={[0,.14,0]}><cylinderGeometry args={[8.8,8.8,.2,64]}/><meshStandardMaterial color="#7f9b72"/></mesh>
+    <CampusCirculation/>
     <mesh position={[0,.26,0]}><cylinderGeometry args={[3.8,3.8,.12,48]}/><meshStandardMaterial color="#6e9a9c"/></mesh>
     {Array.from({length:16},(_,i)=><CampusModule key={i} index={i} angle={i*Math.PI*2/16}/>)}
     {Array.from({length:8},(_,i)=>{
