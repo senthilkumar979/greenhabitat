@@ -551,3 +551,19 @@ Batch 23 starts the visual farm-model work in the existing Three.js / React Thre
 These are visual placeholders at conceptual scale, not fabrication-ready BIM assets. Animal dimensions, shelter dimensions, paddock capacity, fence design, tank capacity, building structure, materials and clearances are not engineering or animal-welfare approvals. The current model does not yet include detailed interior layouts, doors that open, walkable paths, individual asset selection, live animal movement or operational simulation. The site boundary, access, drainage, statutory setbacks and all construction conditions still require surveyed/site-specific validation.
 
 **Batch 23 status:** initial detailed visual pass implemented in the 3D scene. The next 3D iteration should add more accurate campus, greenhouse, poultry-house, cattle-shed, goat-shed and pond-edge assets, followed by interaction at the individual building/asset level.
+
+
+## Batch 24 — productive landscape and farm-edge assets
+
+Batch 24 extends the conceptual 3D scene with productive-landscape elements while retaining the shared site geometry and selectable zone model.
+
+### 3D additions
+- A framed, translucent greenhouse massing with pitched glazing, internal growing beds and a visible access door in the cultivation zone.
+- Defined crop beds with illustrative plant rows, plus a small orchard line.
+- Visible poultry paddock fence lines and corner posts to communicate rotational areas more clearly.
+- A pond-edge bank, water surface and a conceptual surface aerator assembly.
+
+### Scope and limitations
+All new objects are visual placeholders positioned inside their current zone envelopes. The greenhouse is not a climate-control or structural design; crop types, spacing, irrigation, yields and orchard species are not specified. Poultry fencing is illustrative and does not establish predator exclusion, biosecurity, stocking density or animal-welfare compliance. Pond-bank geometry, aeration equipment, water depth, liner, slopes, freeboard, drainage and fish-carrying capacity require site-specific civil and aquaculture design.
+
+**Batch 24 status:** productive-landscape and farm-edge visual details added to the 3D concept. No construction dimensions, crop production, water capacity or compliance claims are made.
