@@ -333,11 +333,20 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
     {[-1,1].map(side=><mesh key={'inner-wall-'+side} position={[side*1.22,1.65,-depth/2+.08]}><boxGeometry args={[.96,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
     {/* Room doors face the shared internal courtyard; the outward-facing wall remains closed. */}
-    <mesh position={[0,1.08,-depth/2+.08]}><boxGeometry args={[1.0,2.12,.13]}/><meshStandardMaterial color="#78664f" roughness={.78}/></mesh>
-    {[-.56,.56].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,-depth/2+.02]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
-    <mesh position={[0,2.25,-depth/2+.02]}><boxGeometry args={[1.22,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
-    <mesh position={[0,2.68,-depth/2+.08]}><boxGeometry args={[1.15,.55,.12]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
-    <mesh position={[.36,1.1,-depth/2-.015]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
+    {/* Inward-facing door assembly: the leaf is shown partly open into the room, never toward the exterior. */}
+    <group position={[0,0,-depth/2+.02]}>
+      {[-.55,.55].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,0]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+      <mesh position={[0,2.25,0]}><boxGeometry args={[1.2,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
+      <group position={[-.5,1.08,0]} rotation={[0,-.32,0]}>
+        <mesh position={[.46,0,.045]} castShadow><boxGeometry args={[.9,2.0,.085]}/><meshStandardMaterial color="#806b50" roughness={.76}/></mesh>
+        <mesh position={[.46,0,.092]}><boxGeometry args={[.72,1.78,.018]}/><meshStandardMaterial color="#927b5e" roughness={.82}/></mesh>
+        <mesh position={[.82,0,.11]}><boxGeometry args={[.045,.16,.055]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
+        <mesh position={[.08,.72,.045]}><boxGeometry args={[.045,.16,.12]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
+        <mesh position={[.08,-.72,.045]}><boxGeometry args={[.045,.16,.12]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
+      </group>
+      <mesh position={[0,2.68,.06]}><boxGeometry args={[1.15,.55,.12]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
+      <mesh position={[.36,1.1,-.055]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
+    </group>
     {/* Room identification is mounted above the courtyard-facing entrance only. */}
     <group position={[0,2.62,-depth/2-.22]}>
       <mesh><boxGeometry args={[1.18,.38,.07]}/><meshStandardMaterial color="#536d5b" roughness={.72}/></mesh>
