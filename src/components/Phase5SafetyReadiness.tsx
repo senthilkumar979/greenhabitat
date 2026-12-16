@@ -72,7 +72,7 @@ export function EmergencySafety() {
   return <group>
     <FirePoint position={[livestock[0] - 22, 0, livestock[2] - 7]} label="FIRE POINT · LIVESTOCK"/>
     <FirePoint position={[poultry[0] + 21, 0, poultry[2] + 7]} label="FIRE POINT · POULTRY"/>
-    <FirePoint position={[utilities[0] - 14, 0, utilities[2] + 7]} label="FIRE POINT · UTILITIES"/>
+    <FirePoint position={[utilities[0] - 14, 0, utilities[2] - 7]} label="FIRE POINT · UTILITIES"/>
     <FirePoint position={[cultivation[0] + 22, 0, cultivation[2] + 9]} label="FIRE POINT · CULTIVATION"/>
     <group position={[-14, .08, -43]}>
       <mesh receiveShadow><boxGeometry args={[7, .16, 5]}/><meshStandardMaterial color="#b7b69a" roughness={.95}/></mesh>
