@@ -632,3 +632,11 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Adjusted the scene's ambient, hemisphere and directional-light balance to give the existing materials more readable depth and shadow contrast.
 - The perimeter landscape is a visual placeholder only. It is not a planting plan, ecological buffer, statutory setback interpretation, firebreak, security boundary or drainage solution. The provisional perimeter band and entrance location require survey, access, utility, safety and local planning review before any planting or construction.
 - No new terrain elevations, grading, soil conditions, plant species, irrigation demand or maintenance assumptions are asserted.
+
+## Batch 31 — farm-animal model detail pass
+
+- Reworked the illustrative cow, goat and hen primitives with clearer silhouettes and species cues: facial features, ears, horns, markings, wings, tail feathers, comb, wattle, legs and hoof / foot details.
+- Retained the existing animal placements, scenario counts, zone bounds and selection behaviour; no animal instances were moved or added.
+- Kept geometry procedural and lightweight so the scene does not require external model assets.
+
+**Scope and limitations:** these are stylised visual representations, not anatomically accurate, veterinary, breed-specific or welfare-assessed models. Geometry does not establish animal dimensions, age, sex, health, behaviour, stocking density or suitability of shelter / paddock capacity. No operational simulation or animal-health data is represented.
