@@ -115,12 +115,46 @@ function Pond({active}:{active:boolean}) {
   const fishPositions=[[-10,-4],[0,-4],[10,-4],[-10,4],[0,4],[10,4]]
   return <group position={getSceneZoneCenter('pond')}>
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#9b8a69" active={active}/>
-    <mesh position={[0,.32,0]}><boxGeometry args={[zone.width-1.2,.12,zone.depth-1.2]}/><meshStandardMaterial color="#286f88" roughness={.25}/></mesh>
-    <mesh position={[0,.4,0]}><boxGeometry args={[zone.width-1.8,.025,zone.depth-1.8]}/><meshStandardMaterial color="#65b1b2" transparent opacity={.4}/></mesh>
+    <mesh position={[0,.22,0]}><boxGeometry args={[zone.width-1,.28,zone.depth-1]}/><meshStandardMaterial color="#b49b70" roughness={.95}/></mesh>
+    <mesh position={[0,.39,0]}><boxGeometry args={[zone.width-1.8,.12,zone.depth-1.8]}/><meshStandardMaterial color="#286f88" roughness={.25}/></mesh>
+    <mesh position={[0,.46,0]}><boxGeometry args={[zone.width-2.4,.025,zone.depth-2.4]}/><meshStandardMaterial color="#65b1b2" transparent opacity={.4}/></mesh>
+    <mesh position={[zone.width/2-2,.58,0]}><cylinderGeometry args={[.75,.9,.18,20]}/><meshStandardMaterial color="#d5d9c8" metalness={.25}/></mesh>
+    <mesh position={[zone.width/2-2,.82,0]}><cylinderGeometry args={[.12,.12,.48,10]}/><meshStandardMaterial color="#526f68" metalness={.4}/></mesh>
+    {[0,1,2,3].map(i=><mesh key={i} position={[zone.width/2-2,.82,0]} rotation={[0,i*Math.PI/2,0]}><boxGeometry args={[1.1,.08,.14]}/><meshStandardMaterial color="#718d7c"/></mesh>)}
+    <mesh position={[zone.width/2-2,.5,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[1.25,1.5,32]}/><meshStandardMaterial color="#b6d2c7" transparent opacity={.45}/></mesh>
     {fishPositions.map(([x,z],i)=><mesh key={i} position={[x,.46,z]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[.75,20]}/><meshStandardMaterial color="#4e8265"/></mesh>)}
     <Label active={active}>800 m² POND · 400 FISH TARGET</Label>
   </group>
 }
+function Greenhouse({position}:{position:[number,number,number]}) {
+  const width=10, depth=6, wallHeight=2.35, roofRise=1.35
+  const glass=new THREE.MeshStandardMaterial({color:'#a9c9bd',transparent:true,opacity:.34,roughness:.22,metalness:.08,side:THREE.DoubleSide})
+  const frame=new THREE.MeshStandardMaterial({color:'#526f61',roughness:.65})
+  return <group position={position}>
+    <mesh position={[0,wallHeight/2,0]}><boxGeometry args={[width,wallHeight,depth]}/><primitive object={glass} attach="material"/></mesh>
+    {[-1,1].map(side=><mesh key={side} position={[side*width/2,wallHeight/2,0]}><boxGeometry args={[.12,wallHeight,depth]}/><primitive object={frame} attach="material"/></mesh>)}
+    {[-1,1].map(side=><mesh key={'end-'+side} position={[0,wallHeight/2,side*depth/2]}><boxGeometry args={[width,wallHeight,.12]}/><primitive object={frame} attach="material"/></mesh>)}
+    <mesh position={[-width/4,wallHeight+roofRise/2,0]} rotation={[0,0,Math.atan2(roofRise,width/2)]}><boxGeometry args={[Math.sqrt((width/2)**2+roofRise**2),.12,depth]}/><primitive object={glass} attach="material"/></mesh>
+    <mesh position={[width/4,wallHeight+roofRise/2,0]} rotation={[0,0,-Math.atan2(roofRise,width/2)]}><boxGeometry args={[Math.sqrt((width/2)**2+roofRise**2),.12,depth]}/><primitive object={glass} attach="material"/></mesh>
+    <mesh position={[0,wallHeight+roofRise+.05,0]}><boxGeometry args={[.14,.14,depth+.2]}/><primitive object={frame} attach="material"/></mesh>
+    {[-1,0,1].map(x=><mesh key={x} position={[x*3.1,.12,0]}><boxGeometry args={[.85,.18,depth-1]}/><meshStandardMaterial color="#765f45"/></mesh>)}
+    <mesh position={[0,1.05,depth/2+.07]}><boxGeometry args={[1.1,2.1,.1]}/><meshStandardMaterial color="#55705f"/></mesh>
+    <Label>GREENHOUSE · CONCEPT</Label>
+  </group>
+}
+function CropBeds() {
+  return <group>
+    {Array.from({length:4},(_,row)=><group key={row} position={[-11,.18,-8+row*4]}>
+      <mesh><boxGeometry args={[21,.22,1.45]}/><meshStandardMaterial color={row%2?'#9c895f':'#a99469'}/></mesh>
+      {Array.from({length:12},(_,i)=><group key={i} position={[-9.4+i*1.7,.18,0]}>
+        <mesh position={[0,.42,0]}><cylinderGeometry args={[.055,.075,.72,6]}/><meshStandardMaterial color="#47784a"/></mesh>
+        <mesh position={[-.16,.58,0]} rotation={[0,0,-.55]}><sphereGeometry args={[.22,7,6]}/><meshStandardMaterial color="#6e9a58"/></mesh>
+        <mesh position={[.16,.58,0]} rotation={[0,0,.55]}><sphereGeometry args={[.22,7,6]}/><meshStandardMaterial color="#7da75f"/></mesh>
+      </group>)}
+    </group>)}
+  </group>
+}
+
 function Poultry({active}:{active:boolean}) {
   const zone=getZoneRect('poultry')
   const paddocks=[[-12,-4],[-3,-4],[-12,4],[-3,4]] as const
@@ -133,7 +167,11 @@ function Poultry({active}:{active:boolean}) {
     </group>
     {paddocks.map(([x,z],i)=><group key={i}>
       <mesh position={[x,.14,z]}><boxGeometry args={[8.5,.2,7.5]}/><meshStandardMaterial color={i%2?'#a4b77f':'#c0bd87'}/></mesh>
-      <mesh position={[x,.85,z]}><boxGeometry args={[8.5,1.45,7.5]}/><meshStandardMaterial color="#e1e2d0" wireframe transparent opacity={.32}/></mesh>
+      {[-1,1].map(side=><group key={'fence-'+side}>
+        <mesh position={[x+side*4.25,.72,z]}><boxGeometry args={[.12,1.35,7.5]}/><meshStandardMaterial color="#e7e1d0" transparent opacity={.48}/></mesh>
+        {[-1,1].map(end=><mesh key={end} position={[x+side*4.25,.72,z+end*3.75]}><boxGeometry args={[.16,1.45,.16]}/><meshStandardMaterial color="#6d755e"/></mesh>)}
+      </group>)}
+      {[-1,1].map(end=><mesh key={'rail-'+end} position={[x,.42,z+end*3.75]}><boxGeometry args={[8.5,.09,.1]}/><meshStandardMaterial color="#7c866b"/></mesh>)}
       <Label>{'PADDOCK '+(i+1)}</Label>
     </group>)}
     {Array.from({length:50},(_,i)=><FarmAnimal key={'hen-'+i} kind="hen" position={[-15+(i%10)*1.45,.18,-7+Math.floor(i/10)*2.4]} rotation={(i%4)*.35}/>)}
@@ -200,8 +238,9 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
     <SceneZone id="cultivation" active={cultivationActive} onSelect={onSelect}>
       <group position={getSceneZoneCenter('cultivation')}>
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
-        {Array.from({length:6},(_,i)=><mesh key={i} position={[0,.14,(i-2.5)*3.7]}><boxGeometry args={[45,.18,1.7]}/><meshStandardMaterial color={i%2?'#789b5c':'#b4ad70'}/></mesh>)}
-        {Array.from({length:12},(_,i)=><Tree key={i} position={[-20+(i%6)*8,.2,-8+Math.floor(i/6)*15]} scale={.3}/>)}
+        <CropBeds/>
+        <Greenhouse position={[13,.18,-4.8]}/>
+        {Array.from({length:6},(_,i)=><Tree key={i} position={[-19+(i%6)*7.5,.2,9.2]} scale={.42}/>)}
         <OperationalTiles zoneId="cultivation"/>
         <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
       </group>
