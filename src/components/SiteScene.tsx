@@ -58,7 +58,6 @@ function PerimeterLandscape() {
     <mesh position={[0,.035,edge]} receiveShadow><boxGeometry args={[104.0,.07,2.8]}/><meshStandardMaterial color="#8a936f" roughness={1}/></mesh>
     <mesh position={[0,.035,-edge]} receiveShadow><boxGeometry args={[104.0,.07,2.8]}/><meshStandardMaterial color="#8a936f" roughness={1}/></mesh>
     {plants.map((plant,i)=><PerimeterPlant key={'perimeter-plant-'+i} position={plant.position} variant={plant.variant}/>)}
-    <Label>CONCEPTUAL PERIMETER LANDSCAPE · SURVEY / SETBACK REVIEW REQUIRED</Label>
   </group>
 }
 function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:number;d:number;color?:string;h?:number;roof?:string}) {
