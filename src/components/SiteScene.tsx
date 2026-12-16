@@ -52,11 +52,11 @@ function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:
 }
 function FarmAnimal({position,kind='cow',rotation=0}:{position:[number,number,number];kind?:'cow'|'goat'|'hen';rotation?:number}) {
   const isHen=kind==='hen', isGoat=kind==='goat'
-  const scale=isHen?.38:isGoat?.72:1
+  const scale=isHen ? 0.38 : isGoat ? 0.72 : 1
   const bodyColor=kind==='cow'?'#f0eee3':kind==='goat'?'#d8c6a5':'#b77a43'
   return <group position={position} rotation={[0,rotation,0]} scale={scale}>
-    <mesh position={[0,.72,0]} castShadow><sphereGeometry args={[isHen?.42:.72,12,10]}/><meshStandardMaterial color={bodyColor}/></mesh>
-    <mesh position={[0,.78,.62]} castShadow><sphereGeometry args={[isHen?.22:isGoat?.28:.34,10,8]}/><meshStandardMaterial color={bodyColor}/></mesh>
+    <mesh position={[0,.72,0]} castShadow><sphereGeometry args={[isHen ? 0.42 : 0.72,12,10]}/><meshStandardMaterial color={bodyColor}/></mesh>
+    <mesh position={[0,.78,.62]} castShadow><sphereGeometry args={[isHen ? 0.22 : isGoat ? 0.28 : 0.34,10,8]}/><meshStandardMaterial color={bodyColor}/></mesh>
     {!isHen && [-.42,.42].flatMap(x=>[-.38,.38].map(z=><mesh key={x+'-'+z} position={[x,.28,z]} castShadow><cylinderGeometry args={[.075,.09,.55,7]}/><meshStandardMaterial color={kind==='cow'?'#4c493f':'#786047'}/></mesh>))}
     {isHen && <mesh position={[0,1.04,.8]}><coneGeometry args={[.13,.32,5]}/><meshStandardMaterial color="#d58a36"/></mesh>}
     {isGoat && <>{[-.18,.18].map(x=><mesh key={x} position={[x,1.15,.62]} rotation={[.35,0,x*2]}><coneGeometry args={[.055,.34,6]}/><meshStandardMaterial color="#8c7657"/></mesh>)}</>}
@@ -191,7 +191,7 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
         <Barn x={3} z={-3} w={9} d={8} color="#c4b391"/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
-        {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[-17+(i%5)*4.1,0,14+Math.floor(i/5)*2.2]} rotation={Math.PI/2}/>)}
+        {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
         <Label active={livestockActive}>3 COWS + 15 GOATS · CAPACITY REVIEW</Label>
       </group>
