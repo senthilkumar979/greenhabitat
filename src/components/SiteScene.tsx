@@ -140,8 +140,8 @@ function LivestockPens() {
       <mesh position={[-(i===0?1.1:.9),0,.08]}><boxGeometry args={[.08,.72,.09]}/><meshStandardMaterial color="#806548"/></mesh>
       <mesh position={[(i===0?1.1:.9),0,.08]}><boxGeometry args={[.08,.72,.09]}/><meshStandardMaterial color="#806548"/></mesh>
     </group>)}
-    {[-13,3].map((x,i)=><group key={'pen-approach-'+i} position={[x,.12,15.7]}>
-      <mesh receiveShadow><boxGeometry args={[i===0?5.0:4.0,.18,2.4]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
+    {[-13,3].map((x,i)=><group key={'pen-approach-'+i} position={[x,.12,12.0]}>
+      <mesh receiveShadow><boxGeometry args={[i===0?5.0:4.0,.18,1.0]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
       {Array.from({length:3},(_,j)=><mesh key={j} position={[-1.2+j*1.2,.11,.0]}><boxGeometry args={[.85,.035,1.8]}/><meshStandardMaterial color="#d4c9b2" roughness={1}/></mesh>)}
     </group>)}
     <Label>SEPARATE EXERCISE / HANDLING PENS · CONCEPT</Label>
@@ -151,8 +151,8 @@ function LivestockPens() {
 function LivestockServiceYard() {
   return <group>
     {/* Distinct service hardstanding beside the shelter fronts; no drainage fall is implied. */}
-    <mesh position={[-13,.105,3.8]} receiveShadow><boxGeometry args={[14,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
-    <mesh position={[3,.105,3.8]} receiveShadow><boxGeometry args={[13,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
+    <mesh position={[-13,.105,2.2]} receiveShadow><boxGeometry args={[14,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
+    <mesh position={[3,.105,2.2]} receiveShadow><boxGeometry args={[13,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
     {[-19,-16,-13,-10,-7].map(x=><mesh key={'cattle-service-joint-'+x} position={[x,.195,3.8]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
     {[-2,1,4,7,10].map(x=><mesh key={'goat-service-joint-'+x} position={[x,.195,3.8]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
     {/* Feed-store / tool-store visual props are kept as loose, non-structural objects. */}
