@@ -357,6 +357,12 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
       <mesh position={[0,0,.012]}><boxGeometry args={[1.84,.045,.075]}/><meshStandardMaterial color="#657d70" metalness={.16} roughness={.62}/></mesh>
       <mesh position={[0,-.53,.015]}><boxGeometry args={[2.02,.08,.16]}/><meshStandardMaterial color="#b9ad91" roughness={.86}/></mesh>
     </group>
+    {/* Exterior-facing facade piers and base / head bands add a clear frame without opening the wall. */}
+    {[-1,1].map(side=><mesh key={'outer-facade-pier-'+side} position={[side*(width/2-.12),1.65,depth/2+.055]} castShadow>
+      <boxGeometry args={[.2,2.9,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/>
+    </mesh>)}
+    <mesh position={[0,.29,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/></mesh>
+    <mesh position={[0,3.0,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/></mesh>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
       <mesh position={[0,.55,0]}><boxGeometry args={[1.15,.12,.62]}/><meshStandardMaterial color="#987c5d"/></mesh>
       {[-.48,.48].flatMap(dx=>[-.22,.22].map(dz=><mesh key={dx+'-'+dz} position={[dx,.28,dz]}><boxGeometry args={[.06,.55,.06]}/><meshStandardMaterial color="#5b655b"/></mesh>))}
