@@ -14,7 +14,7 @@ type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk'
 type SceneRect={x:number;y:number;width:number;depth:number}
 
 function AssetTarget({id,position,size,onSelect,active=false}:{id:SiteAssetId;position:[number,number,number];size:[number,number,number];onSelect:(id:SiteAssetId)=>void;active?:boolean}) {
-  return <mesh position={position} onClick={e=>{e.stopPropagation();onSelect(id)}}><boxGeometry args={size}/><meshBasicMaterial color={active?'#f0c75e':'#ffffff'} transparent opacity={active?.22:0.001} depthWrite={false}/></mesh>
+  return <mesh position={position} onClick={e=>{e.stopPropagation();onSelect(id)}}><boxGeometry args={size}/><meshBasicMaterial color={active?'#f0c75e':'#ffffff'} transparent opacity={active ? 0.22 : 0.001} depthWrite={false}/></mesh>
 }
 function Label({children,active=false}:{children:string;active?:boolean}) {
   return <Html center distanceFactor={34} style={{pointerEvents:'none',whiteSpace:'nowrap'}}>
