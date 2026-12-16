@@ -788,3 +788,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the single north-side everyday campus gateway, all 16 room modules, internal courtyard circulation, room plaques, threshold details and 28 ODC desk placeholders.
 
 **Scope and limitations:** facade piers and bands are conceptual visual elements, not structural columns, lintels or verified wall assemblies. No load path, reinforcement, foundation, thermal bridge, weatherproofing, fire performance, façade fixing or code compliance is designed. Confirm the final facade build-up and structural details through architectural and engineering design.
+
+
+## Batch 47 — campus exterior window shading
+
+- Added a shallow horizontal sunshade above the exterior-facing window of each of the 16 campus room modules.
+- Added paired vertical shading fins and simple support cues around each exterior window composition.
+- Kept shading elements on the outward-facing facade; no exterior room doors or additional campus entrances were introduced.
+- Preserved the single north-side everyday campus gateway, all inward-facing room doors, 16 room modules, internal courtyard circulation and 28 ODC desk placeholders.
+
+**Scope and limitations:** these are conceptual 3D shading elements only. Their dimensions and positions are not based on a site-specific solar-path, daylight, glare, wind-load, rainwater or facade-engineering study. No structural connections, waterproofing, thermal-bridge treatment, fire performance, maintenance access or statutory compliance is designed. Validate orientation-specific shading performance and facade details with the architect and relevant engineers.

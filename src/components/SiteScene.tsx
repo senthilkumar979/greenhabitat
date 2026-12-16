@@ -363,6 +363,11 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     </mesh>)}
     <mesh position={[0,.29,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/></mesh>
     <mesh position={[0,3.0,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/></mesh>
+    <mesh position={[0,2.72,depth/2+.39]} castShadow><boxGeometry args={[2.5,.12,.78]}/><meshStandardMaterial color="#657a6b" roughness={.82}/></mesh>
+    {[-1,1].map(side=><group key={'window-shade-fin-'+side}>
+      <mesh position={[side*1.12,2.02,depth/2+.22]} castShadow><boxGeometry args={[.1,1.28,.32]}/><meshStandardMaterial color="#536d5b" roughness={.78}/></mesh>
+      <mesh position={[side*.82,2.64,depth/2+.22]}><boxGeometry args={[.1,.48,.12]}/><meshStandardMaterial color="#536d5b" roughness={.78}/></mesh>
+    </group>)}
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
       <mesh position={[0,.55,0]}><boxGeometry args={[1.15,.12,.62]}/><meshStandardMaterial color="#987c5d"/></mesh>
       {[-.48,.48].flatMap(dx=>[-.22,.22].map(dz=><mesh key={dx+'-'+dz} position={[dx,.28,dz]}><boxGeometry args={[.06,.55,.06]}/><meshStandardMaterial color="#5b655b"/></mesh>))}
