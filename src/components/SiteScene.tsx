@@ -365,7 +365,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
     </lineSegments>
 
     <SceneZone id="campus" active={campusActive} onSelect={onSelect}><Campus active={campusActive}/><AssetTarget id="campus" position={[0,2,0]} size={[37,4,37]} onSelect={onAssetSelect} active={selectedAsset==='campus'}/></SceneZone>
-    <SceneZone id="pond" active={pondActive} onSelect={onSelect}><Pond active={pondActive}/><AssetTarget id="pond-aerator" position={[getZoneRect('pond').width/2-2,1,0]} size={[3,2,3]} onSelect={onAssetSelect} active={selectedAsset==='pond-aerator'}/></SceneZone>
+    <SceneZone id="pond" active={pondActive} onSelect={onSelect}><Pond active={pondActive}/><AssetTarget id="pond-aerator" position={[getZoneRect('pond').width/2-5,1,0]} size={[3,2,3]} onSelect={onAssetSelect} active={selectedAsset==='pond-aerator'}/></SceneZone>
     <SceneZone id="poultry" active={poultryActive} onSelect={onSelect}><Poultry active={poultryActive}/></SceneZone>
 
     <SceneZone id="villa" active={villaActive} onSelect={onSelect}>
