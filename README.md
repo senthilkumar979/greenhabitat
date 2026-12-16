@@ -697,3 +697,14 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the existing poultry-house footprint and position, paddock centres and dimensions, poultry zone envelope, hen placements and 50-hen illustrative scenario.
 
 **Scope and limitations:** these are visual placeholders only. The vent features do not establish ventilation rates, temperature or humidity control, air quality, disease control or animal-welfare compliance. The entry canopy and apron are not structural or accessibility designs. Fence and gate geometry does not establish predator exclusion, containment, biosecurity, safe clearances or a rotational-grazing operating plan. No stocking-density, feed / water provision, drainage, lighting-level or statutory compliance claim is made. Site-specific architectural, veterinary, animal-welfare and engineering review remains necessary.
+
+
+## Batch 38 — cattle and goat service-area visual pass
+
+- Added separate conceptual hardstanding strips in front of the existing cattle and goat shelters, with restrained surface-joint cues.
+- Added simple gate-leaf / latch details and small approach pads at the two existing exercise / handling pens.
+- Added feed / tool-store and utility-store placeholders plus a water-point / hose-reel visual cue in the livestock zone.
+- Preserved the cattle and goat shelter envelopes, existing pen footprints, animal counts and placements (3 cows and 15 goats), and the overall livestock-zone boundary.
+- Kept the new access pads and service strips within the livestock-zone envelope and away from the current illustrative goat placements.
+
+**Scope and limitations:** all new elements are conceptual visual placeholders. Hardstanding does not establish floor gradients, drainage, manure collection, slip resistance, clean / dirty separation, vehicle access or wash-down management. The stores do not define feed storage capacity, pest control, fire separation or building compliance. Water-point geometry does not specify plumbing, potable-water separation, flow, pressure, backflow protection or wastewater disposal. Pen gates do not establish safe handling design, containment or animal-welfare compliance. No animal capacity or operational SOP is validated.
