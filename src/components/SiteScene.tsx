@@ -206,15 +206,15 @@ function MobilityTile({rect,color,label}:{rect:SceneRect;color:string;label:stri
   return <group position={center}>
     <mesh position={[0,.13,0]} receiveShadow>
       <boxGeometry args={[rect.width,.16,rect.depth]}/>
-      <meshStandardMaterial color={color} roughness={isRoad?.96:.9} metalness={isRoad?.02:0}/>
+      <meshStandardMaterial color={color} roughness={isRoad ? .96 : .9} metalness={isRoad ? .02 : 0}/>
     </mesh>
     {isRoad && <>
-      {[-1,1].map(side=><mesh key={'road-edge-'+side} position={[horizontal?0:side*(rect.width/2-.16),.225,horizontal?side*(rect.depth/2-.16):0]}>
-        <boxGeometry args={[horizontal?rect.width-.2:.12,.035,horizontal?.12:rect.depth-.2]}/>
+      {[-1,1].map(side=><mesh key={'road-edge-'+side} position={[horizontal ? 0 : side*(rect.width/2-.16),.225,horizontal ? side*(rect.depth/2-.16) : 0]}>
+        <boxGeometry args={[horizontal ? rect.width-.2 : .12,.035,horizontal ? .12 : rect.depth-.2]}/>
         <meshStandardMaterial color="#c6c3aa" roughness={1}/>
       </mesh>)}
-      {Array.from({length:dashCount},(_,i)=><mesh key={'road-dash-'+i} position={[horizontal?-longAxis/2+(i+.5)*longAxis/dashCount:0,.225,horizontal?0:-longAxis/2+(i+.5)*longAxis/dashCount]}>
-        <boxGeometry args={[horizontal?Math.min(1.7,longAxis/dashCount*.48):.12,.025,horizontal?.12:Math.min(1.7,longAxis/dashCount*.48)]}/>
+      {Array.from({length:dashCount},(_,i)=><mesh key={'road-dash-'+i} position={[horizontal ? -longAxis/2+(i+.5)*longAxis/dashCount : 0,.225,horizontal ? 0 : -longAxis/2+(i+.5)*longAxis/dashCount]}>
+        <boxGeometry args={[horizontal ? Math.min(1.7,longAxis/dashCount*.48) : .12,.025,horizontal ? .12 : Math.min(1.7,longAxis/dashCount*.48)]}/>
         <meshStandardMaterial color="#e7dfb9" roughness={1}/>
       </mesh>)}
     </>}
