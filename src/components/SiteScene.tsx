@@ -627,8 +627,8 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         </group>
         {/* Visible low-level tank outlets and a shared header; pipework is schematic, not sized. */}
         <PipeRun points={[[8,.58,-3],[8,.58,-4.1],[13,.58,-4.1],[13,.58,-3]]} color="#5d8990"/>
-        <PipeRun points={[[13,.58,-4.1],[13,.58,-6.0],[15,.58,-6.0]]} color="#5d8990"/>
-        <group position={[15,.16,-6.0]}>
+        <PipeRun points={[[13,.58,-4.1],[13,.58,-6.0],[13.5,.58,-6.0]]} color="#5d8990"/>
+        <group position={[13.5,.16,-6.0]}>
           <mesh position={[0,.32,0]}><boxGeometry args={[2.2,.64,1.25]}/><meshStandardMaterial color="#7d9186" metalness={.18}/></mesh>
           <mesh position={[0,.72,0]}><cylinderGeometry args={[.42,.42,.18,16]}/><meshStandardMaterial color="#596f67" metalness={.25}/></mesh>
           <Label>PUMP / FILTER SKID · CONCEPT</Label>
