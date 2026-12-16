@@ -1,5 +1,6 @@
 import { initialScenario } from '../../data'
 import { getZoneRect } from '../site/site.geometry'
+import { getOperationalSubzones } from '../site/site.operations'
 
 /**
  * Screening model only. These are feed-planning allowances, not a ration.
@@ -47,6 +48,9 @@ export function auditFarmCapacity() {
   const pond = getZoneRect('pond')
   const cultivationAreaM2 = cultivation.width * cultivation.depth
   const cultivationAreaHa = cultivationAreaM2 / SQM_PER_HECTARE
+  const fodderPlot = getOperationalSubzones('cultivation').find(item => item.id === 'fodder-plot')
+  const fodderAreaM2 = fodderPlot ? fodderPlot.width * fodderPlot.depth : 0
+  const fodderAreaHa = fodderAreaM2 / SQM_PER_HECTARE
   const pondAreaM2 = pond.width * pond.depth
 
   const cattleDailyMin = initialScenario.cows *
@@ -67,8 +71,8 @@ export function auditFarmCapacity() {
   const baselineHarvestsPerYear = FARM_CAPACITY_ASSUMPTIONS.baselineHarvestsPerYear
   const harvestScenarios = [1, 2, 3].map(harvestsPerYear => {
     const grossSupplyTonnes: Range = {
-      min: cultivationAreaHa * yieldPerHa.min * harvestsPerYear,
-      max: cultivationAreaHa * yieldPerHa.max * harvestsPerYear,
+      min: fodderAreaHa * yieldPerHa.min * harvestsPerYear,
+      max: fodderAreaHa * yieldPerHa.max * harvestsPerYear,
     }
     const coverage: Range = {
       min: grossSupplyTonnes.min / annualDryFodderDemandTonnes.max,
@@ -104,6 +108,8 @@ export function auditFarmCapacity() {
     },
     cultivationAreaM2,
     cultivationAreaHa,
+    fodderAreaM2,
+    fodderAreaHa,
     annualDryFodderDemandTonnes,
     baselineHarvestsPerYear,
     baselineGrossDryMatterSupplyTonnes: baseline.grossSupplyTonnes,
