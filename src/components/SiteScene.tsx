@@ -14,7 +14,7 @@ import { BackupPowerSystem, BorewellAndTreatment, IrrigationManifold, LivestockD
 import { EmergencySafety, LivestockWaterSanitation, PerimeterSecurity, SiteLighting, WasteSegregation } from './Phase5SafetyReadiness'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
-type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
+type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null;tourRoomIndex:number|null}
 type SceneRect={x:number;y:number;width:number;depth:number}
 
 function AssetTarget({id,position,size,onSelect,active=false}:{id:SiteAssetId;position:[number,number,number];size:[number,number,number];onSelect:(id:SiteAssetId)=>void;active?:boolean}) {
@@ -943,7 +943,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
 }
 
 
-function FirstPersonWalker() {
+function FirstPersonWalker({selected,tourRoomIndex}:{selected:ZoneId;tourRoomIndex:number|null}) {
   const { camera, scene } = useThree()
   const keys = useRef(new Set<string>())
   const velocity = useRef(new THREE.Vector3())
@@ -954,8 +954,27 @@ function FirstPersonWalker() {
   const direction = useRef(new THREE.Vector3())
 
   useEffect(() => {
-    camera.position.set(22.5, 1.7, 49.5)
-    camera.rotation.set(0, Math.PI, 0) // Face the single north-side campus gate from the courtyard spawn.
+    const centre = getSceneZoneCenter(selected)
+    const offsets:Record<ZoneId,{x:number;z:number;yaw:number}> = {
+      campus:{x:0,z:17.4,yaw:Math.PI},
+      villa:{x:0,z:8,yaw:0},
+      pond:{x:0,z:12,yaw:0},
+      poultry:{x:12,z:7,yaw:0},
+      livestock:{x:-13,z:4,yaw:0},
+      cultivation:{x:13,z:2,yaw:0},
+      utilities:{x:-4,z:5,yaw:0},
+      mobility:{x:0,z:0,yaw:Math.PI},
+      buffer:{x:-8,z:0,yaw:Math.PI}
+    }
+    const offset=offsets[selected]
+    if (selected==='campus' && tourRoomIndex!==null) {
+      const angle=Math.PI*16/180+tourRoomIndex*(Math.PI*328/180/15)
+      camera.position.set(centre[0]+Math.sin(angle)*13.15,1.7,centre[2]+Math.cos(angle)*13.15)
+      camera.rotation.set(0,angle,0)
+    } else {
+      camera.position.set(centre[0]+offset.x,1.7,centre[2]+offset.z)
+      camera.rotation.set(0,offset.yaw,0)
+    }
     const onKeyDown = (event: KeyboardEvent) => {
       if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(event.code)) {
         event.preventDefault()
@@ -972,7 +991,7 @@ function FirstPersonWalker() {
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', clearKeys)
     }
-  }, [camera])
+  }, [camera,selected,tourRoomIndex])
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05)
@@ -1021,7 +1040,7 @@ function FirstPersonWalker() {
   return null
 }
 
-export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset}:Props) {
+export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset,tourRoomIndex}:Props) {
   const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.7,49.5]:[88,83,-104]
   const target:[number,number,number]=[0,0,0]
   return <div className="scene-wrap">
@@ -1033,7 +1052,7 @@ export default function SiteScene({selected,onSelect,view,onAssetSelect,selected
       <hemisphereLight args={['#eff8ee','#7b8d68',1.1]}/>
       <directionalLight position={[-38,92,-52]} intensity={2.15} castShadow shadow-mapSize={[2048,2048]}/>
       <Site selected={selected} onSelect={onSelect} onAssetSelect={onAssetSelect} selectedAsset={selectedAsset}/>
-      {view === 'walk' ? <><FirstPersonWalker/><PointerLockControls makeDefault/></> : <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>} 
+      {view === 'walk' ? <><FirstPersonWalker selected={selected} tourRoomIndex={tourRoomIndex}/><PointerLockControls makeDefault/></> : <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>} 
     </Canvas>
     {view !== 'walk' && <div className="scene-compass"><span>N</span><div className="compass-arrow"/></div>}
     {view === 'walk' && <div className="walk-hud"><strong>FIRST-PERSON WALKTHROUGH</strong><span>Click the scene to capture the mouse · Esc to release</span><span>W A S D / Arrow keys to walk · Shift to move faster · Mouse to look</span></div>}
