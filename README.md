@@ -818,3 +818,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the single north-side everyday campus gateway, all courtyard-facing room doors, 16 room modules, internal courtyard circulation and 28 ODC desk placeholders.
 
 **Scope and limitations:** ceiling rafts and trim are visual placeholders only. They do not specify acoustic absorption, reverberation performance, fire classification, smoke behaviour, suspension systems, seismic restraint, maintenance access, lighting levels, ventilation, sprinkler coordination or statutory compliance. Confirm ceiling systems and services coordination through architectural, acoustic, fire and building-services design.
+
+
+## Batch 50 — campus inward-facing door hardware and open-leaf detail
+
+- Replaced the flat doorway panel on each of the 16 campus room modules with a framed door assembly, a partly open leaf, inset panel, handle and visible hinge cues.
+- Kept every room door on the courtyard-facing wall and modelled the leaf swinging inward into its room; the outward-facing wall remains closed apart from its existing window.
+- Preserved the single north-side everyday campus gateway, internal courtyard circulation, 16 room modules, room plaques, thresholds and 28 ODC desk placeholders.
+
+**Scope and limitations:** door leaves, frames and hardware are visual placeholders only. They do not establish clear opening width, accessible hardware, opening force, fire rating, smoke control, security, acoustic performance, door swing clearances, emergency egress or statutory compliance. Confirm door schedules, hardware, accessibility and fire strategy with the campus architect and competent local specialists. This change adds no external room doors or additional everyday campus entrances.
