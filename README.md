@@ -567,3 +567,23 @@ Batch 24 extends the conceptual 3D scene with productive-landscape elements whil
 All new objects are visual placeholders positioned inside their current zone envelopes. The greenhouse is not a climate-control or structural design; crop types, spacing, irrigation, yields and orchard species are not specified. Poultry fencing is illustrative and does not establish predator exclusion, biosecurity, stocking density or animal-welfare compliance. Pond-bank geometry, aeration equipment, water depth, liner, slopes, freeboard, drainage and fish-carrying capacity require site-specific civil and aquaculture design.
 
 **Batch 24 status:** productive-landscape and farm-edge visual details added to the 3D concept. No construction dimensions, crop production, water capacity or compliance claims are made.
+
+
+## Batch 25 — campus and livestock architecture
+
+Batch 25 develops the campus and livestock areas into more legible architectural massing while retaining the existing selectable zone layout.
+
+### Campus
+- Replaces the repeated generic blocks with 16 radial room modules around a central courtyard.
+- Adds seven ODC modules with four desk placeholders each (28 illustrative workstations), two classroom modules, and conference / reception / support room types.
+- Adds module roofs, glazed openings, entrance canopy and a circular courtyard path.
+
+### Livestock
+- Replaces the two closed barn masses with open-sided cattle and goat shelter concepts.
+- Adds roof structure, support posts, back walls, feed troughs and water-trough placeholders.
+- Adds separate illustrative exercise / handling pen rails.
+
+### Scope and limitations
+The 28 desk objects are visual placeholders, not a validated seating, circulation, accessibility, fire-egress, ventilation, acoustic or building-services layout. Campus module sizes, occupancy, classroom capacities and all building systems require an architect and competent engineering review. Livestock shelter and pen geometry does not establish stocking capacity, species-specific floor area, ventilation, shade, drainage, manure handling, animal welfare, biosecurity or veterinary approval. The current stock scenario remains illustrative.
+
+**Batch 25 status:** campus room massing and livestock shelter / pen visuals are implemented in the conceptual 3D scene. No construction-ready BIM, statutory compliance or animal-capacity certification is claimed.

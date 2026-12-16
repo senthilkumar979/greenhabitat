@@ -50,6 +50,41 @@ function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:
     <mesh position={[0,h+rise+.12,0]}><boxGeometry args={[.18,.18,d+.7]}/><meshStandardMaterial color="#384a3d"/></mesh>
   </group>
 }
+function LivestockShelter({x,z,width,depth,kind}:{x:number;z:number;width:number;depth:number;kind:'cattle'|'goat'}) {
+  const roofColor=kind==='cattle'?'#52695b':'#786d55'
+  const railColor='#77664d'
+  const troughLength=width*.72
+  return <group position={[x,0,z]}>
+    {[-1,1].flatMap(side=>[-1,1].map(end=><mesh key={side+'-'+end} position={[side*(width/2-.2),1.55,end*(depth/2-.2)]}><boxGeometry args={[.18,3.1,.18]}/><meshStandardMaterial color="#6b705f"/></mesh>))}
+    <mesh position={[0,3.15,0]} rotation={[0,0,.035]} castShadow><boxGeometry args={[width+.7,.2,depth+.7]}/><meshStandardMaterial color={roofColor} roughness={.82}/></mesh>
+    <mesh position={[0,3.0,0]}><boxGeometry args={[width+.45,.12,depth+.45]}/><meshStandardMaterial color="#b9ad91"/></mesh>
+    <mesh position={[0,.9,-depth/2+.12]}><boxGeometry args={[width-.4,1.65,.16]}/><meshStandardMaterial color="#c3b89f"/></mesh>
+    {[-1,1].map(side=><group key={side}>
+      <mesh position={[side*(width/2-.1),.68,0]}><boxGeometry args={[.12,1.3,depth]}/><meshStandardMaterial color={railColor}/></mesh>
+      {[-1,1].map(end=><mesh key={end} position={[side*(width/2-.1),1.1,end*depth*.25]}><boxGeometry args={[.14,.12,.14]}/><meshStandardMaterial color="#626d5b"/></mesh>)}
+    </group>)}
+    <mesh position={[0,.62,depth/2-.5]}><boxGeometry args={[troughLength,.42,.72]}/><meshStandardMaterial color="#8c9b8c" metalness={.18}/></mesh>
+    <mesh position={[0,.86,depth/2-.5]}><boxGeometry args={[troughLength-.15,.05,.58]}/><meshStandardMaterial color="#b4c9bd" metalness={.25}/></mesh>
+    <mesh position={[width*.32,.42,-depth*.22]}><boxGeometry args={[1.1,.55,.65]}/><meshStandardMaterial color="#7fa3a0"/></mesh>
+    {kind==='goat' && [-1,1].map(side=><mesh key={'loft-'+side} position={[side*width*.25,1.0,-depth*.18]}><boxGeometry args={[width*.32,.18,depth*.34]}/><meshStandardMaterial color="#b6a27d"/></mesh>)}
+    <Label>{kind==='cattle'?'CATTLE SHED':'GOAT SHED'} · OPEN-SIDED CONCEPT</Label>
+  </group>
+}
+function LivestockPens() {
+  const rail=(x:number,z:number,width:number,depth:number)=> <group position={[x,.55,z]}>
+    {[-1,1].map(side=><mesh key={side} position={[side*width/2,0,0]}><boxGeometry args={[.14,1.1,depth]}/><meshStandardMaterial color="#77664d"/></mesh>)}
+    {[-1,1].map(end=><mesh key={end} position={[0,0,end*depth/2]}><boxGeometry args={[width,1.1,.14]}/><meshStandardMaterial color="#77664d"/></mesh>)}
+    {[-1,1].map(level=><mesh key={'rail-'+level} position={[0,level*.28,0]}><boxGeometry args={[width,.09,.09]}/><meshStandardMaterial color="#9b8665"/></mesh>)}
+  </group>
+  return <group>
+    {rail(-13,8,13,7)}
+    {rail(3,8,12,7)}
+    <mesh position={[-13,.25,12]}><boxGeometry args={[4,.45,1.2]}/><meshStandardMaterial color="#849a88"/></mesh>
+    <mesh position={[3,.25,12]}><boxGeometry args={[3,.45,1.0]}/><meshStandardMaterial color="#849a88"/></mesh>
+    <Label>SEPARATE EXERCISE / HANDLING PENS</Label>
+  </group>
+}
+
 function FarmAnimal({position,kind='cow',rotation=0}:{position:[number,number,number];kind?:'cow'|'goat'|'hen';rotation?:number}) {
   const isHen=kind==='hen', isGoat=kind==='goat'
   const scale=isHen ? 0.38 : isGoat ? 0.72 : 1
@@ -97,19 +132,51 @@ function OperationalTiles({zoneId}:{zoneId:'livestock'|'poultry'|'cultivation'})
   </group>
 }
 
+function CampusModule({angle,index}:{angle:number;index:number}) {
+  const width=4.2, depth=5.1
+  const isOffice=index<7
+  const isClassroom=index===7 || index===8
+  const moduleName=isOffice?'ODC WORKSPACE':isClassroom?'TRAINING ROOM':index===9?'CONFERENCE':index===10?'RECEPTION':index===11?'LIBRARY':'SUPPORT'
+  return <group position={[Math.sin(angle)*13.15,0,Math.cos(angle)*13.15]} rotation={[0,angle,0]}>
+    <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[width,.24,depth]}/><meshStandardMaterial color="#c8c0af"/></mesh>
+    <mesh position={[0,1.65,depth/2-.08]}><boxGeometry args={[width,3.05,.16]}/><meshStandardMaterial color="#ded9ca"/></mesh>
+    {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
+    {[-1,1].map(side=><mesh key={'front-'+side} position={[side*1.55,1.65,-depth/2+.08]}><boxGeometry args={[1.1,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
+    <mesh position={[0,1.65,-depth/2+.08]}><boxGeometry args={[1.95,1.15,.16]}/><meshStandardMaterial color="#b9c9b8"/></mesh>
+    <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
+    <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
+    {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
+      <mesh position={[0,.55,0]}><boxGeometry args={[1.15,.12,.62]}/><meshStandardMaterial color="#987c5d"/></mesh>
+      {[-.48,.48].flatMap(dx=>[-.22,.22].map(dz=><mesh key={dx+'-'+dz} position={[dx,.28,dz]}><boxGeometry args={[.06,.55,.06]}/><meshStandardMaterial color="#5b655b"/></mesh>))}
+      <mesh position={[0,1.0,-.18]}><boxGeometry args={[.48,.36,.045]}/><meshStandardMaterial color="#354a48"/></mesh>
+      <mesh position={[0,.25,.58]}><cylinderGeometry args={[.22,.22,.48,10]}/><meshStandardMaterial color="#687e72"/></mesh>
+    </group>))}
+    {isClassroom && Array.from({length:6},(_,i)=><group key={i} position={[-1.2+(i%2)*2.4,.25,-1.45+Math.floor(i/2)*1.25]}>
+      <mesh position={[0,.55,0]}><boxGeometry args={[1.0,.1,.48]}/><meshStandardMaterial color="#a68b66"/></mesh>
+      <mesh position={[0,.25,.43]}><boxGeometry args={[.42,.5,.08]}/><meshStandardMaterial color="#687e72"/></mesh>
+    </group>)}
+    <Label>{moduleName}</Label>
+  </group>
+}
 function Campus({active}:{active:boolean}) {
   const zone=getZoneRect('campus')
   return <group position={getSceneZoneCenter('campus')}>
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#c9c0ad" active={active}/>
     <mesh position={[0,.18,0]}><cylinderGeometry args={[18.5,18.5,.32,80]}/><meshStandardMaterial color="#b8ad96"/></mesh>
-    <mesh position={[0,1.0,0]}><cylinderGeometry args={[18,18,1.5,80,1,true]}/><meshStandardMaterial color="#ded8c9" side={THREE.DoubleSide}/></mesh>
-    <mesh position={[0,1.85,0]}><cylinderGeometry args={[18.3,18.3,.18,80,1,true]}/><meshStandardMaterial color="#697e70" side={THREE.DoubleSide}/></mesh>
-    <mesh position={[0,.14,0]}><cylinderGeometry args={[9,9,.2,64]}/><meshStandardMaterial color="#7f9b72"/></mesh>
-    <mesh position={[0,.26,0]}><cylinderGeometry args={[4,4,.12,48]}/><meshStandardMaterial color="#6e9a9c"/></mesh>
-    {Array.from({length:18},(_,i)=>{const a=i*Math.PI*2/18;return <mesh key={i} position={[Math.cos(a)*13.2,.9,Math.sin(a)*13.2]}><boxGeometry args={[5,1.35,5]}/><meshStandardMaterial color={i%3?'#c8c2b2':'#b9c9b6'}/></mesh>})}
-    <Label active={active}>36 m CIRCULAR ODC + MENTORBRIDGE</Label>
+    <mesh position={[0,.37,0]} rotation={[Math.PI/2,0,0]}><ringGeometry args={[9.2,10.2,80]}/><meshStandardMaterial color="#d6cdb9"/></mesh>
+    <mesh position={[0,.14,0]}><cylinderGeometry args={[8.8,8.8,.2,64]}/><meshStandardMaterial color="#7f9b72"/></mesh>
+    <mesh position={[0,.26,0]}><cylinderGeometry args={[3.8,3.8,.12,48]}/><meshStandardMaterial color="#6e9a9c"/></mesh>
+    {Array.from({length:16},(_,i)=><CampusModule key={i} index={i} angle={i*Math.PI*2/16}/>)}
+    <group position={[0,0,16.8]}>
+      {[-3.4,3.4].map(x=><mesh key={x} position={[x,1.45,0]}><boxGeometry args={[.2,2.9,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+      <mesh position={[0,2.95,0]}><boxGeometry args={[7.2,.22,3.4]}/><meshStandardMaterial color="#536d5b"/></mesh>
+      <mesh position={[0,.08,1.7]}><boxGeometry args={[8,.16,3.5]}/><meshStandardMaterial color="#b4a78e"/></mesh>
+      <Label active={active}>MAIN CAMPUS ENTRY</Label>
+    </group>
+    <Label active={active}>36 m CIRCULAR ODC · 28 DESK PLACEHOLDERS · COURTYARD</Label>
   </group>
 }
+
 function Pond({active}:{active:boolean}) {
   const zone=getZoneRect('pond')
   const fishPositions=[[-10,-4],[0,-4],[10,-4],[-10,4],[0,4],[10,4]]
@@ -225,9 +292,10 @@ function Site({selected,onSelect}:{selected:ZoneId;onSelect:(id:ZoneId)=>void}) 
     <SceneZone id="livestock" active={livestockActive} onSelect={onSelect}>
       <group position={getSceneZoneCenter('livestock')}>
         <Pad x={0} z={0} w={livestock.width} d={livestock.depth} color="#b5bd9d" active={livestockActive}/>
-        <Barn x={-13} z={-3} w={13} d={10}/>
-        <Barn x={3} z={-3} w={9} d={8} color="#c4b391"/>
+        <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/>
+        <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
+        <LivestockPens/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
         {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
