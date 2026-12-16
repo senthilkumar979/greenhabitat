@@ -116,3 +116,22 @@
 .walk-hud span{font-size:9px}
 .scene-wrap canvas{touch-action:none}
 @media(max-width:560px){.walk-hud{top:62px;left:10px;padding:9px 10px}.walk-hud span{font-size:8px}}
+
+
+/* Phase 7: location-based virtual tour navigation */
+.tour-navigator{position:absolute;z-index:5;left:14px;top:112px;width:min(286px,calc(100% - 28px));max-height:calc(100% - 170px);overflow:auto;padding:12px;border:1px solid #d8dfd3;border-radius:10px;background:#fbfcf7ed;box-shadow:0 5px 22px #263b2820;backdrop-filter:blur(8px);color:#435748}
+.tour-nav-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.tour-nav-heading strong{font-size:9px;letter-spacing:1.2px;color:#52735a}
+.tour-nav-heading span{font-size:12px;font-weight:700;color:#283e2e}
+.tour-nav-zones{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tour-nav-zones button,.tour-room-grid button,.tour-courtyard{border:1px solid #dce3d8;border-radius:6px;background:#fff;color:#526455;text-align:left;cursor:pointer}
+.tour-nav-zones button{padding:7px 8px;font-size:10px;line-height:1.25}
+.tour-nav-zones button.active,.tour-room-grid button.active{border-color:#6b916f;background:#e8f0e5;color:#2f5b39;font-weight:700}
+.tour-room-section{margin-top:11px;padding-top:10px;border-top:1px solid #e1e6dc}
+.tour-room-title{display:flex;justify-content:space-between;margin-bottom:7px;font-size:9px;font-weight:800;letter-spacing:.8px;color:#52735a}
+.tour-room-title span{font-weight:600;color:#89968a}
+.tour-room-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tour-room-grid button{display:flex;align-items:center;gap:6px;padding:6px;font-size:9px;line-height:1.2}
+.tour-room-grid button span{font-size:8px;font-weight:800;color:#8a9a8b}
+.tour-courtyard{width:100%;margin-top:7px;padding:7px;font-size:9px;text-align:center}
+@media(max-width:560px){.tour-navigator{left:8px;top:106px;width:min(238px,calc(100% - 16px));max-height:calc(100% - 150px);padding:9px}.tour-nav-zones button{padding:6px;font-size:9px}.tour-room-grid button{font-size:8px}}
