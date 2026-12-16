@@ -68,3 +68,43 @@
 .operations-ledger-foot{border-top:1px solid #e6ebe3;margin-top:12px;padding-top:9px;font-size:8px;line-height:1.5;color:#899487}
 @media(max-width:900px){.operations-form{grid-template-columns:repeat(2,minmax(0,1fr))}.operations-notes{grid-column:span 2}}
 @media(max-width:560px){.operations-ledger{padding:11px}.operations-ledger-head{flex-direction:column}.operations-form{grid-template-columns:1fr}.operations-notes{grid-column:auto}.operations-ledger-stats strong{font-size:15px}}
+
+/* Phase 6: crop planning and cultivation dashboard */
+.crop-planning{margin-top:16px;background:#fafbf7;border:1px solid #dfe5da;border-radius:10px;padding:16px;min-width:0}
+.crop-planning-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.crop-planning-head h2{font:700 18px Manrope,sans-serif;letter-spacing:-.5px;color:#2d4434;margin:5px 0}
+.crop-planning-head p{font-size:10px;line-height:1.5;color:#7a877a;margin:0;max-width:680px}
+.crop-planning-tag{font-size:8px;letter-spacing:.8px;font-weight:700;color:#5e765e;background:#edf2e9;border:1px solid #dbe6d6;border-radius:5px;padding:7px 9px;white-space:nowrap}
+.crop-planning-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.crop-planning-stats div,.crop-capacity div{background:#fff;border:1px solid #e1e6dd;border-radius:7px;padding:9px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.crop-planning-stats strong,.crop-capacity strong{font:700 15px Manrope,sans-serif;color:#314936}
+.crop-planning-stats span,.crop-capacity span{font-size:8px;color:#879285;line-height:1.4}
+.crop-planning-section-title{font-size:9px;letter-spacing:1.1px;font-weight:700;color:#657765;margin:15px 0 8px}
+.crop-plot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.crop-plot-card{background:#fff;border:1px solid #e1e6dd;border-radius:7px;padding:10px;min-width:0}
+.crop-plot-card-top{display:flex;justify-content:space-between;gap:7px;align-items:center}
+.crop-plot-card-top strong{font-size:10px;color:#425744}
+.crop-plot-card-top span{font-size:9px;font-weight:700;color:#587356;white-space:nowrap}
+.crop-plot-system{font-size:9px;color:#6b7b6c;margin-top:7px}
+.crop-plot-card p,.crop-calendar-row p,.crop-rotation-row p{font-size:8px;line-height:1.5;color:#899487;margin:6px 0}
+.crop-status{display:inline-block;font-size:7px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;color:#6b8068;background:#edf2e9;padding:4px 6px;border-radius:4px}
+.crop-planning-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crop-planning-block{min-width:0}
+.crop-calendar-row{display:grid;grid-template-columns:64px 1fr;gap:9px;padding:8px 0;border-bottom:1px solid #e8ece5}
+.crop-calendar-row>strong{font:700 11px Manrope,sans-serif;color:#526b50}
+.crop-calendar-row b,.crop-rotation-row strong{font-size:9px;color:#425744}
+.crop-calendar-row p{margin:3px 0 0}
+.crop-rotation-row{padding:8px 0;border-bottom:1px solid #e8ece5;display:flex;flex-direction:column;gap:4px}
+.crop-rotation-row b{font-size:9px;line-height:1.5;color:#647765;font-weight:600}
+.crop-rotation-row p{margin:0}
+.crop-capacity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.crop-planning-warning{margin-top:9px;background:#fff6e9;border:1px solid #ead8b8;border-radius:6px;padding:9px 11px;font-size:9px;line-height:1.55;color:#765c2c}
+.crop-planning-warning strong{color:#765c2c}
+.crop-harvest{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;background:#fff;border:1px solid #e1e6dd;border-radius:7px;padding:11px}
+.crop-harvest-empty{display:flex;flex-direction:column;gap:5px}
+.crop-harvest-empty strong{font-size:10px;color:#425744}
+.crop-harvest-empty span,.crop-harvest li{font-size:8px;line-height:1.55;color:#899487}
+.crop-harvest ol{margin:0;padding-left:17px}
+.crop-planning-foot{font-size:8px;line-height:1.5;color:#899487;margin:9px 0 0}
+@media(max-width:900px){.crop-planning-stats,.crop-capacity{grid-template-columns:repeat(2,minmax(0,1fr))}.crop-plot-grid{grid-template-columns:1fr}.crop-planning-columns{grid-template-columns:1fr}}
+@media(max-width:560px){.crop-planning{padding:11px}.crop-planning-head{flex-direction:column}.crop-harvest{grid-template-columns:1fr}}
