@@ -415,6 +415,11 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
       <mesh position={[0,.85,0]}><boxGeometry args={[1.7,1.25,.55]}/><meshStandardMaterial color="#8c7659"/></mesh>
       <mesh position={[0,1.52,0]}><boxGeometry args={[1.8,.08,.62]}/><meshStandardMaterial color="#b49a72"/></mesh>
     </>}
+    {/* Conceptual acoustic ceiling rafts sit below the roof slab and leave the central light fitting clear. */}
+    {[-.85,.85].flatMap(x=>[-1.65,0,1.65].map(z=><mesh key={'ceiling-raft-'+x+'-'+z} position={[x,3.015,z]}>
+      <boxGeometry args={[1.48,.045,1.38]}/><meshStandardMaterial color="#d9d7cb" roughness={.92}/>
+    </mesh>))}
+    {[-1,1].map(side=><mesh key={'ceiling-edge-trim-'+side} position={[side*1.72,3.015,0]}><boxGeometry args={[.045,.055,4.72]}/><meshStandardMaterial color="#a9aa9c" roughness={.8}/></mesh>)}
     <mesh position={[0,2.88,-.25]}><boxGeometry args={[.7,.06,.42]}/><meshStandardMaterial color="#e9dfb9" emissive="#d4c58e" emissiveIntensity={.18}/></mesh>
     <Label>{moduleName}</Label>
   </group>
