@@ -1,7 +1,7 @@
-import { Html, OrbitControls, PerspectiveCamera } from '@react-three/drei'
+import { Html, OrbitControls, PerspectiveCamera, PointerLockControls } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
-import { Canvas } from '@react-three/fiber'
-import { type ReactNode } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import type { ZoneId } from '../data'
 import { SITE } from '../data'
@@ -942,9 +942,88 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
   </>
 }
 
+
+function FirstPersonWalker() {
+  const { camera, scene } = useThree()
+  const keys = useRef(new Set<string>())
+  const velocity = useRef(new THREE.Vector3())
+  const raycaster = useRef(new THREE.Raycaster())
+  const forward = useRef(new THREE.Vector3())
+  const right = useRef(new THREE.Vector3())
+  const origin = useRef(new THREE.Vector3())
+  const direction = useRef(new THREE.Vector3())
+
+  useEffect(() => {
+    camera.position.set(22.5, 1.7, 49.5)
+    camera.rotation.set(0, 0, 0)
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(event.code)) {
+        event.preventDefault()
+        keys.current.add(event.code)
+      }
+    }
+    const onKeyUp = (event: KeyboardEvent) => keys.current.delete(event.code)
+    const clearKeys = () => keys.current.clear()
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('blur', clearKeys)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('blur', clearKeys)
+    }
+  }, [camera])
+
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05)
+    if (!document.pointerLockElement) {
+      velocity.current.set(0, 0, 0)
+      return
+    }
+    const pressed = keys.current
+    const forwardInput = Number(pressed.has('KeyW') || pressed.has('ArrowUp')) - Number(pressed.has('KeyS') || pressed.has('ArrowDown'))
+    const sideInput = Number(pressed.has('KeyD') || pressed.has('ArrowRight')) - Number(pressed.has('KeyA') || pressed.has('ArrowLeft'))
+    camera.getWorldDirection(forward.current)
+    forward.current.y = 0
+    forward.current.normalize()
+    right.current.crossVectors(forward.current, camera.up).normalize()
+    direction.current.copy(forward.current).multiplyScalar(forwardInput).addScaledVector(right.current, sideInput)
+    if (direction.current.lengthSq() > 1) direction.current.normalize()
+    const speed = pressed.has('ShiftLeft') || pressed.has('ShiftRight') ? 5.2 : 2.8
+    velocity.current.lerp(direction.current.clone().multiplyScalar(speed), Math.min(1, delta * 11))
+
+    const canMove = (dx: number, dz: number) => {
+      const nextX = camera.position.x + dx
+      const nextZ = camera.position.z + dz
+      const limit = SITE.sideM / 2 - 3.2
+      if (Math.abs(nextX) > limit || Math.abs(nextZ) > limit) return false
+      const distance = Math.hypot(dx, dz)
+      if (distance < 0.0001) return true
+      origin.current.set(camera.position.x, 0.9, camera.position.z)
+      direction.current.set(dx / distance, 0, dz / distance)
+      raycaster.current.set(origin.current, direction.current)
+      raycaster.current.far = 0.72
+      const hits = raycaster.current.intersectObjects(scene.children, true)
+      return !hits.some(hit => {
+        if (hit.distance > 0.72 || hit.point.y < 0.2 || hit.point.y > 1.65) return false
+        const material = (hit.object as THREE.Mesh).material
+        if (!material) return false
+        const materials = Array.isArray(material) ? material : [material]
+        return materials.some(item => !item.transparent || item.opacity > 0.08)
+      })
+    }
+    const dx = velocity.current.x * delta
+    const dz = velocity.current.z * delta
+    if (canMove(dx, 0)) camera.position.x += dx
+    if (canMove(0, dz)) camera.position.z += dz
+    camera.position.y = 1.7
+  })
+  return null
+}
+
 export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset}:Props) {
-  const camera=view==='top'?[0,145,.01]:view==='walk'?[18,5.5,-48]:[88,83,-104]
-  const target:[number,number,number]=view==='walk'?[0,1.5,0]:[0,0,0]
+  const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.7,49.5]:[88,83,-104]
+  const target:[number,number,number]=[0,0,0]
   return <div className="scene-wrap">
     <Canvas shadows dpr={[1,1.6]} gl={{antialias:true}}>
       <PerspectiveCamera makeDefault position={camera as [number,number,number]} fov={view==='walk'?58:42} near={.1} far={500}/>
@@ -954,9 +1033,10 @@ export default function SiteScene({selected,onSelect,view,onAssetSelect,selected
       <hemisphereLight args={['#eff8ee','#7b8d68',1.1]}/>
       <directionalLight position={[-38,92,-52]} intensity={2.15} castShadow shadow-mapSize={[2048,2048]}/>
       <Site selected={selected} onSelect={onSelect} onAssetSelect={onAssetSelect} selectedAsset={selectedAsset}/>
-      <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>
+      {view === 'walk' ? <><FirstPersonWalker/><PointerLockControls makeDefault/></> : <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>} 
     </Canvas>
-    <div className="scene-compass"><span>N</span><div className="compass-arrow"/></div>
+    {view !== 'walk' && <div className="scene-compass"><span>N</span><div className="compass-arrow"/></div>}
+    {view === 'walk' && <div className="walk-hud"><strong>FIRST-PERSON WALKTHROUGH</strong><span>Click the scene to capture the mouse · Esc to release</span><span>W A S D / Arrow keys to walk · Shift to move faster · Mouse to look</span></div>}
     <div className="scene-scale">Reference envelope · {SITE.sideM.toFixed(3)} × {SITE.sideM.toFixed(3)} m · 1 scene unit = 1 m</div>
   </div>
 }
