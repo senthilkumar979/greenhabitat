@@ -9,6 +9,7 @@ import { CIRCULATION_CANDIDATE } from '../domain/site/site.circulation'
 import { getSceneRectCenter, getSceneZoneCenter, getZoneRect } from '../domain/site/site.geometry'
 import { getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 import { CropHandlingShed, LivestockStoreBuildings, PondEquipmentShelter, PoultryServiceAnnex, UtilitiesWorkshopFacade } from './FarmArchitecture'
+import { CompostBays, FeedDistribution, GreenhouseWorkstation, LoadingRamp, PoultryBiosecurity } from './Phase3FarmOperations'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
 type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
@@ -766,7 +767,7 @@ function Poultry({active}:{active:boolean}) {
       <mesh position={[0,.22,5.22]}><boxGeometry args={[2.8,.12,.55]}/><meshStandardMaterial color="#8f8c7c" roughness={1}/></mesh>
       <Label active={active}>HEN HOUSE · VENT / ENTRY DETAIL CONCEPT</Label>
     </group>
-    <PoultryServiceAnnex/>
+    <PoultryServiceAnnex/><PoultryBiosecurity/>
     <group position={[5,.16,0]}>
       <mesh><boxGeometry args={[1.6,.12,17]}/><meshStandardMaterial color="#b5a68a" roughness={1}/></mesh>
       {Array.from({length:9},(_,i)=><mesh key={i} position={[0,.08,-7.2+i*1.8]}><boxGeometry args={[1.15,.035,1.35]}/><meshStandardMaterial color="#d0c3a9" roughness={.95}/></mesh>)}
@@ -855,7 +856,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/><AssetTarget id="cattle-shelter" position={[-13,2,-3]} size={[13,4,10]} onSelect={onAssetSelect} active={selectedAsset==='cattle-shelter'}/>
         <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/><AssetTarget id="goat-shelter" position={[3,2,-3]} size={[9,4,8]} onSelect={onAssetSelect} active={selectedAsset==='goat-shelter'}/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
-        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/>
+        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/><LoadingRamp/><CompostBays/><FeedDistribution/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
         {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
@@ -868,7 +869,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
         <CropBeds/>
         <Greenhouse position={[13,.18,-4.8]} /><AssetTarget id="greenhouse" position={[13,2,-4.8]} size={[10,4.5,6]} onSelect={onAssetSelect} active={selectedAsset==='greenhouse'}/>
-        <CropHandlingShed/>
+        <CropHandlingShed/><GreenhouseWorkstation/>
         {Array.from({length:6},(_,i)=><Tree key={i} position={[-19+(i%6)*7.5,.2,9.2]} scale={.42}/>)}
         <OperationalTiles zoneId="cultivation"/>
         <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
