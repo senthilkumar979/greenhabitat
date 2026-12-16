@@ -708,3 +708,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept the new access pads and service strips within the livestock-zone envelope and away from the current illustrative goat placements.
 
 **Scope and limitations:** all new elements are conceptual visual placeholders. Hardstanding does not establish floor gradients, drainage, manure collection, slip resistance, clean / dirty separation, vehicle access or wash-down management. The stores do not define feed storage capacity, pest control, fire separation or building compliance. Water-point geometry does not specify plumbing, potable-water separation, flow, pressure, backflow protection or wastewater disposal. Pen gates do not establish safe handling design, containment or animal-welfare compliance. No animal capacity or operational SOP is validated.
+
+
+## Batch 39 — internal access paths and zone connections
+
+- Added six conceptual pedestrian / light-service path links: poultry-house entry, livestock shelter service frontage, private-villa approach, utilities-building frontage, pond south-bank inspection landing and greenhouse entry.
+- Used a consistent compacted-path surface with restrained edge definition so the links read as a connected site circulation layer in the 3D scene.
+- Kept the routes within their respective zone envelopes or the existing candidate mobility corridor, and positioned them against existing entrance / service points without changing buildings, animal placements, zone bounds or the main-road geometry.
+- No new vehicle roads, crossings, ramps, steps, kerbs, gradients or drainage routes were introduced.
+
+**Scope and limitations:** these are conceptual visual alignments only, not a pedestrian-accessibility, occupational-safety, fire-access or vehicle-access design. Widths and finishes are illustrative; gradients, crossfalls, levels, turning areas, surface build-ups, slip resistance, lighting, drainage, clean / dirty separation, utility conflicts and safe separation from animals require site survey and competent design. The path network does not establish statutory access compliance or construction readiness.
