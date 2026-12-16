@@ -403,6 +403,34 @@ function CampusCirculation() {
   </group>
 }
 
+function CampusCourtyardLandscape() {
+  // Low planters and benches occupy the courtyard's open annulus, clear of the central feature.
+  const benchAngles=[0,Math.PI/2,Math.PI,Math.PI*1.5]
+  const planterAngles=[Math.PI/4,Math.PI*3/4,Math.PI*5/4,Math.PI*7/4]
+  return <group>
+    {benchAngles.map((angle,i)=>{
+      const x=Math.sin(angle)*6.35, z=Math.cos(angle)*6.35
+      return <group key={'courtyard-bench-'+i} position={[x,.0,z]} rotation={[0,angle,0]}>
+        <mesh position={[0,.42,0]} castShadow><boxGeometry args={[2.35,.16,.58]}/><meshStandardMaterial color="#927b5e" roughness={.88}/></mesh>
+        <mesh position={[0,.78,-.22]} castShadow><boxGeometry args={[2.35,.62,.12]}/><meshStandardMaterial color="#806b53" roughness={.9}/></mesh>
+        {[-.92,.92].map(side=><mesh key={side} position={[side,.2,0]}><boxGeometry args={[.12,.42,.48]}/><meshStandardMaterial color="#596b5d" metalness={.18}/></mesh>)}
+        <mesh position={[0,.09,0]}><boxGeometry args={[2.55,.08,.72]}/><meshStandardMaterial color="#b9ad96" roughness={1}/></mesh>
+      </group>
+    })}
+    {planterAngles.map((angle,i)=>{
+      const x=Math.sin(angle)*6.45, z=Math.cos(angle)*6.45
+      return <group key={'courtyard-planter-'+i} position={[x,0,z]} rotation={[0,angle,0]}>
+        <mesh position={[0,.22,0]} receiveShadow><boxGeometry args={[2.55,.44,1.35]}/><meshStandardMaterial color="#a28d70" roughness={1}/></mesh>
+        <mesh position={[0,.46,0]}><boxGeometry args={[2.32,.08,1.12]}/><meshStandardMaterial color="#554c3b" roughness={1}/></mesh>
+        {[-.72,0,.72].map((offset,j)=><group key={offset} position={[offset,.5,0]}>
+          <mesh position={[0,.32,0]} castShadow><sphereGeometry args={[.36,9,7]}/><meshStandardMaterial color={j%2?'#628653':'#527947'} roughness={1}/></mesh>
+          <mesh position={[.16,.48,.08]} castShadow><sphereGeometry args={[.23,8,7]}/><meshStandardMaterial color="#78965e" roughness={1}/></mesh>
+        </group>)}
+      </group>
+    })}
+  </group>
+}
+
 function Campus({active}:{active:boolean}) {
   const zone=getZoneRect('campus')
   return <group position={getSceneZoneCenter('campus')}>
@@ -411,6 +439,7 @@ function Campus({active}:{active:boolean}) {
     <mesh position={[0,.37,0]} rotation={[Math.PI/2,0,0]}><ringGeometry args={[9.2,10.2,80]}/><meshStandardMaterial color="#d6cdb9"/></mesh>
     <mesh position={[0,.14,0]}><cylinderGeometry args={[8.8,8.8,.2,64]}/><meshStandardMaterial color="#7f9b72"/></mesh>
     <CampusCirculation/>
+    <CampusCourtyardLandscape/>
     <mesh position={[0,.26,0]}><cylinderGeometry args={[3.8,3.8,.12,48]}/><meshStandardMaterial color="#6e9a9c"/></mesh>
     {Array.from({length:16},(_,i)=><CampusModule key={i} index={i} angle={i*Math.PI*2/16}/>)}
     {Array.from({length:8},(_,i)=>{
