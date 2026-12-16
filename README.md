@@ -649,3 +649,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept all additions within the existing building / greenhouse / shelter envelopes; no site zones or animal placements were changed.
 
 **Scope and limitations:** interior objects are visual placeholders, not architectural, structural, MEP, fire-safety, accessibility, occupational-health or animal-welfare designs. Furniture counts do not establish occupancy or usable capacity. Greenhouse crop and irrigation geometry does not specify crop species, production, water demand, emitter rates or fertigation. Shelter bedding and hay objects do not define material, hygiene, fire risk, feed quantity, storage capacity or operating procedures. Professional design and site-specific validation remain necessary.
+
+## Batch 33 — site environment and circulation visual polish
+
+- Refined orchard / landscape tree silhouettes with layered canopy clusters, trunk base detail and rougher natural material response; existing tree positions and counts are unchanged.
+- Added restrained edge and dashed centre markings to the candidate main access road, plus simple parking-bay line placeholders to improve circulation readability.
+- Improved pond water material response and added static concentric surface highlights and small bank-edge reed placeholders.
+- Kept the existing site envelope, zone rectangles, circulation geometry, pond footprint and asset locations unchanged.
+
+**Scope and limitations:** these are presentation details only. Road markings do not establish road design, traffic control, turning clearance, accessible parking, fire access or statutory compliance. Parking lines are illustrative, not a capacity or layout approval. Pond highlights are static geometry, not a fluid simulation; reeds are generic placeholders, not selected species or a planting / ecological plan. Tree models do not identify species, maturity, root spread, shade performance or maintenance needs. Terrain remains flat; no surveyed levels, grading, drainage, soil or flood behaviour is modelled.
