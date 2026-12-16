@@ -108,3 +108,11 @@
 .crop-planning-foot{font-size:8px;line-height:1.5;color:#899487;margin:9px 0 0}
 @media(max-width:900px){.crop-planning-stats,.crop-capacity{grid-template-columns:repeat(2,minmax(0,1fr))}.crop-plot-grid{grid-template-columns:1fr}.crop-planning-columns{grid-template-columns:1fr}}
 @media(max-width:560px){.crop-planning{padding:11px}.crop-planning-head{flex-direction:column}.crop-harvest{grid-template-columns:1fr}}
+
+
+/* Phase 7: first-person farm walkthrough */
+.walk-hud{position:absolute;left:16px;top:66px;display:flex;flex-direction:column;gap:5px;max-width:min(390px,calc(100% - 32px));padding:11px 13px;border:1px solid #ffffffb8;border-radius:8px;background:#f8faf2e8;box-shadow:0 3px 12px #263b281c;color:#5e705e;font-size:9px;line-height:1.45;pointer-events:none}
+.walk-hud strong{font-size:9px;letter-spacing:1px;color:#35533b}
+.walk-hud span{font-size:9px}
+.scene-wrap canvas{touch-action:none}
+@media(max-width:560px){.walk-hud{top:62px;left:10px;padding:9px 10px}.walk-hud span{font-size:8px}}
