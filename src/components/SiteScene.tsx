@@ -153,8 +153,8 @@ function LivestockServiceYard() {
     {/* Distinct service hardstanding beside the shelter fronts; no drainage fall is implied. */}
     <mesh position={[-13,.105,2.2]} receiveShadow><boxGeometry args={[14,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
     <mesh position={[3,.105,2.2]} receiveShadow><boxGeometry args={[13,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
-    {[-19,-16,-13,-10,-7].map(x=><mesh key={'cattle-service-joint-'+x} position={[x,.195,3.8]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
-    {[-2,1,4,7,10].map(x=><mesh key={'goat-service-joint-'+x} position={[x,.195,3.8]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
+    {[-19,-16,-13,-10,-7].map(x=><mesh key={'cattle-service-joint-'+x} position={[x,.195,2.2]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
+    {[-2,1,4,7,10].map(x=><mesh key={'goat-service-joint-'+x} position={[x,.195,2.2]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
     {/* Feed-store / tool-store visual props are kept as loose, non-structural objects. */}
     <group position={[-22,.0,-8]}>
       <mesh position={[0,.7,0]} castShadow><boxGeometry args={[2.8,1.4,2.0]}/><meshStandardMaterial color="#a68b62" roughness={1}/></mesh>
