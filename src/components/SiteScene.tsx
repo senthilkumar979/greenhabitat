@@ -429,8 +429,17 @@ function Greenhouse({position}:{position:[number,number,number]}) {
 }
 function CropBeds() {
   return <group>
+    {/* Compacted-earth service strips separate the raised beds; all levels are illustrative. */}
+    {[-6,-2,2,6].map((z,i)=><mesh key={'cultivation-path-'+i} position={[-11,.095,z]} receiveShadow>
+      <boxGeometry args={[21,.07,1.75]}/><meshStandardMaterial color="#b5a17b" roughness={1}/>
+    </mesh>)}
     {Array.from({length:4},(_,row)=><group key={row} position={[-11,.18,-8+row*4]}>
-      <mesh><boxGeometry args={[21,.22,1.45]}/><meshStandardMaterial color={row%2?'#9c895f':'#a99469'}/></mesh>
+      {/* Raised soil bed, dark topsoil and simple retaining-edge cues. */}
+      <mesh receiveShadow><boxGeometry args={[21,.22,1.45]}/><meshStandardMaterial color={row%2?'#9c895f':'#a99469'} roughness={1}/></mesh>
+      <mesh position={[0,.125,0]}><boxGeometry args={[20.72,.035,1.22]}/><meshStandardMaterial color="#574a35" roughness={1}/></mesh>
+      {[-1,1].map(side=><mesh key={'bed-edge-'+side} position={[0,.16,side*.69]}><boxGeometry args={[21,.24,.09]}/><meshStandardMaterial color="#806044" roughness={1}/></mesh>)}
+      <mesh position={[0,.16,-.48]}><boxGeometry args={[20.4,.035,.035]}/><meshStandardMaterial color="#b6a477" roughness={1}/></mesh>
+      <mesh position={[0,.16,.48]}><boxGeometry args={[20.4,.035,.035]}/><meshStandardMaterial color="#b6a477" roughness={1}/></mesh>
       {Array.from({length:12},(_,i)=><group key={i} position={[-9.4+i*1.7,.18,0]}>
         <mesh position={[0,.42,0]}><cylinderGeometry args={[.055,.075,.72,6]}/><meshStandardMaterial color="#47784a"/></mesh>
         <mesh position={[-.16,.58,0]} rotation={[0,0,-.55]}><sphereGeometry args={[.22,7,6]}/><meshStandardMaterial color="#6e9a58"/></mesh>
