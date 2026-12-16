@@ -595,3 +595,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Selecting an asset opens contextual details and scope limitations in the site explorer panel; clearing the selection returns to the zone details.
 - Asset selection is client-side and uses hardcoded metadata. It does not write to the operations ledger or represent live equipment status.
 - The model remains conceptual. Asset dimensions, structural design, capacity, safety, animal welfare and statutory compliance require site-specific professional validation.
+
+
+## Batch 27 — Architectural detail pass
+
+- Added repeated roof seam / rib details and eave fascia accents to the shared gable-roof building primitive.
+- Added intermediate support posts to the open-sided livestock shelter concepts.
+- Added entrance-door, glazing-mullion and canopy details to the radial campus modules.
+- Added greenhouse glazing mullions, horizontal framing rails and pitched-roof rafters.
+- All details are visual enhancements only; no material specification, structural sizing, construction detail, weather performance or code compliance is implied.

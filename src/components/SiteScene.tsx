@@ -46,6 +46,13 @@ function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:
     <mesh position={[0,h+rise/3,-d/2-.012]} rotation={[0,Math.PI,0]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
     <mesh position={[-w/4,h+rise/2,0]} rotation={[0,0,roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
     <mesh position={[w/4,h+rise/2,0]} rotation={[0,0,-roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
+    {[-1,1].flatMap(side=>Array.from({length:5},(_,i)=>{
+      const x=side*(w/2-(i+1)*w/12)
+      const y=h+rise*(1-Math.abs(x)/(w/2))+.12
+      return <mesh key={'roof-rib-'+side+'-'+i} position={[x,y,0]}><boxGeometry args={[.045,.055,d+.58]}/><meshStandardMaterial color="#35483e" roughness={.72}/></mesh>
+    }))}
+    <mesh position={[0,h+rise+.08,d/2+.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color="#394b40"/></mesh>
+    <mesh position={[0,h+rise+.08,-d/2-.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color="#394b40"/></mesh>
     <mesh position={[0,1.12,d/2+.075]}><boxGeometry args={[doorWidth,2.24,.12]}/><meshStandardMaterial color="#66513d"/></mesh>
     {[-1,1].map(side=><group key={side}>
       <mesh position={[side*w*.32, h*.58, d/2+.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
@@ -60,6 +67,7 @@ function LivestockShelter({x,z,width,depth,kind}:{x:number;z:number;width:number
   const troughLength=width*.72
   return <group position={[x,0,z]}>
     {[-1,1].flatMap(side=>[-1,1].map(end=><mesh key={side+'-'+end} position={[side*(width/2-.2),1.55,end*(depth/2-.2)]}><boxGeometry args={[.18,3.1,.18]}/><meshStandardMaterial color="#6b705f"/></mesh>))}
+    {[-1,1].flatMap(side=>[-1,1].map(end=><mesh key={'mid-post-'+side+'-'+end} position={[side*(width/4),1.55,end*(depth/2-.2)]}><boxGeometry args={[.14,3.1,.14]}/><meshStandardMaterial color="#777968"/></mesh>))}
     <mesh position={[0,3.15,0]} rotation={[0,0,.035]} castShadow><boxGeometry args={[width+.7,.2,depth+.7]}/><meshStandardMaterial color={roofColor} roughness={.82}/></mesh>
     <mesh position={[0,3.0,0]}><boxGeometry args={[width+.45,.12,depth+.45]}/><meshStandardMaterial color="#b9ad91"/></mesh>
     <mesh position={[0,.9,-depth/2+.12]}><boxGeometry args={[width-.4,1.65,.16]}/><meshStandardMaterial color="#c3b89f"/></mesh>
@@ -149,6 +157,10 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
     {[-1,1].map(side=><mesh key={'front-'+side} position={[side*1.55,1.65,-depth/2+.08]}><boxGeometry args={[1.1,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
     <mesh position={[0,1.65,-depth/2+.08]}><boxGeometry args={[1.95,1.15,.16]}/><meshStandardMaterial color="#b9c9b8"/></mesh>
+    {[-.62,.62].map(x=><mesh key={'glazing-mullion-'+x} position={[x,1.65,-depth/2+.17]}><boxGeometry args={[.055,1.15,.045]}/><meshStandardMaterial color="#607a70"/></mesh>)}
+    <mesh position={[0,1.12,depth/2+.11]}><boxGeometry args={[.98,2.08,.12]}/><meshStandardMaterial color="#78664f" roughness={.78}/></mesh>
+    <mesh position={[0,2.22,depth/2+.19]}><boxGeometry args={[1.18,.12,.32]}/><meshStandardMaterial color="#536d5b"/></mesh>
+    <mesh position={[.34,1.1,depth/2+.19]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
     <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
     <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
@@ -207,6 +219,9 @@ function Greenhouse({position}:{position:[number,number,number]}) {
     <mesh position={[0,wallHeight/2,0]}><boxGeometry args={[width,wallHeight,depth]}/><primitive object={glass} attach="material"/></mesh>
     {[-1,1].map(side=><mesh key={side} position={[side*width/2,wallHeight/2,0]}><boxGeometry args={[.12,wallHeight,depth]}/><primitive object={frame} attach="material"/></mesh>)}
     {[-1,1].map(side=><mesh key={'end-'+side} position={[0,wallHeight/2,side*depth/2]}><boxGeometry args={[width,wallHeight,.12]}/><primitive object={frame} attach="material"/></mesh>)}
+    {[-1,0,1].map(x=><mesh key={'greenhouse-mullion-'+x} position={[x*width*.25,wallHeight/2,depth/2+.07]}><boxGeometry args={[.075,wallHeight,.08]}/><primitive object={frame} attach="material"/></mesh>)}
+    {[-1,1].map(side=><mesh key={'greenhouse-rail-'+side} position={[0,wallHeight*.72,side*depth/2+.07]}><boxGeometry args={[width,.07,.08]}/><primitive object={frame} attach="material"/></mesh>)}
+    {[-1,1].map(side=><mesh key={'greenhouse-roof-rafter-'+side} position={[side*width/4,wallHeight+roofRise/2,0]} rotation={[0,0,side*Math.atan2(roofRise,width/2)]}><boxGeometry args={[.09,.1,depth+.12]}/><primitive object={frame} attach="material"/></mesh>)}
     <mesh position={[-width/4,wallHeight+roofRise/2,0]} rotation={[0,0,Math.atan2(roofRise,width/2)]}><boxGeometry args={[Math.sqrt((width/2)**2+roofRise**2),.12,depth]}/><primitive object={glass} attach="material"/></mesh>
     <mesh position={[width/4,wallHeight+roofRise/2,0]} rotation={[0,0,-Math.atan2(roofRise,width/2)]}><boxGeometry args={[Math.sqrt((width/2)**2+roofRise**2),.12,depth]}/><primitive object={glass} attach="material"/></mesh>
     <mesh position={[0,wallHeight+roofRise+.05,0]}><boxGeometry args={[.14,.14,depth+.2]}/><primitive object={frame} attach="material"/></mesh>
