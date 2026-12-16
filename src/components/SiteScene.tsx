@@ -348,6 +348,15 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     <mesh position={[0,.19,-depth/2-.24]}><boxGeometry args={[1.22,.08,.42]}/><meshStandardMaterial color="#9b8a6b" roughness={1}/></mesh>
     <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
     <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
+    {/* Exterior glazing receives a restrained frame and mullion grid; the wall remains closed. */}
+    <group position={[0,2.0,depth/2+.052]}>
+      <mesh position={[0,.46,0]}><boxGeometry args={[1.94,.075,.09]}/><meshStandardMaterial color="#536d5b" metalness={.18} roughness={.62}/></mesh>
+      <mesh position={[0,-.46,0]}><boxGeometry args={[1.94,.075,.09]}/><meshStandardMaterial color="#536d5b" metalness={.18} roughness={.62}/></mesh>
+      {[-.96,.96].map(x=><mesh key={'window-side-frame-'+x} position={[x,0,0]}><boxGeometry args={[.075,.98,.09]}/><meshStandardMaterial color="#536d5b" metalness={.18} roughness={.62}/></mesh>)}
+      {[-.32,.32].map(x=><mesh key={'window-mullion-'+x} position={[x,0,.012]}><boxGeometry args={[.045,.84,.075]}/><meshStandardMaterial color="#657d70" metalness={.16} roughness={.62}/></mesh>)}
+      <mesh position={[0,0,.012]}><boxGeometry args={[1.84,.045,.075]}/><meshStandardMaterial color="#657d70" metalness={.16} roughness={.62}/></mesh>
+      <mesh position={[0,-.53,.015]}><boxGeometry args={[2.02,.08,.16]}/><meshStandardMaterial color="#b9ad91" roughness={.86}/></mesh>
+    </group>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
       <mesh position={[0,.55,0]}><boxGeometry args={[1.15,.12,.62]}/><meshStandardMaterial color="#987c5d"/></mesh>
       {[-.48,.48].flatMap(dx=>[-.22,.22].map(dz=><mesh key={dx+'-'+dz} position={[dx,.28,dz]}><boxGeometry args={[.06,.55,.06]}/><meshStandardMaterial color="#5b655b"/></mesh>))}
