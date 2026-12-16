@@ -10,6 +10,7 @@ import { getSceneRectCenter, getSceneZoneCenter, getZoneRect } from '../domain/s
 import { getOperationalBuffers, getOperationalSubzones } from '../domain/site/site.operations'
 import { CropHandlingShed, LivestockStoreBuildings, PondEquipmentShelter, PoultryServiceAnnex, UtilitiesWorkshopFacade } from './FarmArchitecture'
 import { CompostBays, FeedDistribution, GreenhouseWorkstation, LoadingRamp, PoultryBiosecurity } from './Phase3FarmOperations'
+import { BackupPowerSystem, BorewellAndTreatment, IrrigationManifold, LivestockDrainage, PondMonitoring } from './Phase4Infrastructure'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
 type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
@@ -674,6 +675,7 @@ function Pond({active}:{active:boolean}) {
     <mesh position={[zone.width/2-5,.5,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[1.25,1.5,32]}/><meshStandardMaterial color="#b6d2c7" transparent opacity={.45}/></mesh>
     {fishPositions.map(([x,z],i)=><mesh key={i} position={[x,.5,z]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[.62,20]}/><meshStandardMaterial color="#4e8265"/></mesh>)}
     <PondEquipmentShelter/>
+    <PondMonitoring/>
     <Label active={active}>800 m² POND · 400 FISH TARGET · CONCEPT</Label>
   </group>
 }
@@ -856,7 +858,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/><AssetTarget id="cattle-shelter" position={[-13,2,-3]} size={[13,4,10]} onSelect={onAssetSelect} active={selectedAsset==='cattle-shelter'}/>
         <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/><AssetTarget id="goat-shelter" position={[3,2,-3]} size={[9,4,8]} onSelect={onAssetSelect} active={selectedAsset==='goat-shelter'}/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
-        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/><LoadingRamp/><CompostBays/><FeedDistribution/>
+        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/><LoadingRamp/><CompostBays/><FeedDistribution/><LivestockDrainage/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
         {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
@@ -869,7 +871,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <Pad x={0} z={0} w={cultivation.width} d={cultivation.depth} color="#9eae7a" active={cultivationActive}/>
         <CropBeds/>
         <Greenhouse position={[13,.18,-4.8]} /><AssetTarget id="greenhouse" position={[13,2,-4.8]} size={[10,4.5,6]} onSelect={onAssetSelect} active={selectedAsset==='greenhouse'}/>
-        <CropHandlingShed/><GreenhouseWorkstation/>
+        <CropHandlingShed/><GreenhouseWorkstation/><IrrigationManifold/>
         {Array.from({length:6},(_,i)=><Tree key={i} position={[-19+(i%6)*7.5,.2,9.2]} scale={.42}/>)}
         <OperationalTiles zoneId="cultivation"/>
         <Label active={cultivationActive}>FODDER + CULTIVATION · 1,249 m²</Label>
@@ -922,12 +924,13 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
           <Label>PUMP / FILTER SKID · CONCEPT</Label>
         </group>
         <WaterValve position={[13,.58,-4.1]} label="TANK HEADER VALVE"/>
+        <BorewellAndTreatment/><BackupPowerSystem/>
         <AssetTarget id="water-storage" position={[10.5,2,-3]} size={[11,4,5]} onSelect={onAssetSelect} active={selectedAsset==='water-storage'}/><Label active={utilitiesActive}>WATER · SOLAR · STORAGE</Label>
       </group>
     </SceneZone>
 
     <SceneZone id="mobility" active={selected==='mobility'} onSelect={onSelect}>
-      <MobilityTile rect={road} color="#4d91a6" label="5 m MAIN ACCESS ROAD"/>
+      <MobilityTile rect={road} color="#17191c" label="5 m MAIN ACCESS ROAD"/>
       <MobilityTile rect={parking} color="#9ba5a2" label="PARKING · 20 × 18 m"/>
       <MobilityTile rect={turning} color="#367d91" label="TURNING HEAD · 18 × 18 m"/>
     </SceneZone>

@@ -103,7 +103,7 @@ export default function SitePlan2D() {
 
       <rect x={toX(CLEAR+road.x)} y={toY(CLEAR+road.y+road.depth)}
         width={road.width/SIDE*720} height={road.depth/SIDE*720}
-        fill="#4d91a6" fillOpacity=".82" stroke="#245f75" strokeWidth="2" />
+        fill="#17191c" fillOpacity=".96" stroke="#08090a" strokeWidth="2" />
       <text x={toX(CLEAR+road.x+road.width/2)} y={toY(CLEAR+road.y+road.depth/2)}
         textAnchor="middle" className="plan2d-dims"
         transform={'rotate(-90 ' + toX(CLEAR+road.x+road.width/2) + ' ' + toY(CLEAR+road.y+road.depth/2) + ')'}>
