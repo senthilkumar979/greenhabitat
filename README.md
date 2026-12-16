@@ -769,3 +769,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the single north-side everyday campus gateway, closed outward-facing room walls, all 16 room modules, existing internal circulation, courtyard layout and 28 ODC desk placeholders.
 
 **Scope and limitations:** plaques and threshold strips are conceptual visual details only. Room numbering is a scene-level identifier, not an approved room schedule or wayfinding strategy. Threshold geometry does not establish step-free access, door clear width, accessible hardware, fire-door rating, escape capacity, egress travel distance, or statutory compliance. Validate door swings, clearances, accessibility and fire strategy with the campus architect and competent local specialists.
+
+
+## Batch 45 — campus exterior window framing
+
+- Added perimeter frames, vertical mullions, a horizontal glazing divider and a shallow sill to the exterior-facing window of each campus room module.
+- Kept the glazing on the outward-facing wall; that wall remains closed and contains no room entrance.
+- Preserved all inward-facing room doors, room plaques, threshold details, the single north-side everyday campus gateway, 16 room modules, internal courtyard circulation and 28 ODC desk placeholders.
+
+**Scope and limitations:** window frames and glazing divisions are conceptual visual details only. They do not specify glass build-up, safety glazing, thermal performance, solar control, ventilation, weatherproofing, fire performance, fall protection, structural support or code compliance. The existing glazing panel is a visual overlay and does not model a verified wall opening or construction assembly. Confirm daylight, ventilation, energy, fire and façade requirements through architectural design.
