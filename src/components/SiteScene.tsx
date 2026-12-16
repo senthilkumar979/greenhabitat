@@ -637,7 +637,11 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         </group>
         <PipeRun points={[[-6,.22,5],[-10,.22,5],[-10,.22,-3],[-12,.22,-3]]} color="#c18a48"/>
         <PipeRun points={[[-12,.22,-3],[-12,.22,0]]} color="#c18a48"/>
-        <WaterValve position={[-10,.22,5]} label="PV DC ISOLATION · CONCEPT"/>
+        <group position={[-10,.22,5]}>
+          <mesh position={[0,.22,0]}><boxGeometry args={[.42,.44,.28]}/><meshStandardMaterial color="#d5d9ce" metalness={.18}/></mesh>
+          <mesh position={[0,.52,.16]} rotation={[0,0,-.55]}><boxGeometry args={[.08,.42,.08]}/><meshStandardMaterial color="#c18a48" metalness={.25}/></mesh>
+          <Label>PV DC ISOLATOR · CONCEPT</Label>
+        </group>
         <group position={[8,0,-3]}>
           {[0,1].map(i=><group key={i} position={[i*5,0,0]}>
             <mesh position={[0,1.7,0]} castShadow><cylinderGeometry args={[1.45,1.45,3.4,24]}/><meshStandardMaterial color="#d5e0dc" metalness={.25} roughness={.32}/></mesh>
