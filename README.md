@@ -839,3 +839,38 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved all 16 room modules, 28 ODC desk placeholders, inward-facing room doors, closed outward-facing room walls, the single north-side everyday campus gateway and internal courtyard circulation.
 
 **Scope and limitations:** all furniture, lighting, finishes and outdoor seating are conceptual visual elements. Point lights are presentation lighting, not a photometric or electrical design. No room occupancy, furniture ergonomics, accessible clearances, acoustic performance, fire rating, emergency egress, structural design, daylight, energy performance, material specification, drainage or statutory compliance is validated. The entry alcoves are kept beside, not across, the single everyday arrival route. Confirm final room schedules, furniture, accessibility and fire strategy with the campus architect and competent local specialists.
+
+
+## Phase 2 — Batches 56–60: farm architecture
+
+This phase adds a coordinated architectural pass to the existing farm zones without changing the site geometry or programme counts.
+
+### Batch 56 — livestock stores
+- Upgraded the two existing livestock-zone store placeholders into enclosed gable-roof outbuildings.
+- Added visible doors, glazed openings, roof ridges, roof edges and base transitions.
+- Retained their existing placeholder positions and the cattle/goat shelter and pen envelopes.
+
+### Batch 57 — poultry service annex
+- Added a compact egg-collection / entry-hygiene annex beside the existing hen-house service area.
+- Kept the hen house, four paddock footprints, walkway and 50-hen illustrative scenario unchanged.
+- The annex is a spatial placeholder, not a validated clean/dirty workflow or biosecurity design.
+
+### Batch 58 — pond equipment shelter
+- Added a small enclosed equipment shelter on the pond's outer bank margin, separate from the water footprint in the conceptual scene.
+- Retained the existing pond outline, water footprint, inlet/outlet placeholders, filter skid, aerator and fish scenario.
+- No filtration capacity, electrical protection, water-quality process or safe service clearance is established.
+
+### Batch 59 — crop handling / potting shed
+- Added a compact crop-handling and potting outbuilding east of the greenhouse.
+- Preserved the greenhouse footprint, growing beds, cultivation rows and orchard placeholders.
+- No food-grade handling, cold storage, wash-water, pest-control or post-harvest process is specified.
+
+### Batch 60 — utilities workshop facade
+- Added a covered workshop entrance, louvre cues and a small approach apron to the existing utilities building.
+- Preserved the utilities building footprint, PV placeholders, tanks, cabinets and schematic distribution routes.
+- No structural, fire, electrical, ventilation or equipment-clearance design is implied.
+
+### Phase 2 validation limits
+All new structures are conceptual Three.js massing and facade details. Their positions are constrained to the current zone envelopes, but no surveyed setting-out, building-code review, structural design, foundations, fire separation, accessible clearances, ventilation design, drainage, utility coordination, animal-welfare assessment or operational workflow validation has been completed. Do not use these visuals as construction drawings or evidence of regulatory compliance.
+
+No Supabase, authentication, persistence or backend changes were made. The project remains on hardcoded/static configuration as requested.
