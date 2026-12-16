@@ -667,3 +667,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept the overall site terrain flat rather than inventing elevations or slopes without survey data.
 
 **Scope and limitations:** all bed heights, soil layers and path finishes are visual placeholders, not measured construction levels, soil horizons, retaining design, accessibility assessment or agronomic specifications. No surface-water arrows, swales, drains or runoff routes have been added: a directional drainage visual would imply unsupported fall directions and discharge points without a topographic survey, soil infiltration assessment and drainage design. The site has no surveyed levels or validated grading model.
+
+
+## Batch 35 — pond and water-infrastructure visual pass
+
+- Added more legible shallow gravel-shelf and stone transitions around the conceptual pond bank.
+- Added visible low-level outlets from the two existing storage-tank placeholders, a shared header, an isolation valve and a compact pump / filter skid placeholder in the utilities zone.
+- Added schematic distribution corridors from the utilities area toward the pond inlet and the cultivation greenhouse, with visible branch / isolation-valve placeholders.
+- Kept the existing pond footprint, site zones, building envelopes, tank count, greenhouse position and animal / crop placements unchanged.
+
+**Scope and limitations:** all new pipework, valves, pump / filter equipment and bank details are visual placeholders only. The depicted routes are not surveyed or coordinated with underground services, foundations, roads, drainage, access or planting. Pipe diameters, materials, burial depth, gradients, flow, pressure, pump duty, filtration performance, water quality, tank capacity, backflow prevention, disinfection, irrigation zoning and electrical protection are not specified. The model does not establish potable-water separation, cross-connection control, pond turnover, fish-system performance or irrigation adequacy. Hydraulic design requires verified source yield, demand profiles, water-quality testing, site levels, utility coordination and competent mechanical / civil / electrical design.
