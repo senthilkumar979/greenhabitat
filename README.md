@@ -808,3 +808,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the single north-side everyday campus gateway, all inward-facing room doors, 16 room modules, internal courtyard circulation, window shading and 28 ODC desk placeholders.
 
 **Scope and limitations:** gutters, downpipes and outlet bends are visual placeholders only. No roof falls, catchment calculations, rainfall intensity, gutter sizing, pipe diameter validation, overflow provision, discharge destination, storage connection, waterproofing, maintenance access or stormwater compliance is designed. Do not treat these details as an operational rainwater-harvesting system; confirm the roof drainage strategy through site-specific civil and architectural design.
+
+
+## Batch 49 — campus interior acoustic ceiling detail
+
+- Added six conceptual acoustic ceiling rafts to each of the 16 campus room modules.
+- Added slim ceiling-edge trim to make the interior ceiling plane more legible in close views.
+- Kept the existing central ceiling-light fitting clear and preserved room furniture, exterior facade details, window shading and roof-edge rainwater placeholders.
+- Preserved the single north-side everyday campus gateway, all courtyard-facing room doors, 16 room modules, internal courtyard circulation and 28 ODC desk placeholders.
+
+**Scope and limitations:** ceiling rafts and trim are visual placeholders only. They do not specify acoustic absorption, reverberation performance, fire classification, smoke behaviour, suspension systems, seismic restraint, maintenance access, lighting levels, ventilation, sprinkler coordination or statutory compliance. Confirm ceiling systems and services coordination through architectural, acoustic, fire and building-services design.
