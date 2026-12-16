@@ -7,15 +7,15 @@ function Marker({children,position}:{children:string;position:[number,number,num
 }
 
 export function LoadingRamp() {
-  return <group position={[-20,0,8.5]}>
+  return <group position={[-22.5,0,8.5]}>
     {/* Low approach apron, sloped loading deck and guarded side rails. */}
-    <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[5.2,.22,4.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
-    <mesh position={[0,.62,-.65]} rotation={[-.16,0,0]} castShadow><boxGeometry args={[2.5,.18,3.8]}/><meshStandardMaterial color="#b9ad91" roughness={.9}/></mesh>
+    <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[3.8,.22,4.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
+    <mesh position={[0,.62,-.65]} rotation={[-.16,0,0]} castShadow><boxGeometry args={[2.2,.18,3.8]}/><meshStandardMaterial color="#b9ad91" roughness={.9}/></mesh>
     {[-1,1].map(side=><group key={side}>
-      <mesh position={[side*1.35,.88,-.65]} rotation={[-.16,0,0]}><boxGeometry args={[.12,.62,3.8]}/><meshStandardMaterial color="#806548"/></mesh>
+      <mesh position={[side*1.15,.88,-.65]} rotation={[-.16,0,0]}><boxGeometry args={[.12,.62,3.8]}/><meshStandardMaterial color="#806548"/></mesh>
       {[-2.1,-1.2,-.3,.6,1.5].map(z=><mesh key={z} position={[side*1.35,.5,z]}><boxGeometry args={[.16,.16,.16]}/><meshStandardMaterial color="#6d755e"/></mesh>)}
     </group>)}
-    <mesh position={[0,.48,-2.05]}><boxGeometry args={[2.8,.82,.16]}/><meshStandardMaterial color="#806548"/></mesh>
+    <mesh position={[0,.48,-2.05]}><boxGeometry args={[2.4,.82,.16]}/><meshStandardMaterial color="#806548"/></mesh>
     <mesh position={[0,.48,1.45]}><boxGeometry args={[2.8,.82,.16]}/><meshStandardMaterial color="#806548"/></mesh>
     <mesh position={[0,.2,2.25]}><boxGeometry args={[3.6,.16,1.2]}/><meshStandardMaterial color="#c2b69a" roughness={1}/></mesh>
     <Marker position={[0,2.0,-.4]}>LIVESTOCK LOADING RAMP · CONCEPT</Marker>
@@ -40,15 +40,15 @@ export function CompostBays() {
 }
 
 export function FeedDistribution() {
-  return <group position={[-21,0,1.1]}>
-    {[ -1.35,1.35 ].map((x,i)=><group key={x} position={[x,0,0]}>
+  return <group position={[-22.6,0,1.1]}>
+    {[ -1.15,1.15 ].map((x,i)=><group key={x} position={[x,0,0]}>
       <mesh position={[0,1.15,0]} castShadow><cylinderGeometry args={[.72,.84,2.3,16]}/><meshStandardMaterial color="#b7b9a7" roughness={.65}/></mesh>
       <mesh position={[0,2.34,0]}><coneGeometry args={[.78,.42,16]}/><meshStandardMaterial color="#657a6b" roughness={.75}/></mesh>
       <mesh position={[0,.18,0]}><cylinderGeometry args={[.88,.88,.18,16]}/><meshStandardMaterial color="#657a6b"/></mesh>
       <mesh position={[0,.25,.82]}><boxGeometry args={[.58,.22,.35]}/><meshStandardMaterial color="#8c9b8c"/></mesh>
       <Marker position={[0,2.95,0]}>{i===0?'CATTLE FEED':'GOAT FEED'}</Marker>
     </group>)}
-    <mesh position={[0,.12,2.0]}><boxGeometry args={[5.8,.2,1.1]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
+    <mesh position={[0,.12,2.0]}><boxGeometry args={[4.0,.2,1.1]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
     <Marker position={[0,3.3,2.0]}>COVERED FEED DISPENSING POINTS · CONCEPT</Marker>
   </group>
 }
