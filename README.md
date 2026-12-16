@@ -604,3 +604,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Added entrance-door, glazing-mullion and canopy details to the radial campus modules.
 - Added greenhouse glazing mullions, horizontal framing rails and pitched-roof rafters.
 - All details are visual enhancements only; no material specification, structural sizing, construction detail, weather performance or code compliance is implied.
+
+
+## Batch 28 — Poultry interior, pathways and site lighting
+
+- Added illustrative poultry-house interior fixtures: roost bars, nest-box placeholders, feeders and drinkers.
+- Added a conceptual service walkway between the poultry-house / paddock areas, with repeated paving slabs.
+- Added low-detail light-pole fixtures around the campus perimeter and poultry service area to make circulation legible in the 3D view.
+- These objects are visual placeholders only. They do not specify poultry stocking density, perch/nest ratios, equipment selection, lighting levels, electrical circuits, path gradients, accessibility, fire access or animal-welfare compliance.
+- Lighting output, lux levels, glare, energy use, pole foundations, cable routing and electrical protection are not modelled. Site-specific design and validation are required.
