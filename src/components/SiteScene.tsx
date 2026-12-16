@@ -323,7 +323,7 @@ function OperationalTiles({zoneId}:{zoneId:'livestock'|'poultry'|'cultivation'})
 }
 
 function CampusModule({angle,index}:{angle:number;index:number}) {
-  const width=4.2, depth=5.1
+  const width=3.6, depth=5.1
   const isOffice=index<7
   const isClassroom=index===7 || index===8
   const moduleName=isOffice?'ODC WORKSPACE':isClassroom?'TRAINING ROOM':index===9?'CONFERENCE':index===10?'RECEPTION':index===11?'LIBRARY':'SUPPORT'
@@ -331,12 +331,13 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[width,.24,depth]}/><meshStandardMaterial color="#c8c0af"/></mesh>
     <mesh position={[0,1.65,depth/2-.08]}><boxGeometry args={[width,3.05,.16]}/><meshStandardMaterial color="#ded9ca"/></mesh>
     {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
-    {[-1,1].map(side=><mesh key={'front-'+side} position={[side*1.55,1.65,-depth/2+.08]}><boxGeometry args={[1.1,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
-    <mesh position={[0,1.65,-depth/2+.08]}><boxGeometry args={[1.95,1.15,.16]}/><meshStandardMaterial color="#b9c9b8"/></mesh>
-    {[-.62,.62].map(x=><mesh key={'glazing-mullion-'+x} position={[x,1.65,-depth/2+.17]}><boxGeometry args={[.055,1.15,.045]}/><meshStandardMaterial color="#607a70"/></mesh>)}
-    <mesh position={[0,1.12,depth/2+.11]}><boxGeometry args={[.98,2.08,.12]}/><meshStandardMaterial color="#78664f" roughness={.78}/></mesh>
-    <mesh position={[0,2.22,depth/2+.19]}><boxGeometry args={[1.18,.12,.32]}/><meshStandardMaterial color="#536d5b"/></mesh>
-    <mesh position={[.34,1.1,depth/2+.19]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
+    {[-1,1].map(side=><mesh key={'inner-wall-'+side} position={[side*1.22,1.65,-depth/2+.08]}><boxGeometry args={[.96,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
+    {/* Room doors face the shared internal courtyard; the outward-facing wall remains closed. */}
+    <mesh position={[0,1.08,-depth/2+.08]}><boxGeometry args={[1.0,2.12,.13]}/><meshStandardMaterial color="#78664f" roughness={.78}/></mesh>
+    {[-.56,.56].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,-depth/2+.02]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+    <mesh position={[0,2.25,-depth/2+.02]}><boxGeometry args={[1.22,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
+    <mesh position={[0,2.68,-depth/2+.08]}><boxGeometry args={[1.15,.55,.12]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
+    <mesh position={[.36,1.1,-depth/2-.015]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
     <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
     <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
@@ -369,7 +370,7 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
       <mesh position={[0,1.22,-.45]}><boxGeometry args={[2.5,.08,.72]}/><meshStandardMaterial color="#b49a72"/></mesh>
       <mesh position={[0,1.15,1.15]}><boxGeometry args={[.55,.65,.55]}/><meshStandardMaterial color="#536d5b"/></mesh>
     </>}
-    {index===11 && [-1,1].map(side=><group key={'library-shelf-'+side} position={[side*1.72,.0,-.55]}>
+    {index===11 && [-1,1].map(side=><group key={'library-shelf-'+side} position={[side*1.5,.0,-.55]}>
       <mesh position={[0,1.15,0]}><boxGeometry args={[.28,2.25,2.7]}/><meshStandardMaterial color="#806548"/></mesh>
       {[.45,1.05,1.65].map(y=><mesh key={y} position={[0,y,0]}><boxGeometry args={[.42,.07,2.7]}/><meshStandardMaterial color="#a98a62"/></mesh>)}
       {Array.from({length:8},(_,i)=><mesh key={'book-'+i} position={[0,.68+(i%3)*.6,-1.05+i*.3]}><boxGeometry args={[.2,.36,.2]}/><meshStandardMaterial color={['#9b5948','#526e76','#b39b68'][i%3]}/></mesh>)}
@@ -383,23 +384,21 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
   </group>
 }
 function CampusCirculation() {
-  // A continuous pedestrian loop outside the radial room fronts, with short links to each module.
+  // The internal courtyard ring is the shared loop; short links reach each inward-facing room door.
   return <group>
-    <mesh position={[0,.37,0]} rotation={[-Math.PI/2,0,0]}>
-      <ringGeometry args={[16.0,17.1,96]}/>
-      <meshStandardMaterial color="#c2b69a" roughness={1}/>
-    </mesh>
     {Array.from({length:16},(_,i)=>{
-      const angle=i*Math.PI*2/16
-      const x=Math.sin(angle)*16.0
-      const z=Math.cos(angle)*16.0
+      const angle=Math.PI*16/180+i*(Math.PI*328/180/15)
+      const x=Math.sin(angle)*10.0
+      const z=Math.cos(angle)*10.0
       return <group key={'campus-walk-link-'+i} position={[x,.38,z]} rotation={[0,angle,0]}>
-        <mesh receiveShadow><boxGeometry args={[1.25,.12,1.35]}/><meshStandardMaterial color="#c2b69a" roughness={1}/></mesh>
-        <mesh position={[-.57,.068,0]}><boxGeometry args={[.045,.025,1.28]}/><meshStandardMaterial color="#887f6b" roughness={1}/></mesh>
-        <mesh position={[.57,.068,0]}><boxGeometry args={[.045,.025,1.28]}/><meshStandardMaterial color="#887f6b" roughness={1}/></mesh>
+        <mesh receiveShadow><boxGeometry args={[1.35,.12,1.35]}/><meshStandardMaterial color="#c2b69a" roughness={1}/></mesh>
+        <mesh position={[-.62,.068,0]}><boxGeometry args={[.045,.025,1.28]}/><meshStandardMaterial color="#887f6b" roughness={1}/></mesh>
+        <mesh position={[.62,.068,0]}><boxGeometry args={[.045,.025,1.28]}/><meshStandardMaterial color="#887f6b" roughness={1}/></mesh>
       </group>
     })}
-    <Label>CAMPUS PEDESTRIAN LOOP · CONCEPT</Label>
+    {/* One clear approach connects the sole north gate to the internal courtyard loop. */}
+    <mesh position={[0,.38,14.7]} receiveShadow><boxGeometry args={[1.8,.12,9.8]}/><meshStandardMaterial color="#c2b69a" roughness={1}/></mesh>
+    <Label>INTERNAL COURTYARD LOOP + ROOM APPROACHES · CONCEPT</Label>
   </group>
 }
 
@@ -441,20 +440,27 @@ function Campus({active}:{active:boolean}) {
     <CampusCirculation/>
     <CampusCourtyardLandscape/>
     <mesh position={[0,.26,0]}><cylinderGeometry args={[3.8,3.8,.12,48]}/><meshStandardMaterial color="#6e9a9c"/></mesh>
-    {Array.from({length:16},(_,i)=><CampusModule key={i} index={i} angle={i*Math.PI*2/16}/>)}
+    {Array.from({length:16},(_,i)=><CampusModule key={i} index={i} angle={Math.PI*16/180+i*(Math.PI*328/180/15)}/>)}
     {Array.from({length:8},(_,i)=>{
-      const angle=i*Math.PI/4
-      const x=Math.sin(angle)*19.2, z=Math.cos(angle)*19.2
+      const angle=Math.PI/8+i*Math.PI/4
+      const x=Math.sin(angle)*18.6, z=Math.cos(angle)*18.6
       return <group key={'campus-light-'+i} position={[x,0,z]}>
         <mesh position={[0,1.7,0]}><cylinderGeometry args={[.065,.09,3.4,8]}/><meshStandardMaterial color="#53685d" metalness={.4}/></mesh>
         <mesh position={[0,3.45,0]}><sphereGeometry args={[.18,10,8]}/><meshStandardMaterial color="#e5d9a8" emissive="#d4b96c" emissiveIntensity={.22}/></mesh>
       </group>
     })}
+    {/* Single north-side gateway; the boundary is closed on all other sides. */}
+    <group>
+      {[-1,1].map(side=><mesh key={'campus-west-east-wall-'+side} position={[side*19.6,.68,0]}><boxGeometry args={[.18,1.36,39.2]}/><meshStandardMaterial color="#8b927d" roughness={1}/></mesh>)}
+      <mesh position={[0,.68,-19.6]}><boxGeometry args={[39.2,1.36,.18]}/><meshStandardMaterial color="#8b927d" roughness={1}/></mesh>
+      {[-1,1].map(side=><mesh key={'campus-north-wall-'+side} position={[side*10.7,.68,19.6]}><boxGeometry args={[17.8,1.36,.18]}/><meshStandardMaterial color="#8b927d" roughness={1}/></mesh>)}
+      {[-1,1].map(side=><mesh key={'campus-gate-post-'+side} position={[side*1.8,.9,19.6]}><boxGeometry args={[.28,1.8,.3]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+    </group>
     <group position={[0,0,16.8]}>
-      {[-3.4,3.4].map(x=><mesh key={x} position={[x,1.45,0]}><boxGeometry args={[.2,2.9,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
-      <mesh position={[0,2.95,0]}><boxGeometry args={[7.2,.22,3.4]}/><meshStandardMaterial color="#536d5b"/></mesh>
-      <mesh position={[0,.08,1.7]}><boxGeometry args={[8,.16,3.5]}/><meshStandardMaterial color="#b4a78e"/></mesh>
-      <Label active={active}>MAIN CAMPUS ENTRY</Label>
+      {[-1.8,1.8].map(x=><mesh key={x} position={[x,1.45,0]}><boxGeometry args={[.2,2.9,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+      <mesh position={[0,2.95,0]}><boxGeometry args={[4.0,.22,3.4]}/><meshStandardMaterial color="#536d5b"/></mesh>
+      <mesh position={[0,.08,1.7]}><boxGeometry args={[4.4,.16,3.5]}/><meshStandardMaterial color="#b4a78e"/></mesh>
+      <Label active={active}>ONLY CAMPUS ENTRANCE</Label>
     </group>
     <Label active={active}>36 m CIRCULAR ODC · 28 DESK PLACEHOLDERS · COURTYARD</Label>
   </group>

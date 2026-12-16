@@ -738,3 +738,15 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept the new landscape elements within the existing courtyard footprint and clear of the module entrance approaches.
 
 **Scope and limitations:** these are conceptual 3D landscape props only. Planter dimensions, planting selection, soil volumes, species, irrigation, drainage, shade, seating ergonomics, accessible clearances, maintenance access, fire egress and landscape durability are not designed or validated. Confirm all clearances and planting choices with the site survey, campus architect, accessibility and fire-safety reviews before implementation.
+
+
+## Batch 42 — single campus entrance and inward-facing room doors
+
+- Reoriented all 16 room modules so their doors face the shared internal courtyard rather than the campus exterior.
+- Closed the outward-facing room walls; retained exterior glazing as windows only.
+- Shifted the 16-module radial arrangement to create one wider north-side entry corridor while retaining all 16 modules and the 28 ODC desk placeholders.
+- Moved the radial room-approach links to the internal courtyard loop and connected that loop to the single north-side campus entrance.
+- Added a conceptual perimeter boundary with one north gate opening; moved campus light poles inside the boundary and clear of the entry corridor.
+- Preserved the central courtyard, courtyard planting and seating, campus module count, main campus zone envelope and existing internal room layouts.
+
+**Scope and limitations:** this is a conceptual 3D access arrangement, not a surveyed architectural or security design. The boundary, gate opening, route widths, door clearances, accessibility, egress capacity, fire strategy, emergency access, structural details, lighting levels and statutory compliance require review by the campus architect, accessibility / fire-safety specialists and local authorities. The revised module spacing and internal circulation need visual and dimensional validation against actual furniture, wall thicknesses and occupancy requirements.
