@@ -759,3 +759,13 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Preserved the perimeter wall segments, single gate opening, inward-facing room doors, internal courtyard circulation, 16 room modules, 28 ODC desk placeholders, central courtyard and campus footprint.
 
 **Scope and limitations:** gate leaves and signage are visual placeholders only. No access-control system, gate automation, security rating, clear opening compliance, emergency-release mechanism, accessible approach, structural support, wind loading, fire strategy or statutory approval is represented. The single entrance arrangement and emergency egress strategy require professional review; a single everyday entrance must not be interpreted as permission to omit legally required emergency exits.
+
+
+## Batch 44 — campus room-entry identification and thresholds
+
+- Added a compact numbered identification plaque above each of the 16 courtyard-facing room doors.
+- Added a simple threshold strip at each inward-facing doorway to make the transition from the internal courtyard approach into the room legible.
+- Kept the plaques and thresholds on the internal courtyard side; no exterior room doors or additional campus entrances were introduced.
+- Preserved the single north-side everyday campus gateway, closed outward-facing room walls, all 16 room modules, existing internal circulation, courtyard layout and 28 ODC desk placeholders.
+
+**Scope and limitations:** plaques and threshold strips are conceptual visual details only. Room numbering is a scene-level identifier, not an approved room schedule or wayfinding strategy. Threshold geometry does not establish step-free access, door clear width, accessible hardware, fire-door rating, escape capacity, egress travel distance, or statutory compliance. Validate door swings, clearances, accessibility and fire strategy with the campus architect and competent local specialists.
