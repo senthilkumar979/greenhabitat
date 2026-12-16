@@ -2,7 +2,7 @@ import { getZoneRect } from '../site/site.geometry'
 import { getOperationalSubzones } from '../site/site.operations'
 import { auditFarmCapacity } from './capacity'
 
-export type CropPlotId = 'fodder-plot' | 'vegetable-plot' | 'tree-crop-strip'
+export type CropPlotId = 'fodder-plot' | 'vegetable-plot' | 'tree-crop-strip' | 'greenhouse-pad'
 export type CropPlot = {
   id: CropPlotId
   name: string
@@ -22,7 +22,12 @@ export function auditCropPlan() {
   const subzones = getOperationalSubzones('cultivation')
   const cropSubzones = subzones.filter(item => item.kind === 'crop')
   const areaFor = (id: CropPlotId) => {
-    const plot = cropSubzones.find(item => item.id === id)
+    if (id === 'tree-crop-strip') {
+      return cropSubzones
+        .filter(item => item.id.startsWith('tree-crop-'))
+        .reduce((sum, item) => sum + item.width * item.depth, 0)
+    }
+    const plot = subzones.find(item => item.id === id)
     return plot ? plot.width * plot.depth : 0
   }
   const plots: CropPlot[] = [
@@ -48,7 +53,15 @@ export function auditCropPlan() {
       cropSystem: 'Perennial fruit / agroforestry',
       areaM2: areaFor('tree-crop-strip'),
       status: 'Planned',
-      planningNote: 'Species, spacing, establishment water and mature canopy size remain to be selected.',
+      planningNote: 'The original strip is split around the greenhouse footprint; species, spacing and canopy size remain to be selected.',
+    },
+    {
+      id: 'greenhouse-pad',
+      name: 'Greenhouse',
+      cropSystem: 'Protected cultivation · existing 10 × 6 m structure',
+      areaM2: areaFor('greenhouse-pad'),
+      status: 'Conceptual',
+      planningNote: 'Crop choice, ventilation, irrigation and structural design still require validation.',
     },
   ]
   const allocatedCropAreaM2 = plots.reduce((sum, plot) => sum + plot.areaM2, 0)
@@ -62,6 +75,7 @@ export function auditCropPlan() {
     unallocatedAreaM2,
     fodderAreaM2: capacity.fodderAreaM2,
     fodderAreaHa: capacity.fodderAreaHa,
+    greenhouseAreaM2: areaFor('greenhouse-pad'),
     annualDryFodderDemandTonnes: capacity.annualDryFodderDemandTonnes,
     annualGrossFodderSupplyTonnes: capacity.baselineGrossDryMatterSupplyTonnes,
     baselineFodderCoverage: capacity.baselineCoverage,
