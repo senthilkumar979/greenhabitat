@@ -532,3 +532,12 @@ The loader validates the snapshot version and individual records. Unreadable rec
 This is browser-local prototype storage only. It does not synchronise across devices or users, provide authentication, encryption, server-side backups, immutable audit history, conflict resolution, access control or regulatory traceability. Browser storage can be cleared or unavailable. Do not enter personal, veterinary or other sensitive data. Export records regularly.
 
 **Batch 21 status:** local activity capture, basic validation, browser persistence and JSON export are implemented. The next production step is a secured shared data service with explicit user permissions, audit events, backup/retention policy and a migration path for existing local JSON exports.
+
+
+## Batch 22 — secure shared operations backend foundation
+
+Batch 22 adds a Supabase migration foundation for moving the Batch21 browser-local operations log to a shared server-backed event store. The migration creates `private.farm_operation_events` with created and voided events, a pseudonymous server session identifier, database recording timestamps, validation constraints, indexes, RLS enabled, and an append-only trigger. Corrections are represented as new void events rather than destructive edits.
+
+The table is placed in the non-API `private` schema. Browser roles receive no schema/table privileges or RLS policies; only the server-side `service_role` is granted SELECT/INSERT. The service-role key must never be exposed in the Vite client.
+
+**Batch 22 status:** repository migration and security/integration documentation are added. This is not a live backend. No GreenHabitat Supabase project is connected, no migration has been applied, and no PIN/session/IP-allowlist Edge Function or data migration has been deployed. The existing Batch21 UI remains browser-local until a dedicated project is provisioned and the server gateway is implemented and tested. See `supabase/README.md`.
