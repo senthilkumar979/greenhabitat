@@ -133,7 +133,48 @@ function LivestockPens() {
     {rail(3,8,12,7)}
     <mesh position={[-13,.25,12]}><boxGeometry args={[4,.45,1.2]}/><meshStandardMaterial color="#849a88"/></mesh>
     <mesh position={[3,.25,12]}><boxGeometry args={[3,.45,1.0]}/><meshStandardMaterial color="#849a88"/></mesh>
-    <Label>SEPARATE EXERCISE / HANDLING PENS</Label>
+    {/* Gate leaves, latch posts and visible approach pads for the two existing pens. */}
+    {[-13,3].map((x,i)=><group key={'pen-gate-'+i} position={[x,.72,11.5]}>
+      <mesh position={[0,0,.08]}><boxGeometry args={[i===0?2.4:2.0,.08,.09]}/><meshStandardMaterial color="#b49a72"/></mesh>
+      <mesh position={[0,-.3,.08]}><boxGeometry args={[i===0?2.4:2.0,.08,.09]}/><meshStandardMaterial color="#b49a72"/></mesh>
+      <mesh position={[-(i===0?1.1:.9),0,.08]}><boxGeometry args={[.08,.72,.09]}/><meshStandardMaterial color="#806548"/></mesh>
+      <mesh position={[(i===0?1.1:.9),0,.08]}><boxGeometry args={[.08,.72,.09]}/><meshStandardMaterial color="#806548"/></mesh>
+    </group>)}
+    {[-13,3].map((x,i)=><group key={'pen-approach-'+i} position={[x,.12,12.0]}>
+      <mesh receiveShadow><boxGeometry args={[i===0?5.0:4.0,.18,1.0]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
+      {Array.from({length:3},(_,j)=><mesh key={j} position={[-1.2+j*1.2,.11,.0]}><boxGeometry args={[.85,.035,1.8]}/><meshStandardMaterial color="#d4c9b2" roughness={1}/></mesh>)}
+    </group>)}
+    <Label>SEPARATE EXERCISE / HANDLING PENS · CONCEPT</Label>
+  </group>
+}
+
+function LivestockServiceYard() {
+  return <group>
+    {/* Distinct service hardstanding beside the shelter fronts; no drainage fall is implied. */}
+    <mesh position={[-13,.105,2.2]} receiveShadow><boxGeometry args={[14,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
+    <mesh position={[3,.105,2.2]} receiveShadow><boxGeometry args={[13,.16,2.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
+    {[-19,-16,-13,-10,-7].map(x=><mesh key={'cattle-service-joint-'+x} position={[x,.195,2.2]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
+    {[-2,1,4,7,10].map(x=><mesh key={'goat-service-joint-'+x} position={[x,.195,2.2]}><boxGeometry args={[.035,.025,2.05]}/><meshStandardMaterial color="#817d6e"/></mesh>)}
+    {/* Feed-store / tool-store visual props are kept as loose, non-structural objects. */}
+    <group position={[-22,.0,-8]}>
+      <mesh position={[0,.7,0]} castShadow><boxGeometry args={[2.8,1.4,2.0]}/><meshStandardMaterial color="#a68b62" roughness={1}/></mesh>
+      <mesh position={[0,1.45,0]}><boxGeometry args={[3.0,.12,2.2]}/><meshStandardMaterial color="#52695b"/></mesh>
+      <mesh position={[0,.45,1.06]}><boxGeometry args={[.85,.82,.06]}/><meshStandardMaterial color="#6e5942"/></mesh>
+      <Label>FEED / TOOL STORE · PLACEHOLDER</Label>
+    </group>
+    <group position={[11,.0,-8]}>
+      <mesh position={[0,.65,0]} castShadow><boxGeometry args={[2.2,1.3,1.8]}/><meshStandardMaterial color="#b7ad99" roughness={1}/></mesh>
+      <mesh position={[0,1.32,0]}><boxGeometry args={[2.4,.12,2.0]}/><meshStandardMaterial color="#657a6b"/></mesh>
+      <mesh position={[0,.42,.96]}><boxGeometry args={[.7,.76,.06]}/><meshStandardMaterial color="#6e5942"/></mesh>
+      <Label>UTILITY STORE · PLACEHOLDER</Label>
+    </group>
+    {/* Water point and wash-down hose reel are representational, not plumbing design. */}
+    <group position={[-5,.0,5.4]}>
+      <mesh position={[0,.62,0]}><cylinderGeometry args={[.16,.2,1.2,10]}/><meshStandardMaterial color="#779a9b" metalness={.2}/></mesh>
+      <mesh position={[0,1.25,0]}><boxGeometry args={[.42,.16,.28]}/><meshStandardMaterial color="#8c9b8c"/></mesh>
+      <mesh position={[.32,.42,0]}><torusGeometry args={[.28,.045,8,16]}/><meshStandardMaterial color="#596f67"/></mesh>
+      <Label>WATER POINT · CONCEPT</Label>
+    </group>
   </group>
 }
 
@@ -622,7 +663,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/><AssetTarget id="cattle-shelter" position={[-13,2,-3]} size={[13,4,10]} onSelect={onAssetSelect} active={selectedAsset==='cattle-shelter'}/>
         <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/><AssetTarget id="goat-shelter" position={[3,2,-3]} size={[9,4,8]} onSelect={onAssetSelect} active={selectedAsset==='goat-shelter'}/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
-        <LivestockPens/>
+        <LivestockPens/><LivestockServiceYard/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
         {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
