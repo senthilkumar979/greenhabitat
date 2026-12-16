@@ -6,7 +6,7 @@ function Marker({children,position}:{children:string;position:[number,number,num
   </Html>
 }
 
-function LoadingRamp() {
+export function LoadingRamp() {
   return <group position={[-20,0,8.5]}>
     {/* Low approach apron, sloped loading deck and guarded side rails. */}
     <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[5.2,.22,4.2]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
@@ -22,7 +22,7 @@ function LoadingRamp() {
   </group>
 }
 
-function CompostBays() {
+export function CompostBays() {
   return <group position={[17,0,7.2]}>
     <mesh position={[0,.1,0]} receiveShadow><boxGeometry args={[9.2,.2,5.6]}/><meshStandardMaterial color="#aaa18a" roughness={1}/></mesh>
     {[ -3.05,0,3.05 ].map((x,i)=><group key={x} position={[x,0,0]}>
@@ -39,7 +39,7 @@ function CompostBays() {
   </group>
 }
 
-function FeedDistribution() {
+export function FeedDistribution() {
   return <group position={[-21,0,1.1]}>
     {[ -1.35,1.35 ].map((x,i)=><group key={x} position={[x,0,0]}>
       <mesh position={[0,1.15,0]} castShadow><cylinderGeometry args={[.72,.84,2.3,16]}/><meshStandardMaterial color="#b7b9a7" roughness={.65}/></mesh>
@@ -53,7 +53,7 @@ function FeedDistribution() {
   </group>
 }
 
-function PoultryBiosecurity() {
+export function PoultryBiosecurity() {
   return <group position={[12,0,7.4]}>
     <mesh position={[0,.1,0]} receiveShadow><boxGeometry args={[4.8,.2,3.4]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
     <mesh position={[0,1.35,-.65]} castShadow><boxGeometry args={[3.6,2.5,1.8]}/><meshStandardMaterial color="#d0bd96" roughness={.9}/></mesh>
@@ -68,7 +68,7 @@ function PoultryBiosecurity() {
   </group>
 }
 
-function GreenhouseWorkstation() {
+export function GreenhouseWorkstation() {
   return <group>
     <group position={[6,0,8]}>
       <mesh position={[0,.82,0]}><boxGeometry args={[4.2,.16,1.25]}/><meshStandardMaterial color="#8b7658"/></mesh>
@@ -95,15 +95,5 @@ function GreenhouseWorkstation() {
       <mesh position={[0,1.35,2.8]}><boxGeometry args={[2.8,.12,.7]}/><meshStandardMaterial color="#657a6b"/></mesh>
       <Marker position={[0,2.0,2.8]}>WASH / PACK BENCH</Marker>
     </group>
-  </group>
-}
-
-export default function Phase3FarmOperations() {
-  return <group>
-    <LoadingRamp/>
-    <CompostBays/>
-    <FeedDistribution/>
-    <PoultryBiosecurity/>
-    <GreenhouseWorkstation/>
   </group>
 }
