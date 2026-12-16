@@ -102,9 +102,17 @@ function LivestockShelter({x,z,width,depth,kind}:{x:number;z:number;width:number
       <mesh position={[side*(width/2-.1),.68,0]}><boxGeometry args={[.12,1.3,depth]}/><meshStandardMaterial color={railColor}/></mesh>
       {[-1,1].map(end=><mesh key={end} position={[side*(width/2-.1),1.1,end*depth*.25]}><boxGeometry args={[.14,.12,.14]}/><meshStandardMaterial color="#626d5b"/></mesh>)}
     </group>)}
+    {/* Textured bedding pad and internal feed / water service zone. */}
+    <mesh position={[0,.16,-.25]}><boxGeometry args={[width-1.0,.12,depth-1.4]}/><meshStandardMaterial color={kind==='cattle'?'#9b8968':'#a18c6d'} roughness={1}/></mesh>
+    {Array.from({length:kind==='cattle'?8:5},(_,i)=><mesh key={'bedding-mark-'+i} position={[-width*.36+(i%4)*width*.24,.235,-depth*.35+Math.floor(i/4)*.7]} rotation={[0,(i%3)*.4,0]}><dodecahedronGeometry args={[.12,0]}/><meshStandardMaterial color="#b5a27e" roughness={1}/></mesh>)}
     <mesh position={[0,.62,depth/2-.5]}><boxGeometry args={[troughLength,.42,.72]}/><meshStandardMaterial color="#8c9b8c" metalness={.18}/></mesh>
     <mesh position={[0,.86,depth/2-.5]}><boxGeometry args={[troughLength-.15,.05,.58]}/><meshStandardMaterial color="#b4c9bd" metalness={.25}/></mesh>
     <mesh position={[width*.32,.42,-depth*.22]}><boxGeometry args={[1.1,.55,.65]}/><meshStandardMaterial color="#7fa3a0"/></mesh>
+    {[-1,1].map(side=><group key={'hay-stack-'+side} position={[side*width*.27,.0,-depth*.28]}>
+      <mesh position={[0,.36,0]}><boxGeometry args={[.9,.7,.72]}/><meshStandardMaterial color="#c0a36a" roughness={1}/></mesh>
+      {[-1,1].map(layer=><mesh key={layer} position={[side*.12,.72,layer*.12]}><boxGeometry args={[.68,.48,.58]}/><meshStandardMaterial color="#d0b77d" roughness={1}/></mesh>)}
+    </group>)}
+    {kind==='cattle' && <mesh position={[0,.72,-depth*.05]}><boxGeometry args={[.12,1.05,.12]}/><meshStandardMaterial color="#77664d"/></mesh>}
     {kind==='goat' && [-1,1].map(side=><mesh key={'loft-'+side} position={[side*width*.25,1.0,-depth*.18]}><boxGeometry args={[width*.32,.18,depth*.34]}/><meshStandardMaterial color="#b6a27d"/></mesh>)}
     <Label>
       {kind==='cattle' ? 'CATTLE SHED' : 'GOAT SHED'}
@@ -239,10 +247,40 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
       <mesh position={[0,1.0,-.18]}><boxGeometry args={[.48,.36,.045]}/><meshStandardMaterial color="#354a48"/></mesh>
       <mesh position={[0,.25,.58]}><cylinderGeometry args={[.22,.22,.48,10]}/><meshStandardMaterial color="#687e72"/></mesh>
     </group>))}
-    {isClassroom && Array.from({length:6},(_,i)=><group key={i} position={[-1.2+(i%2)*2.4,.25,-1.45+Math.floor(i/2)*1.25]}>
-      <mesh position={[0,.55,0]}><boxGeometry args={[1.0,.1,.48]}/><meshStandardMaterial color="#a68b66"/></mesh>
-      <mesh position={[0,.25,.43]}><boxGeometry args={[.42,.5,.08]}/><meshStandardMaterial color="#687e72"/></mesh>
+    {isClassroom && <>
+      {Array.from({length:6},(_,i)=><group key={'class-desk-'+i} position={[-1.2+(i%2)*2.4,.25,-1.45+Math.floor(i/2)*1.25]}>
+        <mesh position={[0,.55,0]}><boxGeometry args={[1.0,.1,.48]}/><meshStandardMaterial color="#a68b66"/></mesh>
+        <mesh position={[0,.25,.43]}><boxGeometry args={[.42,.5,.08]}/><meshStandardMaterial color="#687e72"/></mesh>
+      </group>)}
+      <mesh position={[0,1.8,-2.36]}><boxGeometry args={[2.5,1.0,.07]}/><meshStandardMaterial color="#e5e3d8"/></mesh>
+      <mesh position={[0,1.8,-2.31]}><boxGeometry args={[2.3,.82,.025]}/><meshStandardMaterial color="#426d68"/></mesh>
+      <mesh position={[0,.55,1.65]}><boxGeometry args={[1.5,.9,.65]}/><meshStandardMaterial color="#8b7557"/></mesh>
+    </>}
+    {index===9 && <>
+      <mesh position={[0,.82,0]}><boxGeometry args={[2.15,.12,1.15]}/><meshStandardMaterial color="#876b4d"/></mesh>
+      {Array.from({length:6},(_,i)=>{
+        const angle=i*Math.PI/3
+        return <group key={'meeting-chair-'+i} position={[Math.sin(angle)*1.35,.2,Math.cos(angle)*.78]}>
+          <mesh position={[0,.42,0]}><boxGeometry args={[.42,.12,.42]}/><meshStandardMaterial color="#667a70"/></mesh>
+          <mesh position={[0,.68,-.18]}><boxGeometry args={[.42,.48,.08]}/><meshStandardMaterial color="#53685d"/></mesh>
+        </group>
+      })}
+    </>}
+    {index===10 && <>
+      <mesh position={[0,.72,-.45]}><boxGeometry args={[2.4,.95,.65]}/><meshStandardMaterial color="#8c7355"/></mesh>
+      <mesh position={[0,1.22,-.45]}><boxGeometry args={[2.5,.08,.72]}/><meshStandardMaterial color="#b49a72"/></mesh>
+      <mesh position={[0,1.15,1.15]}><boxGeometry args={[.55,.65,.55]}/><meshStandardMaterial color="#536d5b"/></mesh>
+    </>}
+    {index===11 && [-1,1].map(side=><group key={'library-shelf-'+side} position={[side*1.72,.0,-.55]}>
+      <mesh position={[0,1.15,0]}><boxGeometry args={[.28,2.25,2.7]}/><meshStandardMaterial color="#806548"/></mesh>
+      {[.45,1.05,1.65].map(y=><mesh key={y} position={[0,y,0]}><boxGeometry args={[.42,.07,2.7]}/><meshStandardMaterial color="#a98a62"/></mesh>)}
+      {Array.from({length:8},(_,i)=><mesh key={'book-'+i} position={[0,.68+(i%3)*.6,-1.05+i*.3]}><boxGeometry args={[.2,.36,.2]}/><meshStandardMaterial color={['#9b5948','#526e76','#b39b68'][i%3]}/></mesh>)}
     </group>)}
+    {(index===12 || index===13 || index===14 || index===15) && <>
+      <mesh position={[0,.85,0]}><boxGeometry args={[1.7,1.25,.55]}/><meshStandardMaterial color="#8c7659"/></mesh>
+      <mesh position={[0,1.52,0]}><boxGeometry args={[1.8,.08,.62]}/><meshStandardMaterial color="#b49a72"/></mesh>
+    </>}
+    <mesh position={[0,2.88,-.25]}><boxGeometry args={[.7,.06,.42]}/><meshStandardMaterial color="#e9dfb9" emissive="#d4c58e" emissiveIntensity={.18}/></mesh>
     <Label>{moduleName}</Label>
   </group>
 }
@@ -342,7 +380,20 @@ function Greenhouse({position}:{position:[number,number,number]}) {
     <mesh position={[-width/4,wallHeight+roofRise/2,0]} rotation={[0,0,Math.atan2(roofRise,width/2)]}><boxGeometry args={[Math.sqrt((width/2)**2+roofRise**2),.12,depth]}/><primitive object={glass} attach="material"/></mesh>
     <mesh position={[width/4,wallHeight+roofRise/2,0]} rotation={[0,0,-Math.atan2(roofRise,width/2)]}><boxGeometry args={[Math.sqrt((width/2)**2+roofRise**2),.12,depth]}/><primitive object={glass} attach="material"/></mesh>
     <mesh position={[0,wallHeight+roofRise+.05,0]}><boxGeometry args={[.14,.14,depth+.2]}/><primitive object={frame} attach="material"/></mesh>
-    {[-1,0,1].map(x=><mesh key={x} position={[x*3.1,.12,0]}><boxGeometry args={[.85,.18,depth-1]}/><meshStandardMaterial color="#765f45"/></mesh>)}
+    {[-1,0,1].map(x=><group key={'grow-bed-'+x} position={[x*3.1,.12,0]}>
+      <mesh><boxGeometry args={[.85,.18,depth-1]}/><meshStandardMaterial color="#765f45"/></mesh>
+      <mesh position={[0,.105,0]}><boxGeometry args={[.72,.035,depth-1.15]}/><meshStandardMaterial color="#493d2d"/></mesh>
+      <mesh position={[0,.31,0]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.025,.025,depth-1.5,8]}/><meshStandardMaterial color="#648f9a"/></mesh>
+      {Array.from({length:6},(_,i)=><group key={'greenhouse-crop-'+i} position={[0,.2,-1.85+i*.74]}>
+        <mesh position={[-.2,.23,0]}><cylinderGeometry args={[.035,.045,.42,6]}/><meshStandardMaterial color="#47784a"/></mesh>
+        <mesh position={[-.32,.34,0]} rotation={[0,0,-.45]}><sphereGeometry args={[.16,7,6]}/><meshStandardMaterial color="#6e9a58"/></mesh>
+        <mesh position={[-.08,.34,0]} rotation={[0,0,.45]}><sphereGeometry args={[.16,7,6]}/><meshStandardMaterial color="#7da75f"/></mesh>
+        <mesh position={[.2,.23,0]}><cylinderGeometry args={[.035,.045,.42,6]}/><meshStandardMaterial color="#47784a"/></mesh>
+        <mesh position={[.32,.34,0]} rotation={[0,0,-.45]}><sphereGeometry args={[.16,7,6]}/><meshStandardMaterial color="#6e9a58"/></mesh>
+        <mesh position={[.08,.34,0]} rotation={[0,0,.45]}><sphereGeometry args={[.16,7,6]}/><meshStandardMaterial color="#7da75f"/></mesh>
+      </group>)}
+      {Array.from({length:6},(_,i)=><mesh key={'drip-emitter-'+i} position={[0,.17,-1.85+i*.74]}><sphereGeometry args={[.045,6,5]}/><meshStandardMaterial color="#79aeb0"/></mesh>)}
+    </group>)}
     <mesh position={[0,1.05,depth/2+.07]}><boxGeometry args={[1.1,2.1,.1]}/><meshStandardMaterial color="#55705f"/></mesh>
     <Label>GREENHOUSE · CONCEPT</Label>
   </group>

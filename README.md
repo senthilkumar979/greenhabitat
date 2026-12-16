@@ -640,3 +640,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept geometry procedural and lightweight so the scene does not require external model assets.
 
 **Scope and limitations:** these are stylised visual representations, not anatomically accurate, veterinary, breed-specific or welfare-assessed models. Geometry does not establish animal dimensions, age, sex, health, behaviour, stocking density or suitability of shelter / paddock capacity. No operational simulation or animal-health data is represented.
+
+## Batch 32 — building and growing-space interior detail
+
+- Added role-specific interior placeholders to campus modules: classroom teaching wall and instructor desk, conference table and seating, reception counter, library shelving and books, support-room storage and ceiling light fixtures.
+- Developed the greenhouse growing beds with illustrative crop rows and simple drip-line / emitter cues.
+- Added bedding-surface texture cues and hay-storage placeholders to the cattle and goat shelter interiors while retaining the existing troughs, partitions and roof geometry.
+- Kept all additions within the existing building / greenhouse / shelter envelopes; no site zones or animal placements were changed.
+
+**Scope and limitations:** interior objects are visual placeholders, not architectural, structural, MEP, fire-safety, accessibility, occupational-health or animal-welfare designs. Furniture counts do not establish occupancy or usable capacity. Greenhouse crop and irrigation geometry does not specify crop species, production, water demand, emitter rates or fertigation. Shelter bedding and hay objects do not define material, hygiene, fire risk, feed quantity, storage capacity or operating procedures. Professional design and site-specific validation remain necessary.
