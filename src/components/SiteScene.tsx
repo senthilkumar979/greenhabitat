@@ -955,7 +955,7 @@ function FirstPersonWalker() {
 
   useEffect(() => {
     camera.position.set(22.5, 1.7, 49.5)
-    camera.rotation.set(0, 0, 0)
+    camera.rotation.set(0, Math.PI, 0) // Face the single north-side campus gate from the courtyard spawn.
     const onKeyDown = (event: KeyboardEvent) => {
       if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(event.code)) {
         event.preventDefault()
