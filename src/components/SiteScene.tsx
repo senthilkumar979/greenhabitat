@@ -455,11 +455,21 @@ function Campus({active}:{active:boolean}) {
       <mesh position={[0,.68,-19.6]}><boxGeometry args={[39.2,1.36,.18]}/><meshStandardMaterial color="#8b927d" roughness={1}/></mesh>
       {[-1,1].map(side=><mesh key={'campus-north-wall-'+side} position={[side*10.7,.68,19.6]}><boxGeometry args={[17.8,1.36,.18]}/><meshStandardMaterial color="#8b927d" roughness={1}/></mesh>)}
       {[-1,1].map(side=><mesh key={'campus-gate-post-'+side} position={[side*1.8,.9,19.6]}><boxGeometry args={[.28,1.8,.3]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+      {/* Two leaves are shown swung inward; together they belong to the single north-side gate opening. */}
+      {[-1,1].map(side=><group key={'single-gate-leaf-'+side} position={[side*1.8,.12,19.6]}>
+        <mesh position={[0,.66,.82]}><boxGeometry args={[.09,1.2,1.64]}/><meshStandardMaterial color="#6f806e" metalness={.12} roughness={.78}/></mesh>
+        {[-1,1].map(level=><mesh key={level} position={[0,.66+level*.38,.82]}><boxGeometry args={[.13,.09,1.72]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+        {[0,1.64].map(end=><mesh key={end} position={[0,.66,end]}><boxGeometry args={[.14,1.28,.14]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
+      </group>)}
     </group>
     <group position={[0,0,16.8]}>
       {[-1.8,1.8].map(x=><mesh key={x} position={[x,1.45,0]}><boxGeometry args={[.2,2.9,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
       <mesh position={[0,2.95,0]}><boxGeometry args={[4.0,.22,3.4]}/><meshStandardMaterial color="#536d5b"/></mesh>
       <mesh position={[0,.08,1.7]}><boxGeometry args={[4.4,.16,3.5]}/><meshStandardMaterial color="#b4a78e"/></mesh>
+      <group position={[0,3.42,1.72]}>
+        <mesh><boxGeometry args={[3.5,.58,.14]}/><meshStandardMaterial color="#e1d8c5" roughness={.82}/></mesh>
+        <Label>GREENHABITAT · LEARNING CAMPUS</Label>
+      </group>
       <Label active={active}>ONLY CAMPUS ENTRANCE</Label>
     </group>
     <Label active={active}>36 m CIRCULAR ODC · 28 DESK PLACEHOLDERS · COURTYARD</Label>
