@@ -75,7 +75,12 @@ function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:
   const gable=new THREE.Shape()
   gable.moveTo(-w/2,0); gable.lineTo(w/2,0); gable.lineTo(0,rise); gable.closePath()
   return <group position={[x,0,z]}>
-    <mesh position={[0,h/2,0]} castShadow receiveShadow><boxGeometry args={[w,h,d]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>
+    {/* Walkable shell: four walls and a clear front doorway instead of a solid blocking box. */}
+    <mesh position={[0,.08,0]} receiveShadow><boxGeometry args={[w,.16,d]}/><meshStandardMaterial color={color} roughness={.92}/></mesh>
+    {[-1,1].map(side=><mesh key={'barn-side-wall-'+side} position={[side*(w/2-.09),h/2,0]} castShadow receiveShadow><boxGeometry args={[.18,h,d]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>)}
+    <mesh position={[0,h/2,-d/2+.09]} castShadow receiveShadow><boxGeometry args={[w,h,.18]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>
+    {[-1,1].map(side=><mesh key={'barn-front-pier-'+side} position={[side*(doorWidth/2+(w-doorWidth)/4),h/2,d/2-.09]} castShadow receiveShadow><boxGeometry args={[(w-doorWidth)/2,h,.18]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>)}
+    <mesh position={[0,h-.09,d/2-.09]} castShadow><boxGeometry args={[doorWidth,.18,.18]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>
     <mesh position={[0,h+rise/3,d/2+.012]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
     <mesh position={[0,h+rise/3,-d/2-.012]} rotation={[0,Math.PI,0]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
     <mesh position={[-w/4,h+rise/2,0]} rotation={[0,0,roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
@@ -87,7 +92,7 @@ function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:
     }))}
     <mesh position={[0,h+rise+.08,d/2+.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color="#394b40"/></mesh>
     <mesh position={[0,h+rise+.08,-d/2-.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color="#394b40"/></mesh>
-    <mesh position={[0,1.12,d/2+.075]}><boxGeometry args={[doorWidth,2.24,.12]}/><meshStandardMaterial color="#66513d"/></mesh>
+    {/* Door leaf omitted in tour mode so the opening remains passable. */}
     {[-1,1].map(side=><group key={side}>
       <mesh position={[side*w*.32, h*.58, d/2+.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
       <mesh position={[side*w*.32, h*.58, -d/2-.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
