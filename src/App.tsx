@@ -42,19 +42,19 @@ export default function App() {
         <button className={`rail-button ${view === 'plan' ? 'active' : ''}`} onClick={() => setView('plan')}><Compass size={18}/><span>2D plan</span></button>
         <button className={`rail-button ${view === 'drone' ? 'active' : ''}`} onClick={() => setView('drone')}><Layers3 size={18}/><span>3D view</span></button>
         <button className={`rail-button ${view === 'top' ? 'active' : ''}`} onClick={() => setView('top')}><Compass size={18}/><span>Top view</span></button>
-        <button className={`rail-button ${view === 'walk' ? 'active' : ''}`} onClick={() => setView('walk')}><Trees size={18}/><span>Ground view</span></button>
+        <button className={`rail-button ${view === 'walk' ? 'active' : ''}`} onClick={() => setView('walk')}><Trees size={18}/><span>Walk mode</span></button>
         <div className="rail-spacer"/>
         <button className="rail-button" onClick={reset}><RotateCcw size={17}/><span>Reset</span></button>
         <div className="rail-bottom"><span className="rail-avatar">GH</span><span>v0.3.0</span></div>
       </aside>
       <section className="main-stage">
-        <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Revised 2D/3D layout with a connected 5 m access road, parking reserve and turning head; vehicle suitability remains unverified.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
+        <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : view === 'walk' ? 'Walk through GreenHabitat.' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Revised 2D/3D layout with a connected 5 m access road, parking reserve and turning head; vehicle suitability remains unverified.' : view === 'walk' ? 'Enter the scene, look around with your mouse and walk through the conceptual farm at human height.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
         <div className="scene-card">
           {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={id=>{setSelected(id);setSelectedAsset(null)}} onAssetSelect={selectAsset} selectedAsset={selectedAsset} view={view}/>}
           {view !== 'plan' && <>
-            <div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === 'drone' ? 'DRONE PERSPECTIVE' : view === 'top' ? 'MASTERPLAN TOP VIEW' : 'GROUND PERSPECTIVE'}</div><div className="scene-tools"><button onClick={() => setLegend(v => !v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>
+            <div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === 'drone' ? 'DRONE PERSPECTIVE' : view === 'top' ? 'MASTERPLAN TOP VIEW' : 'FIRST-PERSON WALK'}</div><div className="scene-tools"><button onClick={() => setLegend(v => !v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>
             {legend && <div className="legend-popover"><div className="legend-title">SITE ZONES <button onClick={() => setLegend(false)}><X size={14}/></button></div>{zones.map(z => <button key={z.id} onClick={() => { setSelected(z.id); setLegend(false) }}><i style={{ background: colors[z.id] }}/>{z.name}</button>)}</div>}
-            <div className="scene-hint"><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom <b>·</b> <span>CLICK</span> explore zones</div>
+            <div className="scene-hint">{view === 'walk' ? <><span>WASD</span> walk <b>·</b> <span>MOUSE</span> look <b>·</b> <span>SHIFT</span> faster</> : <><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom <b>·</b> <span>CLICK</span> explore zones</>}</div>
           </>}
         </div>
         <div className="metrics-grid">{metrics.map((m, i) => <div className="metric-card" key={m.label}><div className="metric-top"><span>{m.label}</span>{i === 0 ? <MapPin size={16}/> : i === 1 ? <Fish size={16}/> : i === 2 ? <PawPrint size={16}/> : <Users size={16}/>}</div><div className="metric-value">{m.value}</div><div className="metric-note">{m.note}</div></div>)}</div>
