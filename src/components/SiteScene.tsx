@@ -744,7 +744,7 @@ function Poultry({active}:{active:boolean}) {
   const paddocks=[[-12,-4],[-3,-4],[-12,4],[-3,4]] as const
   return <group position={getSceneZoneCenter('poultry')}>
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#d5c79f" active={active}/>
-    <group position={[12,3.2,0]}>
+    <group position={[12,0,0]}>
       <Barn x={0} z={0} w={10.8} d={7.8} h={3} color="#d0bd96"/>
       <mesh position={[0,.18,0]}><boxGeometry args={[9.9,.12,6.9]}/><meshStandardMaterial color="#b49d76" roughness={1}/></mesh>
       {[-3.1,-1.55,0,1.55,3.1].map(x=><mesh key={'roost-'+x} position={[x,1.05,-1.65]}><cylinderGeometry args={[.055,.055,2.6,8]}/><meshStandardMaterial color="#8a6c4c"/></mesh>)}
