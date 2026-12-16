@@ -29,8 +29,11 @@ function Pad({x,z,w,d,color,active=false}:{x:number;z:number;w:number;d:number;c
 }
 function Tree({position,scale=1}:{position:[number,number,number];scale?:number}) {
   return <group position={position} scale={scale}>
-    <mesh position={[0,1,0]}><cylinderGeometry args={[.13,.22,2,7]}/><meshStandardMaterial color="#76533a"/></mesh>
-    <mesh position={[0,2.4,0]} castShadow><sphereGeometry args={[1.2,9,8]}/><meshStandardMaterial color="#39784a"/></mesh>
+    <mesh position={[0,1,0]} castShadow><cylinderGeometry args={[.13,.22,2,9]}/><meshStandardMaterial color="#76533a" roughness={1}/></mesh>
+    <mesh position={[0,.12,0]}><cylinderGeometry args={[.42,.5,.18,10]}/><meshStandardMaterial color="#806044" roughness={1}/></mesh>
+    <mesh position={[0,2.25,0]} castShadow><sphereGeometry args={[1.05,12,10]}/><meshStandardMaterial color="#39784a" roughness={1}/></mesh>
+    {[-1,1].map(side=><mesh key={'canopy-'+side} position={[side*.58,2.05,.08]} castShadow><sphereGeometry args={[.72,10,8]}/><meshStandardMaterial color={side===1?'#477f4d':'#548653'} roughness={1}/></mesh>)}
+    <mesh position={[0,2.95,0]} castShadow><sphereGeometry args={[.58,9,7]}/><meshStandardMaterial color="#628e53" roughness={1}/></mesh>
   </group>
 }
 function PerimeterPlant({position,variant=0}:{position:[number,number,number];variant?:number}) {
@@ -195,11 +198,29 @@ function SceneZone({id,onSelect,children}:{id:ZoneId;active:boolean;onSelect:(id
 }
 function MobilityTile({rect,color,label}:{rect:SceneRect;color:string;label:string}) {
   const center=getSceneRectCenter(rect)
+  const isRoad=label.includes('MAIN ACCESS ROAD')
+  const isParking=label.includes('PARKING')
+  const longAxis=Math.max(rect.width,rect.depth)
+  const horizontal=rect.width>=rect.depth
+  const dashCount=Math.max(2,Math.floor(longAxis/5))
   return <group position={center}>
     <mesh position={[0,.13,0]} receiveShadow>
       <boxGeometry args={[rect.width,.16,rect.depth]}/>
-      <meshStandardMaterial color={color} roughness={.9}/>
+      <meshStandardMaterial color={color} roughness={isRoad?.96:.9} metalness={isRoad?.02:0}/>
     </mesh>
+    {isRoad && <>
+      {[-1,1].map(side=><mesh key={'road-edge-'+side} position={[horizontal?0:side*(rect.width/2-.16),.225,horizontal?side*(rect.depth/2-.16):0]}>
+        <boxGeometry args={[horizontal?rect.width-.2:.12,.035,horizontal?.12:rect.depth-.2]}/>
+        <meshStandardMaterial color="#c6c3aa" roughness={1}/>
+      </mesh>)}
+      {Array.from({length:dashCount},(_,i)=><mesh key={'road-dash-'+i} position={[horizontal?-longAxis/2+(i+.5)*longAxis/dashCount:0,.225,horizontal?0:-longAxis/2+(i+.5)*longAxis/dashCount]}>
+        <boxGeometry args={[horizontal?Math.min(1.7,longAxis/dashCount*.48):.12,.025,horizontal?.12:Math.min(1.7,longAxis/dashCount*.48)]}/>
+        <meshStandardMaterial color="#e7dfb9" roughness={1}/>
+      </mesh>)}
+    </>}
+    {isParking && Array.from({length:5},(_,i)=><mesh key={'parking-bay-'+i} position={[-rect.width/2+(i+1)*rect.width/6,.225,rect.depth/2-2.7]}>
+      <boxGeometry args={[.055,.025,5.2]}/><meshStandardMaterial color="#e6e2d3" roughness={1}/>
+    </mesh>)}
     <Label>{label}</Label>
   </group>
 }
@@ -321,8 +342,16 @@ function Pond({active}:{active:boolean}) {
     <mesh position={[0,.22,0]} receiveShadow><boxGeometry args={[zone.width-1,.28,zone.depth-1]}/><meshStandardMaterial color={bankColor} roughness={1}/></mesh>
     <mesh position={[0,.38,0]} receiveShadow><boxGeometry args={[zone.width-3,.18,zone.depth-3]}/><meshStandardMaterial color="#b9a47b" roughness={1}/></mesh>
     {/* Recessed water footprint leaves a visible perimeter maintenance / inspection margin. */}
-    <mesh position={[0,.43,0]}><boxGeometry args={[zone.width-6,.08,zone.depth-6]}/><meshStandardMaterial color="#286f88" roughness={.24}/></mesh>
-    <mesh position={[0,.48,0]}><boxGeometry args={[zone.width-6.6,.025,zone.depth-6.6]}/><meshStandardMaterial color="#65b1b2" transparent opacity={.38}/></mesh>
+    <mesh position={[0,.43,0]}><boxGeometry args={[zone.width-6,.08,zone.depth-6]}/><meshStandardMaterial color="#286f88" roughness={.16} metalness={.12}/></mesh>
+    <mesh position={[0,.48,0]}><boxGeometry args={[zone.width-6.6,.025,zone.depth-6.6]}/><meshStandardMaterial color="#65b1b2" transparent opacity={.3} roughness={.12}/></mesh>
+    {/* Static concentric highlights add surface depth; they do not simulate water movement. */}
+    {[1.8,2.7,3.6].map((radius,i)=><mesh key={'water-ripple-'+i} position={[0,.495+i*.002,0]} rotation={[-Math.PI/2,0,0]}>
+      <ringGeometry args={[radius,radius+.07,48]}/><meshStandardMaterial color="#b4d7d0" transparent opacity={.22-i*.045} roughness={.18}/>
+    </mesh>)}
+    {[-1,1].flatMap(side=>[-14,-7,0,7,14].map((x,i)=><group key={'pond-reed-'+side+'-'+i} position={[x,.52,side*8.15]}>
+      <mesh position={[0,.34,0]} rotation={[0,0,(i%2?-.12:.12)]}><cylinderGeometry args={[.025,.045,.68,5]}/><meshStandardMaterial color="#657d4b"/></mesh>
+      <mesh position={[.08,.56,0]} rotation={[0,0,-.35]}><coneGeometry args={[.055,.42,5]}/><meshStandardMaterial color="#7c9657"/></mesh>
+    </group>))}
     {/* Stone / grass edge markers make the water-to-bank transition readable. */}
     {[-1,1].flatMap(side=>[-1,1].map(edge=><mesh key={'bank-edge-'+side+'-'+edge} position={[side*(zone.width/2-3),.53,edge*(zone.depth/2-3)]}><boxGeometry args={[.32,.16,.32]}/><meshStandardMaterial color="#81765e" roughness={1}/></mesh>))}
     {/* Feed platform with a short, clearly separated service approach. */}
