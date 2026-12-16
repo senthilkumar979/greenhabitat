@@ -1,3 +1,4 @@
+import { getSceneZoneCenter } from '../domain/site/site.geometry'
 import { Html } from '@react-three/drei'
 
 function SafetyLabel({ children }: { children: string }) {
@@ -64,11 +65,15 @@ function FirePoint({ position, label }: {
 
 /** Batch 71 — distributed fire-point placeholders and an outdoor assembly marker. */
 export function EmergencySafety() {
+  const livestock = getSceneZoneCenter('livestock')
+  const poultry = getSceneZoneCenter('poultry')
+  const utilities = getSceneZoneCenter('utilities')
+  const cultivation = getSceneZoneCenter('cultivation')
   return <group>
-    <FirePoint position={[-22, 0, -7]} label="FIRE POINT · LIVESTOCK"/>
-    <FirePoint position={[21, 0, -7]} label="FIRE POINT · POULTRY"/>
-    <FirePoint position={[19, 0, 8]} label="FIRE POINT · UTILITIES"/>
-    <FirePoint position={[-21, 0, -8]} label="FIRE POINT · CULTIVATION"/>
+    <FirePoint position={[livestock[0] - 22, 0, livestock[2] - 7]} label="FIRE POINT · LIVESTOCK"/>
+    <FirePoint position={[poultry[0] + 21, 0, poultry[2] + 7]} label="FIRE POINT · POULTRY"/>
+    <FirePoint position={[utilities[0] - 14, 0, utilities[2] + 7]} label="FIRE POINT · UTILITIES"/>
+    <FirePoint position={[cultivation[0] + 22, 0, cultivation[2] + 9]} label="FIRE POINT · CULTIVATION"/>
     <group position={[-14, .08, -43]}>
       <mesh receiveShadow><boxGeometry args={[7, .16, 5]}/><meshStandardMaterial color="#b7b69a" roughness={.95}/></mesh>
       <mesh position={[0, .12, 0]}><boxGeometry args={[6.3, .035, 4.3]}/><meshStandardMaterial color="#e1dfc7"/></mesh>
@@ -81,12 +86,12 @@ export function EmergencySafety() {
 /** Batch 73 — dedicated drinking troughs and a wash-down point in the livestock service margin. */
 export function LivestockWaterSanitation() {
   return <group>
-    {[-1, 1].map(side => <group key={side} position={[side * 20.5, 0, -8.7]}>
+    {[-1, 1].map(side => <group key={side} position={[side * 20.5, 0, 9.5]}>
       <mesh position={[0, .46, 0]}><boxGeometry args={[2.5, .82, .9]}/><meshStandardMaterial color="#879e98" metalness={.2}/></mesh>
       <mesh position={[0, .9, 0]}><boxGeometry args={[2.3, .08, .72]}/><meshStandardMaterial color="#6da4a5" transparent opacity={.75}/></mesh>
       <mesh position={[0, .95, -.56]}><boxGeometry args={[.14, .8, .14]}/><meshStandardMaterial color="#697e76" metalness={.25}/></mesh>
     </group>)}
-    <group position={[18, 0, -2.8]}>
+    <group position={[22, 0, -1.5]}>
       <mesh position={[0, .12, 0]}><boxGeometry args={[2.2, .22, 1.8]}/><meshStandardMaterial color="#a6a18f"/></mesh>
       <mesh position={[0, .38, 0]}><boxGeometry args={[.28, .52, .28]}/><meshStandardMaterial color="#788b83" metalness={.25}/></mesh>
       <mesh position={[.36, .72, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[.22, .045, 8, 16]}/><meshStandardMaterial color="#64766b" metalness={.25}/></mesh>
