@@ -587,3 +587,11 @@ Batch 25 develops the campus and livestock areas into more legible architectural
 The 28 desk objects are visual placeholders, not a validated seating, circulation, accessibility, fire-egress, ventilation, acoustic or building-services layout. Campus module sizes, occupancy, classroom capacities and all building systems require an architect and competent engineering review. Livestock shelter and pen geometry does not establish stocking capacity, species-specific floor area, ventilation, shade, drainage, manure handling, animal welfare, biosecurity or veterinary approval. The current stock scenario remains illustrative.
 
 **Batch 25 status:** campus room massing and livestock shelter / pen visuals are implemented in the conceptual 3D scene. No construction-ready BIM, statutory compliance or animal-capacity certification is claimed.
+
+
+## Batch 26 — Interactive 3D asset selection
+
+- Added selectable conceptual 3D assets for the campus, cattle shelter, goat shelter, greenhouse, pond aerator placeholder and water-storage tanks.
+- Selecting an asset opens contextual details and scope limitations in the site explorer panel; clearing the selection returns to the zone details.
+- Asset selection is client-side and uses hardcoded metadata. It does not write to the operations ledger or represent live equipment status.
+- The model remains conceptual. Asset dimensions, structural design, capacity, safety, animal welfare and statutory compliance require site-specific professional validation.
