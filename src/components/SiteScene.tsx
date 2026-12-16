@@ -11,6 +11,7 @@ import { getOperationalBuffers, getOperationalSubzones } from '../domain/site/si
 import { CropHandlingShed, LivestockStoreBuildings, PondEquipmentShelter, PoultryServiceAnnex, UtilitiesWorkshopFacade } from './FarmArchitecture'
 import { CompostBays, FeedDistribution, GreenhouseWorkstation, LoadingRamp, PoultryBiosecurity } from './Phase3FarmOperations'
 import { BackupPowerSystem, BorewellAndTreatment, IrrigationManifold, LivestockDrainage, PondMonitoring } from './Phase4Infrastructure'
+import { EmergencySafety, LivestockWaterSanitation, PerimeterSecurity, SiteLighting, WasteSegregation } from './Phase5SafetyReadiness'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
 type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null}
@@ -836,6 +837,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
       <edgesGeometry args={[new THREE.BoxGeometry(SITE.sideM,.1,SITE.sideM)]}/><lineBasicMaterial color="#e4e6d3"/>
     </lineSegments>
     <PerimeterLandscape/>
+    <PerimeterSecurity/><EmergencySafety/><SiteLighting/>
     <InternalAccessPaths/>
     <WaterDistributionRoutes/>
 
@@ -858,7 +860,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
         <LivestockShelter x={-13} z={-3} width={13} depth={10} kind="cattle"/><AssetTarget id="cattle-shelter" position={[-13,2,-3]} size={[13,4,10]} onSelect={onAssetSelect} active={selectedAsset==='cattle-shelter'}/>
         <LivestockShelter x={3} z={-3} width={9} depth={8} kind="goat"/><AssetTarget id="goat-shelter" position={[3,2,-3]} size={[9,4,8]} onSelect={onAssetSelect} active={selectedAsset==='goat-shelter'}/>
         <mesh position={[7,.16,6]}><boxGeometry args={[20,.25,10]}/><meshStandardMaterial color="#a5b78b"/></mesh>
-        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/><LoadingRamp/><CompostBays/><FeedDistribution/><LivestockDrainage/>
+        <LivestockPens/><LivestockServiceYard/><LivestockStoreBuildings/><LoadingRamp/><CompostBays/><FeedDistribution/><LivestockDrainage/><LivestockWaterSanitation/><WasteSegregation/>
         {Array.from({length:3},(_,i)=><FarmAnimal key={'cow-'+i} kind="cow" position={[-18+i*5,0,9]} rotation={Math.PI/2}/>)}
         {Array.from({length:15},(_,i)=><FarmAnimal key={'goat-'+i} kind="goat" position={[6+(i%5)*3.7,0,3.5+Math.floor(i/5)*2.8]} rotation={Math.PI/2}/>)}
         <OperationalTiles zoneId="livestock"/>
