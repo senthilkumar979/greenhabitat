@@ -658,3 +658,12 @@ The 28 desk objects are visual placeholders, not a validated seating, circulatio
 - Kept the existing site envelope, zone rectangles, circulation geometry, pond footprint and asset locations unchanged.
 
 **Scope and limitations:** these are presentation details only. Road markings do not establish road design, traffic control, turning clearance, accessible parking, fire access or statutory compliance. Parking lines are illustrative, not a capacity or layout approval. Pond highlights are static geometry, not a fluid simulation; reeds are generic placeholders, not selected species or a planting / ecological plan. Tree models do not identify species, maturity, root spread, shade performance or maintenance needs. Terrain remains flat; no surveyed levels, grading, drainage, soil or flood behaviour is modelled.
+
+## Batch 34 — raised cultivation beds and ground transitions
+
+- Added compacted-earth service strips between the existing cultivation rows to make the distinction between growing surfaces and access surfaces clearer.
+- Added simple raised-bed edge boards, a darker topsoil layer and subtle bed-surface edge details.
+- Preserved the existing crop-row positions, plant counts, cultivation-zone envelope and greenhouse location.
+- Kept the overall site terrain flat rather than inventing elevations or slopes without survey data.
+
+**Scope and limitations:** all bed heights, soil layers and path finishes are visual placeholders, not measured construction levels, soil horizons, retaining design, accessibility assessment or agronomic specifications. No surface-water arrows, swales, drains or runoff routes have been added: a directional drainage visual would imply unsupported fall directions and discharge points without a topographic survey, soil infiltration assessment and drainage design. The site has no surveyed levels or validated grading model.
