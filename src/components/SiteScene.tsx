@@ -33,6 +33,34 @@ function Tree({position,scale=1}:{position:[number,number,number];scale?:number}
     <mesh position={[0,2.4,0]} castShadow><sphereGeometry args={[1.2,9,8]}/><meshStandardMaterial color="#39784a"/></mesh>
   </group>
 }
+function PerimeterPlant({position,variant=0}:{position:[number,number,number];variant?:number}) {
+  const leaf=variant%2?'#567b4b':'#668653'
+  return <group position={position}>
+    <mesh position={[0,.42,0]} castShadow><sphereGeometry args={[.62,8,7]}/><meshStandardMaterial color={leaf} roughness={1}/></mesh>
+    <mesh position={[-.38,.3,.16]} castShadow><sphereGeometry args={[.42,8,7]}/><meshStandardMaterial color="#78945b" roughness={1}/></mesh>
+    <mesh position={[.36,.34,-.12]} castShadow><sphereGeometry args={[.46,8,7]}/><meshStandardMaterial color={variant%2?'#718e55':'#4f7548'} roughness={1}/></mesh>
+    <mesh position={[.12,.08,.56]} rotation={[0,.25,0]}><dodecahedronGeometry args={[.22,0]}/><meshStandardMaterial color="#8c8a78" roughness={1}/></mesh>
+  </group>
+}
+function PerimeterLandscape() {
+  const edge=-53.55
+  const offsets=Array.from({length:10},(_,i)=>-45+i*10)
+  const plants=[
+    ...offsets.map((v,i)=>({position:[edge,.08,v] as [number,number,number],variant:i})),
+    ...offsets.map((v,i)=>({position:[-edge,.08,v] as [number,number,number],variant:i+1})),
+    ...offsets.filter(v=>Math.abs(v)>5).map((v,i)=>({position:[v,.08,edge] as [number,number,number],variant:i+2})),
+    ...offsets.map((v,i)=>({position:[v,.08,-edge] as [number,number,number],variant:i+3})),
+  ]
+  return <group>
+    {/* Low planting strips sit in the provisional perimeter band, not in the zone envelopes. */}
+    <mesh position={[edge,.035,0]} receiveShadow><boxGeometry args={[2.8,.07,104.0]}/><meshStandardMaterial color="#8a936f" roughness={1}/></mesh>
+    <mesh position={[-edge,.035,0]} receiveShadow><boxGeometry args={[2.8,.07,104.0]}/><meshStandardMaterial color="#8a936f" roughness={1}/></mesh>
+    <mesh position={[0,.035,edge]} receiveShadow><boxGeometry args={[104.0,.07,2.8]}/><meshStandardMaterial color="#8a936f" roughness={1}/></mesh>
+    <mesh position={[0,.035,-edge]} receiveShadow><boxGeometry args={[104.0,.07,2.8]}/><meshStandardMaterial color="#8a936f" roughness={1}/></mesh>
+    {plants.map((plant,i)=><PerimeterPlant key={'perimeter-plant-'+i} position={plant.position} variant={plant.variant}/>)}
+    <Label>CONCEPTUAL PERIMETER LANDSCAPE · SURVEY / SETBACK REVIEW REQUIRED</Label>
+  </group>
+}
 function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:number;d:number;color?:string;h?:number;roof?:string}) {
   const rise=Math.min(1.45,w*.11)
   const slopeLength=Math.sqrt((w/2)*(w/2)+rise*rise)
@@ -363,6 +391,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
     <lineSegments position={[0,.12,0]}>
       <edgesGeometry args={[new THREE.BoxGeometry(SITE.sideM,.1,SITE.sideM)]}/><lineBasicMaterial color="#e4e6d3"/>
     </lineSegments>
+    <PerimeterLandscape/>
 
     <SceneZone id="campus" active={campusActive} onSelect={onSelect}><Campus active={campusActive}/><AssetTarget id="campus" position={[0,2,0]} size={[37,4,37]} onSelect={onAssetSelect} active={selectedAsset==='campus'}/></SceneZone>
     <SceneZone id="pond" active={pondActive} onSelect={onSelect}><Pond active={pondActive}/><AssetTarget id="pond-aerator" position={[getZoneRect('pond').width/2-5,1,0]} size={[3,2,3]} onSelect={onAssetSelect} active={selectedAsset==='pond-aerator'}/></SceneZone>
@@ -437,9 +466,9 @@ export default function SiteScene({selected,onSelect,view,onAssetSelect,selected
       <PerspectiveCamera makeDefault position={camera as [number,number,number]} fov={view==='walk'?58:42} near={.1} far={500}/>
       <color attach="background" args={['#dbe5d7']}/>
       <fog attach="fog" args={['#dbe5d7',140,240]}/>
-      <ambientLight intensity={1.15}/>
+      <ambientLight intensity={1.0}/>
       <hemisphereLight args={['#eff8ee','#7b8d68',1.1]}/>
-      <directionalLight position={[45,85,-25]} intensity={2} castShadow shadow-mapSize={[2048,2048]}/>
+      <directionalLight position={[-38,92,-52]} intensity={2.15} castShadow shadow-mapSize={[2048,2048]}/>
       <Site selected={selected} onSelect={onSelect} onAssetSelect={onAssetSelect} selectedAsset={selectedAsset}/>
       <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>
     </Canvas>
