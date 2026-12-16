@@ -58,7 +58,7 @@ export default function App() {
             <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
             {selected === 'campus' && <div className="tour-room-section">
               <div className="tour-room-title">CAMPUS INTERIORS <span>16 ROOMS</span></div>
-              <div className="tour-room-grid">{Array.from({length:16},(_,i)=><button key={i} className={tourRoomIndex===i?'active':''} onClick={()=>setTourRoomIndex(i)}><span>{String(i+1).padStart(2,'0')}</span>{i<7?'ODC workspace':i<9?'Training room':i===9?'Conference':i===10?'Reception':i===11?'Library':'Support room'}</button>)}</div>
+              <div className="tour-room-grid">{Array.from({length:16},(_,i)=><button key={i} className={tourRoomIndex===i?'active':''} onClick={()=>{setTourRoomIndex(i);setTourJumpKey(v=>v+1)}}><span>{String(i+1).padStart(2,'0')}</span>{i<7?'ODC workspace':i<9?'Training room':i===9?'Conference':i===10?'Reception':i===11?'Library':'Support room'}</button>)}</div>
               <button className="tour-courtyard" onClick={()=>{setTourRoomIndex(null);setTourJumpKey(v=>v+1)}}>Return to campus courtyard</button>
             </div>}
           </div>}
