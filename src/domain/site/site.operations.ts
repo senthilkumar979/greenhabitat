@@ -37,7 +37,12 @@ const poultry = [
 const cultivation = [
   { id:'fodder-plot', zoneId:'cultivation', x:2, y:2, width:20, depth:10, label:'Fodder crops', kind:'crop', color:'#91ad6c' },
   { id:'vegetable-plot', zoneId:'cultivation', x:25, y:2, width:22, depth:10, label:'Vegetables', kind:'crop', color:'#b0bd79' },
-  { id:'tree-crop-strip', zoneId:'cultivation', x:2, y:15, width:45, depth:8, label:'Tree crops / agroforestry', kind:'crop', color:'#6f9567' },
+  // The existing 10 × 6 m greenhouse occupies this footprint. Split the former
+  // tree-crop strip around it so crop area is not double-counted.
+  { id:'tree-crop-west', zoneId:'cultivation', x:2, y:15, width:30.796, depth:8, label:'Tree crops · west', kind:'crop', color:'#6f9567' },
+  { id:'tree-crop-east', zoneId:'cultivation', x:42.796, y:15, width:4.204, depth:8, label:'Tree crops · east', kind:'crop', color:'#6f9567' },
+  { id:'tree-crop-south', zoneId:'cultivation', x:32.796, y:20.392, width:10, depth:2.608, label:'Tree crops · south', kind:'crop', color:'#6f9567' },
+  { id:'greenhouse-pad', zoneId:'cultivation', x:32.796, y:14.392, width:10, depth:6, label:'Greenhouse · 10 × 6 m', kind:'facility', color:'#8eb7a2' },
 ] satisfies LocalRect[]
 
 function ring(id: string, zoneId: LocalRect['zoneId'], core: LocalRect, color: string): LocalRect[] {

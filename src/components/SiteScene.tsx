@@ -308,7 +308,7 @@ function OperationalTiles({zoneId}:{zoneId:'livestock'|'poultry'|'cultivation'})
           <meshStandardMaterial color={item.color} transparent={buffer} opacity={buffer ? .42 : 1}
             roughness={.95}/>
         </mesh>
-        {!buffer && item.width>9 && <Label>{item.label.toUpperCase()}</Label>}
+        {!buffer && item.width>9 && item.id!=='greenhouse-pad' && <Label>{item.label.toUpperCase()}</Label>}
       </group>
     })}
   </group>
