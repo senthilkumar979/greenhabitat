@@ -1,8 +1,9 @@
+import { SCENE } from '../../constants/sceneMaterials'
 import { TubeLight, WallSocket } from './BuildingElectrics'
 import { DripHeader, GrowBed, HangingMushroomBags } from './GreenhouseCrops'
 import { Label } from './ScenePrimitives'
 
-const FRAME = '#526f61'
+const FRAME = SCENE.steel
 
 function Glass({ args, position, rotation }: {
   args: [number, number, number]

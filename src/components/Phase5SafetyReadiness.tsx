@@ -1,10 +1,8 @@
 import { getSceneZoneCenter } from '../domain/site/site.geometry'
-import { Html } from '@react-three/drei'
+import { Label } from './scene/ScenePrimitives'
 
 function SafetyLabel({ children }: { children: string }) {
-  return <Html center distanceFactor={34} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-    <div className="scene-label">{children}</div>
-  </Html>
+  return <Label>{children}</Label>
 }
 
 function FenceRun({ start, end, postSpacing = 5.5 }: {

@@ -2,14 +2,18 @@ import { Html } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
 import type { ReactNode } from 'react'
 import * as THREE from 'three'
+import { SCENE } from '../../constants/sceneMaterials'
 import type { SiteAssetId, ZoneId } from '../../domain/types'
 
 export function AssetTarget({id,position,size,onSelect,active=false}:{id:SiteAssetId;position:[number,number,number];size:[number,number,number];onSelect:(id:SiteAssetId)=>void;active?:boolean}) {
   return <mesh position={position} onClick={e=>{e.stopPropagation();onSelect(id)}}><boxGeometry args={size}/><meshBasicMaterial color={active?'#f0c75e':'#ffffff'} transparent opacity={active ? 0.22 : 0.001} depthWrite={false}/></mesh>
 }
+/** Floating name — hidden until hover (3D / top orbit). Walk mode hides via CSS. */
 export function Label({children,active=false}:{children:string;active?:boolean}) {
-  return <Html center distanceFactor={34} style={{pointerEvents:'none',whiteSpace:'nowrap'}}>
-    <div className={'scene-label '+(active?'scene-label-active':'')}>{children}</div>
+  return <Html center distanceFactor={34} style={{pointerEvents:'auto',whiteSpace:'nowrap'}}>
+    <div className={'scene-label-hit'+(active?' is-active':'')} title={children}>
+      <div className={'scene-label'+(active?' scene-label-active':'')}>{children}</div>
+    </div>
   </Html>
 }
 export function Pad({x,z,w,d,color,active=false}:{x:number;z:number;w:number;d:number;color:string;active?:boolean}) {
@@ -54,7 +58,7 @@ export function PerimeterLandscape() {
     {plants.map((plant,i)=><PerimeterPlant key={'perimeter-plant-'+i} position={plant.position} variant={plant.variant}/>)}
   </group>
 }
-export function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:number;w:number;d:number;color?:string;h?:number;roof?:string}) {
+export function Barn({x,z,w,d,color=SCENE.shedWall,h=3,roof=SCENE.roof}:{x:number;z:number;w:number;d:number;color?:string;h?:number;roof?:string}) {
   const rise=Math.min(1.45,w*.11)
   const slopeLength=Math.sqrt((w/2)*(w/2)+rise*rise)
   const roofAngle=Math.atan2(rise,w/2)
@@ -76,16 +80,16 @@ export function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:nu
     {[-1,1].flatMap(side=>Array.from({length:5},(_,i)=>{
       const x=side*(w/2-(i+1)*w/12)
       const y=h+rise*(1-Math.abs(x)/(w/2))+.12
-      return <mesh key={'roof-rib-'+side+'-'+i} position={[x,y,0]}><boxGeometry args={[.045,.055,d+.58]}/><meshStandardMaterial color="#35483e" roughness={.72}/></mesh>
+      return <mesh key={'roof-rib-'+side+'-'+i} position={[x,y,0]}><boxGeometry args={[.045,.055,d+.58]}/><meshStandardMaterial color={SCENE.plaque} roughness={.72}/></mesh>
     }))}
-    <mesh position={[0,h+rise+.08,d/2+.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color="#394b40"/></mesh>
-    <mesh position={[0,h+rise+.08,-d/2-.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color="#394b40"/></mesh>
+    <mesh position={[0,h+rise+.08,d/2+.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color={SCENE.roofMetal}/></mesh>
+    <mesh position={[0,h+rise+.08,-d/2-.12]}><boxGeometry args={[w+.5,.16,.18]}/><meshStandardMaterial color={SCENE.roofMetal}/></mesh>
     {/* Door leaf omitted in tour mode so the opening remains passable. */}
     {[-1,1].map(side=><group key={side}>
-      <mesh position={[side*w*.32, h*.58, d/2+.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
-      <mesh position={[side*w*.32, h*.58, -d/2-.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color="#9fc2bd" metalness={.12} roughness={.25}/></mesh>
+      <mesh position={[side*w*.32, h*.58, d/2+.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color={SCENE.glass} metalness={.12} roughness={.25}/></mesh>
+      <mesh position={[side*w*.32, h*.58, -d/2-.085]}><boxGeometry args={[Math.min(1.15,w*.13),.72,.08]}/><meshStandardMaterial color={SCENE.glass} metalness={.12} roughness={.25}/></mesh>
     </group>)}
-    <mesh position={[0,h+rise+.12,0]}><boxGeometry args={[.18,.18,d+.7]}/><meshStandardMaterial color="#384a3d"/></mesh>
+    <mesh position={[0,h+rise+.12,0]}><boxGeometry args={[.18,.18,d+.7]}/><meshStandardMaterial color={SCENE.plaque}/></mesh>
   </group>
 }
 export { FarmAnimal } from './FarmAnimal'

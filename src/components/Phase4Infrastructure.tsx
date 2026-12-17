@@ -1,9 +1,7 @@
-import { Html } from '@react-three/drei'
+import { Label } from './scene/ScenePrimitives'
 
 function InfraLabel({ children }: { children: string }) {
-  return <Html center distanceFactor={32} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-    <div className="scene-label">{children}</div>
-  </Html>
+  return <Label>{children}</Label>
 }
 
 /** Batch 66 — conceptual borewell head and compact water-treatment train. */

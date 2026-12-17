@@ -1,12 +1,13 @@
-import { Html } from '@react-three/drei'
+import { Label } from './ScenePrimitives'
+import { SCENE } from '../../constants/sceneMaterials'
 import { WallLight } from './BuildingElectrics'
 
-const WALL = '#e6d7b8'
-const TRIM = '#5e6f58'
-const BRICK = '#a56a48'
-const ROOF = '#8a9590'
-const DARK = '#5a6560'
-const PAD = '#b5b3a8'
+const WALL = SCENE.shedWall
+const TRIM = SCENE.trim
+const BRICK = SCENE.stoneDark
+const ROOF = SCENE.roofMetal
+const DARK = SCENE.plaque
+const PAD = SCENE.path
 
 /** Tamil Nadu farm godown — plaster, brick plinth, corrugated roof, roller bay. */
 export function StorageWorkshop() {
@@ -128,9 +129,7 @@ export function StorageWorkshop() {
         <mesh><boxGeometry args={[2.4, 0.42, 0.08]} /><meshStandardMaterial color={TRIM} roughness={0.7} /></mesh>
         <mesh position={[0, 0, 0.05]}><boxGeometry args={[2.2, 0.28, 0.02]} /><meshStandardMaterial color="#e8dfc8" roughness={0.85} /></mesh>
       </group>
-      <Html center position={[0, 4.55, 0]} distanceFactor={30} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-        <div className="scene-label">FARM GODOWN · WORKSHOP</div>
-      </Html>
+      <group position={[0, 4.55, 0]}><Label>FARM GODOWN · WORKSHOP</Label></group>
     </group>
   )
 }

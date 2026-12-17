@@ -1,5 +1,6 @@
 import { PoultryServiceAnnex } from '../FarmArchitecture'
 import { PoultryBiosecurity } from '../Phase3FarmOperations'
+import { SCENE } from '../../constants/sceneMaterials'
 import { getSceneZoneCenter, getZoneRect } from '../../domain/site/site.geometry'
 import { IndianHen } from './IndianHen'
 import { HenHouseInterior } from './HenHouseInterior'
@@ -13,7 +14,7 @@ export function Poultry({active}:{active:boolean}) {
   return <group position={getSceneZoneCenter('poultry')}>
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#d5c79f" active={active}/>
     <group position={[12,0,0]}>
-      <Barn x={0} z={0} w={10.8} d={7.8} h={3} color="#d0bd96"/>
+      <Barn x={0} z={0} w={10.8} d={7.8} h={3} color={SCENE.poultryWall}/>
       <RoomElectrics width={10.2} depth={7.2} height={2.85} lights={3} fans={2} socketsPerSide={2} />
       <HenHouseInterior />
       {/* High-level louvre bands and ridge ventilation are architectural cues, not a ventilation design. */}
@@ -27,10 +28,10 @@ export function Poultry({active}:{active:boolean}) {
         {[-1,1].map(side=><mesh key={'ridge-side-'+side} position={[0,-.16,side*.32]}><boxGeometry args={[8.9,.16,.08]}/><meshStandardMaterial color="#35483e" roughness={.8}/></mesh>)}
       </group>
       {/* Covered entry apron at the existing south-facing house door. */}
-      <mesh position={[0,.12,4.55]} receiveShadow><boxGeometry args={[4.2,.2,1.35]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
-      <mesh position={[0,2.72,4.45]} castShadow><boxGeometry args={[3.5,.16,1.45]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
-      {[-1,1].map(side=><mesh key={'entry-post-'+side} position={[side*1.55,1.35,4.95]}><boxGeometry args={[.12,2.7,.12]}/><meshStandardMaterial color="#6b705f" roughness={.9}/></mesh>)}
-      <mesh position={[0,.22,5.22]}><boxGeometry args={[2.8,.12,.55]}/><meshStandardMaterial color="#8f8c7c" roughness={1}/></mesh>
+      <mesh position={[0,.12,4.55]} receiveShadow><boxGeometry args={[4.2,.2,1.35]}/><meshStandardMaterial color={SCENE.path} roughness={1}/></mesh>
+      <mesh position={[0,2.72,4.45]} castShadow><boxGeometry args={[3.5,.16,1.45]}/><meshStandardMaterial color={SCENE.roofMetal} roughness={.8}/></mesh>
+      {[-1,1].map(side=><mesh key={'entry-post-'+side} position={[side*1.55,1.35,4.95]}><boxGeometry args={[.12,2.7,.12]}/><meshStandardMaterial color={SCENE.trim} roughness={.9}/></mesh>)}
+      <mesh position={[0,.22,5.22]}><boxGeometry args={[2.8,.12,.55]}/><meshStandardMaterial color={SCENE.stoneDark} roughness={1}/></mesh>
       <Label active={active}>HEN HOUSE · VENT / ENTRY DETAIL CONCEPT</Label>
     </group>
     <PoultryServiceAnnex/><PoultryBiosecurity/>

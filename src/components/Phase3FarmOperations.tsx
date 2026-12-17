@@ -1,10 +1,9 @@
-import { Html } from '@react-three/drei'
+import { SCENE } from '../constants/sceneMaterials'
 import { HygieneEntryInterior } from './scene/HygieneEntryInterior'
+import { Label } from './scene/ScenePrimitives'
 
 function Marker({children,position}:{children:string;position:[number,number,number]}) {
-  return <Html center position={position} distanceFactor={30} style={{pointerEvents:'none',whiteSpace:'nowrap'}}>
-    <div className="scene-label">{children}</div>
-  </Html>
+  return <group position={position}><Label>{children}</Label></group>
 }
 
 export function LoadingRamp() {
@@ -61,7 +60,7 @@ export function PoultryBiosecurity() {
   const h = 2.45
   const doorW = 1.15
   const front = d / 2
-  const wall = '#d0bd96'
+  const wall = SCENE.poultryWall
   return (
     <group position={[12, 0, 7.4]}>
       <mesh position={[0, 0.08, 0]} receiveShadow>
@@ -89,7 +88,7 @@ export function PoultryBiosecurity() {
         </mesh>
       </group>
       <mesh position={[0, h + 0.08, 0]} castShadow>
-        <boxGeometry args={[w + 0.35, 0.16, d + 0.35]} /><meshStandardMaterial color="#657a6b" roughness={0.8} />
+        <boxGeometry args={[w + 0.35, 0.16, d + 0.35]} /><meshStandardMaterial color={SCENE.roof} roughness={0.8} />
       </mesh>
       <mesh position={[0, 0.06, front + 0.55]} receiveShadow>
         <boxGeometry args={[doorW + 1.0, 0.1, 0.9]} /><meshStandardMaterial color="#b9ad91" roughness={1} />

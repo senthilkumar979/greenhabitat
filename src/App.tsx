@@ -2,12 +2,13 @@ import { useMemo, useState } from "react";
 import {
   Activity, Building2, CircleHelp, Compass, Droplets, Fish, Flower2,
   Home, Layers3, Leaf, MapPin, Menu, PawPrint, RotateCcw, Sprout,
-  Sun, Trees, Users, X, LayoutDashboard, ClipboardList, Wheat,
+  Sun, Trees, Users, X, LayoutDashboard, ClipboardList, Wheat, IndianRupee,
 } from "lucide-react";
 import SiteScene from "./components/SiteScene";
 import SitePlan2D from "./components/SitePlan2D";
 import OperationsLedger from "./components/OperationsLedger";
 import CropPlanningDashboard from "./components/CropPlanningDashboard";
+import FarmFinanceDashboard from "./components/FarmFinanceDashboard";
 import { ASSET_CATALOG } from "./constants/assetCatalog";
 import { APP_BATCH_LABEL, APP_PHASE_LABEL, APP_VERSION } from "./constants/app";
 import { ZONE_COLORS } from "./constants/zoneTheme";
@@ -15,7 +16,7 @@ import { metrics, zones, initialScenario, type ZoneId } from "./data";
 import type { SiteAssetId } from "./domain/types";
 
 type View = "drone" | "top" | "walk" | "plan";
-type Page = "overview" | "site" | "operations" | "crops";
+type Page = "overview" | "site" | "operations" | "crops" | "dashboard";
 const icons: Record<ZoneId, typeof Building2> = {
   campus: Building2, villa: Home, pond: Fish, poultry: Leaf,
   livestock: PawPrint, cultivation: Flower2, utilities: Sun,
@@ -27,6 +28,7 @@ const navigation = [
   { id: "site" as const, label: "Site explorer", icon: Compass, group: "SITE & CAMPUS" },
   { id: "operations" as const, label: "Farm operations", icon: ClipboardList, group: "FARM MANAGEMENT" },
   { id: "crops" as const, label: "Crop planning", icon: Wheat, group: "FARM MANAGEMENT" },
+  { id: "dashboard" as const, label: "Finance & energy", icon: IndianRupee, group: "FARM MANAGEMENT" },
 ];
 
 export default function App() {
@@ -52,8 +54,10 @@ export default function App() {
     setTourNavigatorOpen(false); setView("walk");
   };
 
+  const isWalk = page === "site" && view === "walk";
+
   return (
-    <main className="app-shell gh-app">
+    <main className={`app-shell gh-app ${isWalk ? "walk-immersive" : ""}`}>
       <header className="topbar">
         <button className="gh-mobile-nav-toggle" onClick={() => setMobileNavOpen((v) => !v)} aria-label="Toggle navigation"><Menu size={19} /></button>
         <div className="brand">
@@ -64,7 +68,7 @@ export default function App() {
         <div className="topbar-actions"><span className="version-tag">{APP_PHASE_LABEL}</span><span className="gh-status-label">PLANNING MODEL</span></div>
       </header>
 
-      <div className={`gh-layout ${mobileNavOpen ? "nav-open" : ""}`}>
+      <div className={`gh-layout ${mobileNavOpen ? "nav-open" : ""} ${isWalk ? "walk-immersive" : ""}`}>
         <aside className="gh-sidebar" aria-label="Main navigation">
           <div className="gh-nav-caption">NAVIGATION</div>
           {navigation.map((item, index) => {
@@ -122,14 +126,20 @@ export default function App() {
               <div className="rail-spacer"/><button className="rail-button" onClick={reset}><RotateCcw size={17}/><span>Reset</span></button>
             </aside>
             <section className="main-stage">
-              <div className="stage-heading"><div><div className="eyebrow">SITE & CAMPUS / SPATIAL OVERVIEW</div><h1>{view === "plan" ? "Dimensioned site plan" : view === "walk" ? "Walk through GreenHabitat." : "One campus. Many possibilities."}</h1><p>{view === "plan" ? "Explore the 3-acre reference layout, zones and circulation." : view === "walk" ? "Enter the scene, look around and walk through the conceptual farm." : "Explore the conceptual 3D reference model for the integrated farm and learning campus."}</p></div><button className="outline-button" onClick={() => setPanel((v) => !v)}>{panel ? "Hide details" : "Show details"}</button></div>
+              {view !== "walk" && <div className="stage-heading"><div><div className="eyebrow">SITE & CAMPUS / SPATIAL OVERVIEW</div><h1>{view === "plan" ? "Dimensioned site plan" : "One campus. Many possibilities."}</h1><p>{view === "plan" ? "Explore the 3-acre reference layout, zones and circulation." : "Explore the conceptual 3D reference model for the integrated farm and learning campus."}</p></div><button className="outline-button" onClick={() => setPanel((v) => !v)}>{panel ? "Hide details" : "Show details"}</button></div>}
               <div className={`scene-card ${view === "walk" ? "walk-scene-card" : ""}`}>
                 {view === "plan" ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={(id) => {setSelected(id);setSelectedAsset(null);}} onAssetSelect={(id) => {setSelectedAsset(id);setSelected(ASSET_CATALOG[id].zone);}} selectedAsset={selectedAsset} view={view} tourJumpKey={tourJumpKey}/>}
-                {view === "walk" && <><button className="tour-navigator-toggle" onClick={() => setTourNavigatorOpen((v) => !v)}>{tourNavigatorOpen ? "Close tour stops" : "Tour stops"}</button>{tourNavigatorOpen && <div className="tour-navigator"><div className="tour-nav-heading"><strong>WALK FROM THE MAIN ENTRANCE</strong><span>{zone.name}</span></div><button className="tour-courtyard" onClick={() => {setSelected("mobility");setSelectedAsset(null);setTourJumpKey((v)=>v+1);setTourNavigatorOpen(false);}}>Return to main entrance</button><div className="tour-room-section"><div className="tour-room-title">OPTIONAL AREA SHORTCUTS <span>9 ZONES</span></div><div className="tour-nav-zones">{zones.map((z) => <button key={z.id} className={selected === z.id ? "active" : ""} onClick={() => {setSelected(z.id);setSelectedAsset(null);setTourJumpKey((v)=>v+1);}}>{z.name}</button>)}</div></div></div>}</>}
+                {view === "walk" && <>
+                  <div className="walk-chrome">
+                    <button type="button" className="walk-exit" onClick={() => setView("drone")}><X size={15}/> Exit walk</button>
+                    <button type="button" className="tour-navigator-toggle" onClick={() => setTourNavigatorOpen((v) => !v)}>{tourNavigatorOpen ? "Close tour stops" : "Tour stops"}</button>
+                  </div>
+                  {tourNavigatorOpen && <div className="tour-navigator"><div className="tour-nav-heading"><strong>WALK FROM THE MAIN ENTRANCE</strong><span>{zone.name}</span></div><button className="tour-courtyard" onClick={() => {setSelected("mobility");setSelectedAsset(null);setTourJumpKey((v)=>v+1);setTourNavigatorOpen(false);}}>Return to main entrance</button><div className="tour-room-section"><div className="tour-room-title">OPTIONAL AREA SHORTCUTS <span>9 ZONES</span></div><div className="tour-nav-zones">{zones.map((z) => <button key={z.id} className={selected === z.id ? "active" : ""} onClick={() => {setSelected(z.id);setSelectedAsset(null);setTourJumpKey((v)=>v+1);}}>{z.name}</button>)}</div></div></div>}
+                </>}
                 {view !== "plan" && view !== "walk" && <><div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === "drone" ? "DRONE PERSPECTIVE" : "MASTERPLAN TOP VIEW"}</div><div className="scene-tools"><button onClick={() => setLegend((v)=>!v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>{legend && <div className="legend-popover"><div className="legend-title">SITE ZONES <button onClick={() => setLegend(false)}><X size={14}/></button></div>{zones.map((z)=><button key={z.id} onClick={()=>{setSelected(z.id);setLegend(false);}}><i style={{background:zoneColors[z.id]}}/>{z.name}</button>)}</div>}<div className="scene-hint"><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom <b>·</b> <span>CLICK</span> explore zones</div></>}
               </div>
               {view === "plan" && <div className="metrics-grid">{metrics.map((m)=><div className="metric-card" key={m.label}><div className="metric-top"><span>{m.label}</span><MapPin size={16}/></div><div className="metric-value">{m.value}</div><div className="metric-note">{m.note}</div></div>)}</div>}
-              <div className="bottom-note"><span><Activity size={14}/> CONCEPT MODEL</span><span>Road access and buffer geometry remain under feasibility review; this plan is not construction-ready.</span></div>
+              {view !== "walk" && <div className="bottom-note"><span><Activity size={14}/> CONCEPT MODEL</span><span>Road access and buffer geometry remain under feasibility review; this plan is not construction-ready.</span></div>}
             </section>
             {panel && view !== "walk" && <aside className="detail-panel" aria-label="Site explorer"><div className="sr-only" role="status" aria-live="polite">Selected zone: {zone.name}{asset ? `. Selected asset: ${asset.name}` : ""}</div><div className="panel-header"><div><div className="eyebrow">SELECTED LOCATION</div><h2>Site explorer</h2></div><button className="icon-btn" onClick={() => setPanel(false)} aria-label="Close site explorer"><X size={17}/></button></div>
               {asset && <div className="selected-card"><div className="selected-meta"><div className="selected-type">SELECTED 3D ASSET · {asset.type}</div><h3>{asset.name}</h3><span className="area-chip">{zones.find((z)=>z.id===asset.zone)?.name}</span></div><p>{asset.description}</p><div className="zone-dimensions">{asset.scope}</div><button className="outline-button" onClick={()=>setSelectedAsset(null)}>Clear asset selection</button></div>}
@@ -142,6 +152,7 @@ export default function App() {
 
           {page === "operations" && <section className="gh-page"><div className="gh-page-heading"><div><div className="eyebrow">FARM MANAGEMENT / DAILY RECORDS</div><h1>Farm operations</h1><p>Record and review conceptual farm activities. Entries remain local to this running app session.</p></div><span className="gh-page-chip">MANUAL RECORDS</span></div><OperationsLedger/></section>}
           {page === "crops" && <section className="gh-page"><div className="gh-page-heading"><div><div className="eyebrow">FARM MANAGEMENT / CULTIVATION</div><h1>Crop planning</h1><p>Mapped growing areas, seasonal planning, rotation and fodder screening.</p></div><span className="gh-page-chip">PLANNING MODEL</span></div><CropPlanningDashboard/></section>}
+          {page === "dashboard" && <section className="gh-page"><div className="gh-page-heading"><div><div className="eyebrow">FARM MANAGEMENT / ANALYTICS</div><h1>Finance & energy</h1><p>Dummy revenue, operating costs and solar readings sized to the GreenHabitat concept — not live meters.</p></div><span className="gh-page-chip">DEMO DATA</span></div><FarmFinanceDashboard/></section>}
         </div>
       </div>
       <footer className="app-footer"><span>GREENHABITAT <b>·</b> {APP_BATCH_LABEL}</span><span>3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU</span></footer>

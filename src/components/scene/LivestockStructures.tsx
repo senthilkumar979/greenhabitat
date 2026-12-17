@@ -1,8 +1,9 @@
+import { SCENE } from '../../constants/sceneMaterials'
 import { TubeLight, WallLight, WallSocket } from './BuildingElectrics'
 import { Label } from './ScenePrimitives'
 
 export function LivestockShelter({x,z,width,depth,kind}:{x:number;z:number;width:number;depth:number;kind:'cattle'|'goat'}) {
-  const roofColor = kind === 'cattle' ? '#52695b' : '#6a5a42'
+  const roofColor = kind === 'cattle' ? SCENE.roof : SCENE.roofMetal
   const troughLength = width * 0.72
   const isGoat = kind === 'goat'
   const lightCount = Math.max(2, Math.round(width / 5))

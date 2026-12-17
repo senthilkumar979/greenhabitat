@@ -1,10 +1,11 @@
+import { SCENE } from '../../constants/sceneMaterials'
 import { WallLight } from './BuildingElectrics'
 
-const WALL = '#e8e0d2'
-const TRIM = '#5e6f58'
-const ROOF = '#647b6d'
-const FLOOR = '#cfc4b0'
-const GLASS = '#9fc2bd'
+const WALL = SCENE.villaWall
+const TRIM = SCENE.trim
+const ROOF = SCENE.roof
+const FLOOR = SCENE.stone
+const GLASS = SCENE.glass
 
 export function VillaWindow({ width = 1.1, height = 0.85 }: { width?: number; height?: number }) {
   return (
@@ -58,10 +59,10 @@ export function VillaShell() {
       {/* Main entrance — leaf swung open, clear walk-in from the approach path */}
       <group position={[doorW / 2 - 0.05, 0, front - 0.1]} rotation={[0, -1.05, 0]}>
         <mesh position={[0.68, 1.05, 0]} castShadow>
-          <boxGeometry args={[1.36, 2.1, 0.07]} /><meshStandardMaterial color="#806b50" roughness={0.78} />
+          <boxGeometry args={[1.36, 2.1, 0.07]} /><meshStandardMaterial color={SCENE.door} roughness={0.78} />
         </mesh>
         <mesh position={[1.15, 1.05, 0.04]}>
-          <boxGeometry args={[0.04, 0.14, 0.05]} /><meshStandardMaterial color="#c6a85e" metalness={0.45} />
+          <boxGeometry args={[0.04, 0.14, 0.05]} /><meshStandardMaterial color={SCENE.tealSoft} metalness={0.45} />
         </mesh>
       </group>
       <mesh position={[0, 0.06, front + 0.7]} receiveShadow>

@@ -1,3 +1,4 @@
+import { SCENE } from '../../constants/sceneMaterials'
 import { AirConditioner, CeilingFan, TubeLight, WallSocket } from './BuildingElectrics'
 import { Label } from './ScenePrimitives'
 
@@ -6,39 +7,39 @@ export function CampusModule({angle,index}:{angle:number;index:number}) {
   const isOffice=index<7
   const isClassroom=index===7 || index===8
   const moduleName=isOffice?'ODC WORKSPACE':isClassroom?'TRAINING ROOM':index===9?'CONFERENCE':index===10?'RECEPTION':index===11?'LIBRARY':'SUPPORT'
-  const floorColor=isOffice?'#b8b2a5':isClassroom?'#c2b9a7':index===11?'#b39a79':'#c3b9a7'
+  const floorColor=isOffice?'#c5cbc8':isClassroom?'#cdd4d0':index===11?'#b8c0b4':'#c9d0cc'
   return <group position={[Math.sin(angle)*13.15,0,Math.cos(angle)*13.15]} rotation={[0,angle,0]}>
-    <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[width,.24,depth]}/><meshStandardMaterial color="#c8c0af" roughness={.9}/></mesh>
+    <mesh position={[0,.12,0]} receiveShadow><boxGeometry args={[width,.24,depth]}/><meshStandardMaterial color={SCENE.stoneDark} roughness={.9}/></mesh>
     <mesh position={[0,.252,0]} receiveShadow><boxGeometry args={[width-.34,.018,depth-.34]}/><meshStandardMaterial color={floorColor} roughness={.94}/></mesh>
-    {[-1,1].map(side=><mesh key={'interior-skirting-'+side} position={[side*1.61,.34,0]}><boxGeometry args={[.045,.16,depth-.28]}/><meshStandardMaterial color="#8f8b7d" roughness={.9}/></mesh>)}
-    <mesh position={[0,.34,2.43]}><boxGeometry args={[width-.28,.16,.045]}/><meshStandardMaterial color="#8f8b7d" roughness={.9}/></mesh>
-    <mesh position={[0,1.65,depth/2-.08]}><boxGeometry args={[width,3.05,.16]}/><meshStandardMaterial color="#ded9ca"/></mesh>
-    {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
-    {[-1,1].map(side=><mesh key={'inner-wall-'+side} position={[side*1.22,1.65,-depth/2+.08]}><boxGeometry args={[.96,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
+    {[-1,1].map(side=><mesh key={'interior-skirting-'+side} position={[side*1.61,.34,0]}><boxGeometry args={[.045,.16,depth-.28]}/><meshStandardMaterial color={SCENE.trim} roughness={.9}/></mesh>)}
+    <mesh position={[0,.34,2.43]}><boxGeometry args={[width-.28,.16,.045]}/><meshStandardMaterial color={SCENE.trim} roughness={.9}/></mesh>
+    <mesh position={[0,1.65,depth/2-.08]}><boxGeometry args={[width,3.05,.16]}/><meshStandardMaterial color={SCENE.campusWall}/></mesh>
+    {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color={SCENE.wallAccent}/></mesh>)}
+    {[-1,1].map(side=><mesh key={'inner-wall-'+side} position={[side*1.22,1.65,-depth/2+.08]}><boxGeometry args={[.96,3.05,.16]}/><meshStandardMaterial color={SCENE.wallAccent}/></mesh>)}
     {/* Room doors face the shared internal courtyard; the outward-facing wall remains closed. */}
     {/* Inward-facing door leaf is swung fully into the room, keeping the courtyard doorway clear. */}
     <group position={[0,0,-depth/2+.02]}>
-      {[-.55,.55].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,0]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
-      <mesh position={[0,2.25,0]}><boxGeometry args={[1.2,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
+      {[-.55,.55].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,0]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color={SCENE.trim}/></mesh>)}
+      <mesh position={[0,2.25,0]}><boxGeometry args={[1.2,.14,.2]}/><meshStandardMaterial color={SCENE.trim}/></mesh>
       <group position={[-.5,1.08,0]} rotation={[0,Math.PI/2,0]}>
-        <mesh position={[.46,0,.045]} castShadow><boxGeometry args={[.9,2.0,.085]}/><meshStandardMaterial color="#806b50" roughness={.76}/></mesh>
-        <mesh position={[.46,0,.092]}><boxGeometry args={[.72,1.78,.018]}/><meshStandardMaterial color="#927b5e" roughness={.82}/></mesh>
-        <mesh position={[.82,0,.11]}><boxGeometry args={[.045,.16,.055]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
-        <mesh position={[.08,.72,.045]}><boxGeometry args={[.045,.16,.12]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
-        <mesh position={[.08,-.72,.045]}><boxGeometry args={[.045,.16,.12]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
+        <mesh position={[.46,0,.045]} castShadow><boxGeometry args={[.9,2.0,.085]}/><meshStandardMaterial color={SCENE.door} roughness={.76}/></mesh>
+        <mesh position={[.46,0,.092]}><boxGeometry args={[.72,1.78,.018]}/><meshStandardMaterial color={SCENE.steel} roughness={.82}/></mesh>
+        <mesh position={[.82,0,.11]}><boxGeometry args={[.045,.16,.055]}/><meshStandardMaterial color={SCENE.tealSoft} metalness={.55} roughness={.32}/></mesh>
+        <mesh position={[.08,.72,.045]}><boxGeometry args={[.045,.16,.12]}/><meshStandardMaterial color={SCENE.tealSoft} metalness={.55} roughness={.32}/></mesh>
+        <mesh position={[.08,-.72,.045]}><boxGeometry args={[.045,.16,.12]}/><meshStandardMaterial color={SCENE.tealSoft} metalness={.55} roughness={.32}/></mesh>
       </group>
-      <mesh position={[0,2.68,.06]}><boxGeometry args={[1.15,.55,.12]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
-      <mesh position={[.36,1.1,-.055]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#d5c18b" metalness={.5}/></mesh>
+      <mesh position={[0,2.68,.06]}><boxGeometry args={[1.15,.55,.12]}/><meshStandardMaterial color={SCENE.glass} metalness={.1} roughness={.22}/></mesh>
+      <mesh position={[.36,1.1,-.055]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color={SCENE.tealSoft} metalness={.5}/></mesh>
     </group>
     {/* Room identification is mounted above the courtyard-facing entrance only. */}
     <group position={[0,2.62,-depth/2-.22]}>
-      <mesh><boxGeometry args={[1.18,.38,.07]}/><meshStandardMaterial color="#536d5b" roughness={.72}/></mesh>
-      <mesh position={[0,0,.041]}><boxGeometry args={[1.04,.26,.018]}/><meshStandardMaterial color="#e1d8c5" roughness={.82}/></mesh>
+      <mesh><boxGeometry args={[1.18,.38,.07]}/><meshStandardMaterial color={SCENE.plaque} roughness={.72}/></mesh>
+      <mesh position={[0,0,.041]}><boxGeometry args={[1.04,.26,.018]}/><meshStandardMaterial color={SCENE.plaqueFace} roughness={.82}/></mesh>
       <Label>{'ROOM '+String(index+1).padStart(2,'0')}</Label>
     </group>
     {/* A slim threshold strip clarifies the transition from courtyard path into the room. */}
-    <mesh position={[0,.19,-depth/2-.24]}><boxGeometry args={[1.22,.08,.42]}/><meshStandardMaterial color="#9b8a6b" roughness={1}/></mesh>
-    <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
+    <mesh position={[0,.19,-depth/2-.24]}><boxGeometry args={[1.22,.08,.42]}/><meshStandardMaterial color={SCENE.path} roughness={1}/></mesh>
+    <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color={SCENE.roof} roughness={.8}/></mesh>
     {/* Room electrics — wall tubes + fan + sockets + split AC */}
     <TubeLight position={[-(width / 2 - 0.12), 2.9, -0.6]} length={1.35} rotationY={Math.PI / 2} />
     <TubeLight position={[width / 2 - 0.12, 2.9, 0.5]} length={1.35} rotationY={-Math.PI / 2} />
@@ -47,34 +48,34 @@ export function CampusModule({angle,index}:{angle:number;index:number}) {
     <WallSocket position={[-(width / 2 - 0.12), 0.42, 0.6]} rotationY={Math.PI / 2} />
     <WallSocket position={[width / 2 - 0.12, 0.42, -0.4]} rotationY={-Math.PI / 2} />
     <WallSocket position={[0.8, 0.42, depth / 2 - 0.14]} rotationY={Math.PI} />
-    <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
+    <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color={SCENE.glass} metalness={.1} roughness={.22}/></mesh>
     {/* Exterior glazing receives a restrained frame and mullion grid; the wall remains closed. */}
     <group position={[0,2.0,depth/2+.052]}>
-      <mesh position={[0,.46,0]}><boxGeometry args={[1.94,.075,.09]}/><meshStandardMaterial color="#536d5b" metalness={.18} roughness={.62}/></mesh>
-      <mesh position={[0,-.46,0]}><boxGeometry args={[1.94,.075,.09]}/><meshStandardMaterial color="#536d5b" metalness={.18} roughness={.62}/></mesh>
-      {[-.96,.96].map(x=><mesh key={'window-side-frame-'+x} position={[x,0,0]}><boxGeometry args={[.075,.98,.09]}/><meshStandardMaterial color="#536d5b" metalness={.18} roughness={.62}/></mesh>)}
-      {[-.32,.32].map(x=><mesh key={'window-mullion-'+x} position={[x,0,.012]}><boxGeometry args={[.045,.84,.075]}/><meshStandardMaterial color="#657d70" metalness={.16} roughness={.62}/></mesh>)}
-      <mesh position={[0,0,.012]}><boxGeometry args={[1.84,.045,.075]}/><meshStandardMaterial color="#657d70" metalness={.16} roughness={.62}/></mesh>
-      <mesh position={[0,-.53,.015]}><boxGeometry args={[2.02,.08,.16]}/><meshStandardMaterial color="#b9ad91" roughness={.86}/></mesh>
+      <mesh position={[0,.46,0]}><boxGeometry args={[1.94,.075,.09]}/><meshStandardMaterial color={SCENE.trim} metalness={.18} roughness={.62}/></mesh>
+      <mesh position={[0,-.46,0]}><boxGeometry args={[1.94,.075,.09]}/><meshStandardMaterial color={SCENE.trim} metalness={.18} roughness={.62}/></mesh>
+      {[-.96,.96].map(x=><mesh key={'window-side-frame-'+x} position={[x,0,0]}><boxGeometry args={[.075,.98,.09]}/><meshStandardMaterial color={SCENE.trim} metalness={.18} roughness={.62}/></mesh>)}
+      {[-.32,.32].map(x=><mesh key={'window-mullion-'+x} position={[x,0,.012]}><boxGeometry args={[.045,.84,.075]}/><meshStandardMaterial color={SCENE.steel} metalness={.16} roughness={.62}/></mesh>)}
+      <mesh position={[0,0,.012]}><boxGeometry args={[1.84,.045,.075]}/><meshStandardMaterial color={SCENE.steel} metalness={.16} roughness={.62}/></mesh>
+      <mesh position={[0,-.53,.015]}><boxGeometry args={[2.02,.08,.16]}/><meshStandardMaterial color={SCENE.stoneDark} roughness={.86}/></mesh>
     </group>
     {/* Exterior-facing facade piers and base / head bands add a clear frame without opening the wall. */}
     {[-1,1].map(side=><mesh key={'outer-facade-pier-'+side} position={[side*(width/2-.12),1.65,depth/2+.055]} castShadow>
-      <boxGeometry args={[.2,2.9,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/>
+      <boxGeometry args={[.2,2.9,.22]}/><meshStandardMaterial color={SCENE.wallAccent} roughness={.88}/>
     </mesh>)}
-    <mesh position={[0,.29,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/></mesh>
-    <mesh position={[0,3.0,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color="#b8b09f" roughness={.88}/></mesh>
-    <mesh position={[0,2.72,depth/2+.39]} castShadow><boxGeometry args={[2.5,.12,.78]}/><meshStandardMaterial color="#657a6b" roughness={.82}/></mesh>
+    <mesh position={[0,.29,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color={SCENE.wallAccent} roughness={.88}/></mesh>
+    <mesh position={[0,3.0,depth/2+.055]}><boxGeometry args={[width-.12,.18,.22]}/><meshStandardMaterial color={SCENE.wallAccent} roughness={.88}/></mesh>
+    <mesh position={[0,2.72,depth/2+.39]} castShadow><boxGeometry args={[2.5,.12,.78]}/><meshStandardMaterial color={SCENE.roofMetal} roughness={.82}/></mesh>
     {[-1,1].map(side=><group key={'window-shade-fin-'+side}>
-      <mesh position={[side*1.12,2.02,depth/2+.22]} castShadow><boxGeometry args={[.1,1.28,.32]}/><meshStandardMaterial color="#536d5b" roughness={.78}/></mesh>
-      <mesh position={[side*.82,2.64,depth/2+.22]}><boxGeometry args={[.1,.48,.12]}/><meshStandardMaterial color="#536d5b" roughness={.78}/></mesh>
+      <mesh position={[side*1.12,2.02,depth/2+.22]} castShadow><boxGeometry args={[.1,1.28,.32]}/><meshStandardMaterial color={SCENE.trim} roughness={.78}/></mesh>
+      <mesh position={[side*.82,2.64,depth/2+.22]}><boxGeometry args={[.1,.48,.12]}/><meshStandardMaterial color={SCENE.trim} roughness={.78}/></mesh>
     </group>)}
     {/* Conceptual rainwater collection details along the exterior roof edge; no drainage capacity is implied. */}
-    <mesh position={[0,3.08,depth/2+.24]}><boxGeometry args={[width+.18,.12,.16]}/><meshStandardMaterial color="#596e63" metalness={.12} roughness={.7}/></mesh>
-    {[-1,1].map(side=><mesh key={'gutter-end-'+side} position={[side*(width/2+.02),3.08,depth/2+.24]}><boxGeometry args={[.08,.16,.2]}/><meshStandardMaterial color="#596e63" metalness={.12} roughness={.7}/></mesh>)}
+    <mesh position={[0,3.08,depth/2+.24]}><boxGeometry args={[width+.18,.12,.16]}/><meshStandardMaterial color={SCENE.roofMetal} metalness={.12} roughness={.7}/></mesh>
+    {[-1,1].map(side=><mesh key={'gutter-end-'+side} position={[side*(width/2+.02),3.08,depth/2+.24]}><boxGeometry args={[.08,.16,.2]}/><meshStandardMaterial color={SCENE.roofMetal} metalness={.12} roughness={.7}/></mesh>)}
     <group position={[width/2-.28,1.62,depth/2+.25]}>
-      <mesh><cylinderGeometry args={[.045,.045,2.82,8]}/><meshStandardMaterial color="#657a6b" metalness={.18} roughness={.62}/></mesh>
-      {[-.82,0,.82].map(y=><mesh key={'downpipe-clip-'+y} position={[0,y,0]}><torusGeometry args={[.052,.012,6,12]}/><meshStandardMaterial color="#4d5f55" metalness={.25}/></mesh>)}
-      <mesh position={[0,-1.43,.04]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.07,.025,6,12,Math.PI/2]}/><meshStandardMaterial color="#657a6b" metalness={.18}/></mesh>
+      <mesh><cylinderGeometry args={[.045,.045,2.82,8]}/><meshStandardMaterial color={SCENE.steel} metalness={.18} roughness={.62}/></mesh>
+      {[-.82,0,.82].map(y=><mesh key={'downpipe-clip-'+y} position={[0,y,0]}><torusGeometry args={[.052,.012,6,12]}/><meshStandardMaterial color={SCENE.trim} metalness={.25}/></mesh>)}
+      <mesh position={[0,-1.43,.04]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.07,.025,6,12,Math.PI/2]}/><meshStandardMaterial color={SCENE.steel} metalness={.18}/></mesh>
     </group>
     {isOffice && [-.85,.85].flatMap(x=>[-.82,.82].map(z=><group key={x+'-'+z} position={[x,.25,z]}>
       <mesh position={[0,.55,0]}><boxGeometry args={[1.15,.12,.62]}/><meshStandardMaterial color="#987c5d" roughness={.76}/></mesh>
