@@ -1,4 +1,5 @@
-import { initialScenario } from '../../data'
+import type { HerdScenario } from '../types'
+import { DEFAULT_HERD_SCENARIO } from './scenario'
 
 /**
  * Batch 14: water-demand calculator.
@@ -37,7 +38,10 @@ export const WATER_INPUT_REQUIREMENTS = [
   { key:'storageReserveDays', label:'Storage autonomy', unit:'days', reason:'Choose after supply reliability, tanker access, outage risk and fire-water requirements are assessed.' },
 ] as const
 
-export function calculateDailyWaterDemand(inputs: DailyWaterInputs = WATER_DEMAND_INPUTS) {
+export function calculateDailyWaterDemand(
+  inputs: DailyWaterInputs = WATER_DEMAND_INPUTS,
+  scenario: HerdScenario = DEFAULT_HERD_SCENARIO,
+) {
   const missing = WATER_INPUT_REQUIREMENTS
     .filter(item => {
       const value = inputs[item.key]
@@ -55,9 +59,9 @@ export function calculateDailyWaterDemand(inputs: DailyWaterInputs = WATER_DEMAN
     }
   }
 
-  const cattle = initialScenario.cows * inputs.cattleLitresPerHeadDay!
-  const goats = initialScenario.goats * inputs.goatLitresPerHeadDay!
-  const hens = initialScenario.hens * inputs.henLitresPerHeadDay!
+  const cattle = scenario.cows * inputs.cattleLitresPerHeadDay!
+  const goats = scenario.goats * inputs.goatLitresPerHeadDay!
+  const hens = scenario.hens * inputs.henLitresPerHeadDay!
   const aquaculture = inputs.fishSystemMakeupLitresPerDay!
   const irrigation = inputs.irrigationLitresPerDay!
   const cleaning = inputs.cleaningLitresPerDay!

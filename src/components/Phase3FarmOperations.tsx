@@ -83,7 +83,7 @@ export function GreenhouseWorkstation() {
     {/* Main irrigation header, branch lines and small control manifold. */}
     <group position={[-11,.22,8]}>
       <mesh><boxGeometry args={[21,.12,.12]}/><meshStandardMaterial color="#5d8990" metalness={.15}/></mesh>
-      {[-8,-4,0,4,8].map((x,i)=><group key={x} position={[x,0,0]}>
+      {[-8,-4,0,4,8].map((x)=><group key={x} position={[x,0,0]}>
         <mesh><boxGeometry args={[.1,.08,5.2]}/><meshStandardMaterial color="#5d8990" metalness={.15}/></mesh>
         {[-1,1].map(side=><mesh key={side} position={[0,.12,side*1.8]}><cylinderGeometry args={[.055,.055,.32,7]}/><meshStandardMaterial color="#779a9b"/></mesh>)}
       </group>)}
