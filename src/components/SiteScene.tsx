@@ -974,10 +974,14 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
     const offset=offsets[selected]
     if (selected==='campus' && tourRoomIndex!==null) {
       const angle=Math.PI*16/180+tourRoomIndex*(Math.PI*328/180/15)
-      camera.position.set(centre[0]+Math.sin(angle)*13.15,1.7,centre[2]+Math.cos(angle)*13.15)
+      camera.position.set(centre[0]+Math.sin(angle)*13.15,1.65,centre[2]+Math.cos(angle)*13.15)
+      camera.rotation.order = 'YXZ'
+      camera.up.set(0,1,0)
       camera.rotation.set(0,angle,0)
     } else {
-      camera.position.set(centre[0]+offset.x,1.7,centre[2]+offset.z)
+      camera.position.set(centre[0]+offset.x,1.65,centre[2]+offset.z)
+      camera.rotation.order = 'YXZ'
+      camera.up.set(0,1,0)
       camera.rotation.set(0,offset.yaw,0)
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -1046,11 +1050,11 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
 }
 
 export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset,tourRoomIndex,tourJumpKey}:Props) {
-  const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.7,49.5]:[88,83,-104]
+  const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.65,49.5]:[88,83,-104]
   const target:[number,number,number]=[0,0,0]
-  return <div className="scene-wrap">
+  return <div className={`scene-wrap ${view === 'walk' ? 'walk-mode' : ''}`}>
     <Canvas shadows dpr={[1,1.6]} gl={{antialias:true}}>
-      <PerspectiveCamera makeDefault position={camera as [number,number,number]} fov={view==='walk'?58:42} near={.1} far={500}/>
+      <PerspectiveCamera makeDefault position={camera as [number,number,number]} fov={view==='walk'?75:42} near={.1} far={500}/>
       <color attach="background" args={['#dbe5d7']}/>
       <fog attach="fog" args={['#dbe5d7',140,240]}/>
       <ambientLight intensity={1.0}/>
@@ -1061,6 +1065,6 @@ export default function SiteScene({selected,onSelect,view,onAssetSelect,selected
     </Canvas>
     {view !== 'walk' && <div className="scene-compass"><span>N</span><div className="compass-arrow"/></div>}
     {view === 'walk' && <div className="walk-hud"><strong>FIRST-PERSON WALKTHROUGH</strong><span>Click the scene to capture the mouse · Esc to release</span><span>W A S D / Arrow keys to walk · Shift to move faster · Mouse to look</span></div>}
-    <div className="scene-scale">Reference envelope · {SITE.sideM.toFixed(3)} × {SITE.sideM.toFixed(3)} m · 1 scene unit = 1 m</div>
+    {view !== 'walk' && <div className="scene-scale">Reference envelope · {SITE.sideM.toFixed(3)} × {SITE.sideM.toFixed(3)} m · 1 scene unit = 1 m</div>}
   </div>
 }
