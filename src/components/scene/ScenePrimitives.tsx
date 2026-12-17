@@ -68,8 +68,9 @@ export function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:nu
     <mesh position={[0,h/2,-d/2+.09]} castShadow receiveShadow><boxGeometry args={[w,h,.18]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>
     {[-1,1].map(side=><mesh key={'barn-front-pier-'+side} position={[side*(doorWidth/2+(w-doorWidth)/4),h/2,d/2-.09]} castShadow receiveShadow><boxGeometry args={[(w-doorWidth)/2,h,.18]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>)}
     <mesh position={[0,h-.09,d/2-.09]} castShadow><boxGeometry args={[doorWidth,.18,.18]}/><meshStandardMaterial color={color} roughness={.88}/></mesh>
-    <mesh position={[0,h+rise/3,d/2+.012]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
-    <mesh position={[0,h+rise/3,-d/2-.012]} rotation={[0,Math.PI,0]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
+    {/* Gable base sits on wall top (y=h); peak meets roof ridge (y=h+rise). */}
+    <mesh position={[0,h,d/2+.012]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
+    <mesh position={[0,h,-d/2-.012]} rotation={[0,Math.PI,0]}><shapeGeometry args={[gable]}/><meshStandardMaterial color={color} side={THREE.DoubleSide}/></mesh>
     <mesh position={[-w/4,h+rise/2,0]} rotation={[0,0,roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
     <mesh position={[w/4,h+rise/2,0]} rotation={[0,0,-roofAngle]} castShadow><boxGeometry args={[slopeLength,.18,d+.55]}/><meshStandardMaterial color={roof} roughness={.8}/></mesh>
     {[-1,1].flatMap(side=>Array.from({length:5},(_,i)=>{
@@ -87,62 +88,7 @@ export function Barn({x,z,w,d,color='#c5b99f',h=3,roof='#52695b'}:{x:number;z:nu
     <mesh position={[0,h+rise+.12,0]}><boxGeometry args={[.18,.18,d+.7]}/><meshStandardMaterial color="#384a3d"/></mesh>
   </group>
 }
-export function FarmAnimal({position,kind='cow',rotation=0}:{position:[number,number,number];kind?:'cow'|'goat'|'hen';rotation?:number}) {
-  const isHen=kind==='hen', isGoat=kind==='goat'
-  const scale=isHen ? 0.38 : isGoat ? 0.72 : 1
-  const bodyColor=kind==='cow'?'#f0eee3':kind==='goat'?'#d8c6a5':'#b77a43'
-  const legColor=kind==='cow'?'#4c493f':isGoat?'#786047':'#a66b2f'
-  return <group position={position} rotation={[0,rotation,0]} scale={scale}>
-    {/* Body and neck */}
-    <mesh position={[0,.72,0]} castShadow><sphereGeometry args={[isHen ? .42 : .72,16,12]}/><meshStandardMaterial color={bodyColor} roughness={.9}/></mesh>
-    <mesh position={[0,.78,.62]} castShadow><sphereGeometry args={[isHen ? .22 : isGoat ? .28 : .34,12,10]}/><meshStandardMaterial color={bodyColor} roughness={.88}/></mesh>
-    {isHen ? <>
-      {/* Wings, tail feathers, comb, wattle and beak */}
-      {[-1,1].map(side=><mesh key={'wing-'+side} position={[side*.34,.78,-.02]} rotation={[0,0,side*.18]} scale={[.52,.72,.28]} castShadow><sphereGeometry args={[.42,10,8]}/><meshStandardMaterial color="#986039" roughness={.9}/></mesh>)}
-      {[-1,0,1].map(i=><mesh key={'tail-'+i} position={[i*.13,.91,-.43]} rotation={[.28,0,i*.22]}><coneGeometry args={[.12,.5,7]}/><meshStandardMaterial color="#85552f"/></mesh>)}
-      <mesh position={[0,1.19,.63]}><sphereGeometry args={[.12,8,7]}/><meshStandardMaterial color="#b63f32"/></mesh>
-      <mesh position={[0,1.31,.63]}><coneGeometry args={[.09,.22,6]}/><meshStandardMaterial color="#c84c3d"/></mesh>
-      <mesh position={[0,.66,.85]}><coneGeometry args={[.09,.24,6]}/><meshStandardMaterial color="#d3a13e"/></mesh>
-      <mesh position={[0,.57,.72]}><sphereGeometry args={[.065,8,6]}/><meshStandardMaterial color="#b63f32"/></mesh>
-      {[-1,1].map(side=><group key={'hen-eye-'+side}>
-        <mesh position={[side*.17,.84,.79]}><sphereGeometry args={[.045,8,6]}/><meshStandardMaterial color="#f4e7cb"/></mesh>
-        <mesh position={[side*.18,.84,.824]}><sphereGeometry args={[.022,8,6]}/><meshStandardMaterial color="#211e19"/></mesh>
-      </group>)}
-      {[-1,1].map(side=><group key={'hen-leg-'+side} position={[side*.16,.28,.05]}>
-        <mesh position={[0,-.12,0]}><cylinderGeometry args={[.035,.035,.28,7]}/><meshStandardMaterial color="#b77b35"/></mesh>
-        <mesh position={[0,-.25,.1]}><boxGeometry args={[.22,.045,.24]}/><meshStandardMaterial color="#b77b35"/></mesh>
-      </group>)}
-    </> : <>
-      {/* Four legs and split-hoof cues */}
-      {[-.42,.42].flatMap(x=>[-.38,.38].map(z=><group key={'leg-'+x+'-'+z} position={[x,.28,z]}>
-        <mesh castShadow><cylinderGeometry args={[.075,.09,.55,8]}/><meshStandardMaterial color={legColor}/></mesh>
-        <mesh position={[0,-.27,.025]}><boxGeometry args={[.17,.12,.2]}/><meshStandardMaterial color={kind==='cow'?'#292923':'#554638'}/></mesh>
-      </group>))}
-      {/* Ears and eyes on both sides of the head */}
-      {[-1,1].map(side=><group key={'head-detail-'+side}>
-        <mesh position={[side*(isGoat ? .38 : .43),1.02,.52]} rotation={[0,0,side*(isGoat ? .22 : .55)]} scale={isGoat?[1.5,.42,.55]:[1,.55,.65]}>
-          <sphereGeometry args={[.22,10,8]}/><meshStandardMaterial color={isGoat?'#b99f7b':'#eee5d7'}/>
-        </mesh>
-        <mesh position={[side*.17,.9,.91]}><sphereGeometry args={[.055,8,6]}/><meshStandardMaterial color="#f5eee0"/></mesh>
-        <mesh position={[side*.18,.9,.953]}><sphereGeometry args={[.027,8,6]}/><meshStandardMaterial color="#211e19"/></mesh>
-      </group>)}
-      {isGoat ? <>
-        {/* Back-curving horns and beard */}
-        {[-1,1].map(side=><mesh key={'goat-horn-'+side} position={[side*.17,1.23,.54]} rotation={[.35,0,side*.2]}><coneGeometry args={[.065,.42,7]}/><meshStandardMaterial color="#8c7657"/></mesh>)}
-        <mesh position={[0,.55,.83]} rotation={[-.22,0,0]}><coneGeometry args={[.12,.34,7]}/><meshStandardMaterial color="#9b8060"/></mesh>
-        <mesh position={[0,.79,.91]}><sphereGeometry args={[.2,10,8]}/><meshStandardMaterial color="#bfa984"/></mesh>
-      </> : <>
-        {/* Cow facial muzzle, horns, markings and tail */}
-        <mesh position={[0,.69,1.0]} scale={[1,.68,.5]}><sphereGeometry args={[.27,12,8]}/><meshStandardMaterial color="#d7b8a9"/></mesh>
-        {[-1,1].map(side=><mesh key={'cow-horn-'+side} position={[side*.24,1.13,.52]} rotation={[.1,0,side*.45]}><coneGeometry args={[.075,.3,7]}/><meshStandardMaterial color="#d9cdb5"/></mesh>)}
-        <mesh position={[-.42,.91,-.2]} scale={[.34,.42,.12]}><sphereGeometry args={[1,10,8]}/><meshStandardMaterial color="#30302d"/></mesh>
-        <mesh position={[.43,.57,.08]} scale={[.25,.32,.12]}><sphereGeometry args={[1,10,8]}/><meshStandardMaterial color="#30302d"/></mesh>
-        <mesh position={[0,.95,-.82]} rotation={[.2,0,.2]}><cylinderGeometry args={[.035,.035,.65,7]}/><meshStandardMaterial color="#51483e"/></mesh>
-        <mesh position={[0,.62,-1.13]}><sphereGeometry args={[.11,8,6]}/><meshStandardMaterial color="#51483e"/></mesh>
-      </>}
-    </>}
-  </group>
-}
+export { FarmAnimal } from './FarmAnimal'
 export function SceneZone({id,onSelect,children,active:_active}:{id:ZoneId;active:boolean;onSelect:(id:ZoneId)=>void;children:ReactNode}) {
   return <group onClick={(e:ThreeEvent<MouseEvent>)=>{e.stopPropagation();onSelect(id)}}>{children}</group>
 }

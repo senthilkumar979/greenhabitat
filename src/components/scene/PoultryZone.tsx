@@ -1,7 +1,10 @@
 import { PoultryServiceAnnex } from '../FarmArchitecture'
 import { PoultryBiosecurity } from '../Phase3FarmOperations'
 import { getSceneZoneCenter, getZoneRect } from '../../domain/site/site.geometry'
-import { Barn, FarmAnimal, Label, Pad } from './ScenePrimitives'
+import { IndianHen } from './IndianHen'
+import { HenHouseInterior } from './HenHouseInterior'
+import { RoomElectrics } from './BuildingElectrics'
+import { Barn, Label, Pad } from './ScenePrimitives'
 import { OperationalTiles } from './MobilityPaths'
 
 export function Poultry({active}:{active:boolean}) {
@@ -11,18 +14,8 @@ export function Poultry({active}:{active:boolean}) {
     <Pad x={0} z={0} w={zone.width} d={zone.depth} color="#d5c79f" active={active}/>
     <group position={[12,0,0]}>
       <Barn x={0} z={0} w={10.8} d={7.8} h={3} color="#d0bd96"/>
-      <mesh position={[0,.18,0]}><boxGeometry args={[9.9,.12,6.9]}/><meshStandardMaterial color="#b49d76" roughness={1}/></mesh>
-      {[-3.1,-1.55,0,1.55,3.1].map(x=><mesh key={'roost-'+x} position={[x,1.05,-1.65]}><cylinderGeometry args={[.055,.055,2.6,8]}/><meshStandardMaterial color="#8a6c4c"/></mesh>)}
-      {[-1,0,1].map(x=><group key={'nest-'+x} position={[x*2.7,.95,2.35]}>
-        <mesh><boxGeometry args={[1.45,.85,.85]}/><meshStandardMaterial color="#8c7454"/></mesh>
-        <mesh position={[0,.44,.03]}><boxGeometry args={[1.5,.08,.9]}/><meshStandardMaterial color="#b69a70"/></mesh>
-      </group>)}
-      {[-2.8,0,2.8].map(x=><group key={'feeder-'+x} position={[x,.45,.25]}>
-        <mesh><cylinderGeometry args={[.28,.34,.65,12]}/><meshStandardMaterial color="#c6a45f"/></mesh>
-        <mesh position={[0,-.37,0]}><cylinderGeometry args={[.48,.48,.12,12]}/><meshStandardMaterial color="#a77f46"/></mesh>
-      </group>)}
-      {[-2,2].map(x=><mesh key={'drinker-'+x} position={[x,.65,-2.7]}><cylinderGeometry args={[.14,.14,.95,10]}/><meshStandardMaterial color="#779a9b"/></mesh>)}
-      {[-5.2,5.2].flatMap(x=>[-3.6,3.6].map(z=><mesh key={x+'-'+z} position={[x,-1.15,z]}><cylinderGeometry args={[.2,.25,6,10]}/><meshStandardMaterial color="#65736b"/></mesh>))}
+      <RoomElectrics width={10.2} depth={7.2} height={2.85} lights={3} fans={2} socketsPerSide={2} />
+      <HenHouseInterior />
       {/* High-level louvre bands and ridge ventilation are architectural cues, not a ventilation design. */}
       {[-1,1].map(side=><group key={'poultry-louvre-'+side} position={[0,2.48,side*3.96]}>
         <mesh><boxGeometry args={[8.7,.58,.12]}/><meshStandardMaterial color="#6e7968" roughness={.9}/></mesh>
@@ -72,7 +65,14 @@ export function Poultry({active}:{active:boolean}) {
       {Array.from({length:8},(_,j)=><mesh key={'paddock-grass-'+j} position={[x-3.1+(j%4)*2.0,.28,z-2.6+Math.floor(j/4)*4.2]} rotation={[0,j*.7,0]}><coneGeometry args={[.16,.52,5]}/><meshStandardMaterial color={j%2?'#78965b':'#8ca36a'} roughness={1}/></mesh>)}
       <Label>{'PADDOCK '+(i+1)}</Label>
     </group>)}
-    {Array.from({length:50},(_,i)=><FarmAnimal key={'hen-'+i} kind="hen" position={[-15+(i%10)*1.45,.18,-7+Math.floor(i/10)*2.4]} rotation={(i%4)*.35}/>)}
+    {Array.from({length:50},(_,i)=>(
+      <IndianHen
+        key={'hen-'+i}
+        position={[-15+(i%10)*1.45,.18,-7+Math.floor(i/10)*2.4]}
+        rotation={(i%4)*.35}
+        variant={i}
+      />
+    ))}
     <OperationalTiles zoneId="poultry"/>
     <Label active={active}>50 HENS · ROTATIONAL GRAZING</Label>
   </group>

@@ -5,7 +5,7 @@ import type { HerdScenario } from '../types'
 describe('auditFarmCapacity', () => {
   it('screens the default herd against fodder plot yield', () => {
     const audit = auditFarmCapacity()
-    expect(audit.herd.cows).toBe(3)
+    expect(audit.herd.cows).toBe(10)
     expect(audit.herd.adultGoats).toBe(15)
     expect(audit.annualDryFodderDemandTonnes.min).toBeGreaterThan(0)
     expect(audit.baselineGrossDryMatterSupplyTonnes.max).toBeLessThan(audit.annualDryFodderDemandTonnes.min)

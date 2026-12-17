@@ -9,7 +9,8 @@ function InfraLabel({ children }: { children: string }) {
 /** Batch 66 — conceptual borewell head and compact water-treatment train. */
 export function BorewellAndTreatment() {
   return <group>
-    <group position={[-13, 0, 6]}>
+    {/* Pond-edge borewell — kept clear of the west PV strip */}
+    <group position={[-6.5, 0, 7.2]}>
       <mesh position={[0, .48, 0]}><cylinderGeometry args={[.42, .5, .96, 16]}/><meshStandardMaterial color="#788b83" metalness={.3}/></mesh>
       <mesh position={[0, 1.02, 0]}><cylinderGeometry args={[.3, .3, .12, 16]}/><meshStandardMaterial color="#536d68" metalness={.45}/></mesh>
       <mesh position={[0, 1.18, 0]}><boxGeometry args={[.62, .08, .62]}/><meshStandardMaterial color="#c4b58e"/></mesh>
@@ -25,7 +26,7 @@ export function BorewellAndTreatment() {
       <mesh position={[2.05, .72, 0]}><boxGeometry args={[.72, 1.1, .82]}/><meshStandardMaterial color="#d3d8ce" metalness={.18}/></mesh>
       <InfraLabel>RAW WATER · FILTER · TREATMENT</InfraLabel>
     </group>
-    <mesh position={[-13, .12, 6]}><boxGeometry args={[2.1, .12, 2.1]}/><meshStandardMaterial color="#aaa998"/></mesh>
+    <mesh position={[-6.5, .12, 7.2]}><boxGeometry args={[2.1, .12, 2.1]}/><meshStandardMaterial color="#aaa998"/></mesh>
   </group>
 }
 

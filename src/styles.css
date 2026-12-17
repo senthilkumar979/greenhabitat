@@ -122,6 +122,7 @@
 .walk-zone-chip{display:flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:8px;border:1px solid #ffffff45;background:#1f3029df;color:#eef3e9;box-shadow:0 3px 12px #15251c30;backdrop-filter:blur(8px);max-width:min(220px,55vw)}
 .walk-zone-chip strong{font-size:8px;letter-spacing:1px;color:#b7cbb0}
 .walk-zone-chip span{font-size:11px;font-weight:700;line-height:1.25;color:#f3f7ef}
+.walk-zone-chip-zone{font-size:9px;font-style:normal;font-weight:500;line-height:1.2;color:#a8bda0;opacity:.9}
 .walk-lock-cta{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 22px;border-radius:12px;border:1px solid #ffffff60;background:#1f3029e8;color:#f1f5ed;text-align:center;pointer-events:none;box-shadow:0 8px 28px #15251c55;backdrop-filter:blur(10px)}
 .walk-lock-cta strong{font:700 14px Manrope,sans-serif;letter-spacing:-.2px}
 .walk-lock-cta span{font-size:10px;color:#c9d5c8;max-width:240px;line-height:1.4}
@@ -156,6 +157,7 @@
 .walk-workspace .main-stage{padding-bottom:22px}
 .walk-scene-card{height:calc(100vh - 190px);min-height:480px;max-height:900px;background:#dbe5d7}
 .walk-scene-card .scene-wrap.walk-mode .scene-label{display:none!important}
+.goat-tag{font:800 9px Manrope,'DM Sans',sans-serif;letter-spacing:.6px;color:#1f1a12;line-height:1;user-select:none;text-shadow:0 0 2px #f0c14d}
 .walk-scene-card .scene-toolbar,.walk-scene-card .scene-hint,.walk-scene-card .scene-compass,.walk-scene-card .scene-scale{display:none!important}
 .walk-scene-card .walk-hud{left:16px;bottom:16px}
 .tour-navigator-toggle{position:absolute;z-index:7;right:16px;top:16px;border:1px solid #ffffff55;border-radius:7px;background:#1f3029df;color:#f1f5ed;padding:9px 12px;font-size:10px;font-weight:700;box-shadow:0 4px 14px #15251c30;backdrop-filter:blur(8px);cursor:pointer}

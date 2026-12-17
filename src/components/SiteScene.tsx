@@ -20,6 +20,7 @@ export default function SiteScene({ selected, onSelect, view, onAssetSelect, sel
   const [walkState, setWalkState] = useState<WalkFrameState>({
     headingRad: Math.PI,
     zoneId: selected,
+    placeName: null,
     locked: false,
     moving: false,
   })
@@ -57,6 +58,7 @@ export default function SiteScene({ selected, onSelect, view, onAssetSelect, sel
   }, [view, tourJumpKey])
 
   const zoneLabel = ZONE_LABEL[walkState.zoneId] ?? walkState.zoneId
+  const nearLabel = walkState.placeName ?? zoneLabel
   // Site north is scene −Z. Needle 0° = up = north when facing −Z (heading π).
   const needleDeg = ((walkState.headingRad - Math.PI) * 180) / Math.PI
 
@@ -96,7 +98,10 @@ export default function SiteScene({ selected, onSelect, view, onAssetSelect, sel
             </div>
             <div className="walk-zone-chip">
               <strong>YOU ARE NEAR</strong>
-              <span>{zoneLabel}</span>
+              <span>{nearLabel}</span>
+              {walkState.placeName && walkState.placeName !== zoneLabel && (
+                <em className="walk-zone-chip-zone">{zoneLabel}</em>
+              )}
             </div>
           </div>
 

@@ -4,7 +4,7 @@ import type { SiteAssetId, ZoneId } from '../../domain/types'
 import { CIRCULATION_CANDIDATE } from '../../domain/site/site.circulation'
 import { getSceneZoneCenter, getZoneRect } from '../../domain/site/site.geometry'
 import { EmergencySafety, PerimeterSecurity, SiteLighting } from '../Phase5SafetyReadiness'
-import { AssetTarget, Barn, Label, Pad, PerimeterLandscape, SceneZone } from './ScenePrimitives'
+import { AssetTarget, Label, Pad, PerimeterLandscape, SceneZone } from './ScenePrimitives'
 import { Campus } from './CampusZone'
 import { CultivationZone } from './CultivationZone'
 import { LivestockZone } from './LivestockZone'
@@ -12,6 +12,8 @@ import { InternalAccessPaths, MobilityTile } from './MobilityPaths'
 import { Pond } from './PondZone'
 import { Poultry } from './PoultryZone'
 import { UtilitiesZone } from './UtilitiesZone'
+import { KidsPlayArea } from './KidsPlayArea'
+import { Villa } from './Villa'
 import { WaterDistributionRoutes } from './WaterInfrastructure'
 
 interface SiteProps {
@@ -66,9 +68,11 @@ export function Site({ selected, onSelect, onAssetSelect, selectedAsset }: SiteP
       <SceneZone id="villa" active={villaActive} onSelect={onSelect}>
         <group position={getSceneZoneCenter('villa')}>
           <Pad x={0} z={0} w={villa.width} d={villa.depth} color="#d7c6a9" active={villaActive}/>
-          <Barn x={0} z={0} w={13} d={11} h={3.1} color="#e1d9ca"/>
-          <mesh position={[0, 3.55, 0]}><boxGeometry args={[14, .18, 12]}/><meshStandardMaterial color="#647b6d"/></mesh>
-          <Label active={villaActive}>PRIVATE FAMILY VILLA</Label>
+          <Villa active={villaActive} />
+          {/* Residual strip west of the villa plot — family play yard */}
+          <group position={[-(villa.width / 2 + 7.2), 0, 0]}>
+            <KidsPlayArea active={villaActive} />
+          </group>
         </group>
       </SceneZone>
 

@@ -4,11 +4,14 @@ import * as THREE from 'three'
 import { SITE } from '../../data'
 import type { ZoneId } from '../../domain/types'
 import { getZoneAtScenePoint } from '../../domain/site/site.geometry'
+import { getNearestWalkPlace } from './walkPlaces'
 import { WALK_EYE_HEIGHT, getWalkSpawnPose } from './walkSpawns'
 
 export interface WalkFrameState {
   headingRad: number
   zoneId: ZoneId
+  /** Exact building / spot name when within a place radius; otherwise null. */
+  placeName: string | null
   locked: boolean
   moving: boolean
 }
@@ -45,7 +48,13 @@ export function FirstPersonWalker({
   const origin = useRef(new THREE.Vector3())
   const rayDir = useRef(new THREE.Vector3())
   const bobPhase = useRef(0)
-  const lastReport = useRef({ zoneId: selected as ZoneId, locked: false, heading: 0, moving: false })
+  const lastReport = useRef({
+    zoneId: selected as ZoneId,
+    placeName: null as string | null,
+    locked: false,
+    heading: 0,
+    moving: false,
+  })
   const reportAccum = useRef(0)
   const sideDir = useRef(new THREE.Vector3())
 
@@ -164,16 +173,19 @@ export function FirstPersonWalker({
 
     const headingRad = Math.atan2(forward.current.x, forward.current.z)
     const zoneId = getZoneAtScenePoint(camera.position.x, camera.position.z)
+    const place = getNearestWalkPlace(camera.position.x, camera.position.z)
+    const placeName = place?.name ?? null
     reportAccum.current += delta
     const prev = lastReport.current
     const changed = prev.zoneId !== zoneId
+      || prev.placeName !== placeName
       || prev.locked !== locked
       || prev.moving !== moving
       || Math.abs(prev.heading - headingRad) > 0.04
     if (onStateChange && (changed || reportAccum.current > 0.2)) {
       reportAccum.current = 0
-      lastReport.current = { zoneId, locked, heading: headingRad, moving }
-      onStateChange({ headingRad, zoneId, locked, moving })
+      lastReport.current = { zoneId, placeName, locked, heading: headingRad, moving }
+      onStateChange({ headingRad, zoneId, placeName, locked, moving })
     }
   })
 

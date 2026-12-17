@@ -17,12 +17,13 @@ export interface WalkSpawn {
  */
 export const WALK_SPAWNS: Record<ZoneId, WalkSpawn> = {
   campus: { x: 0, z: 18.0 },
-  villa: { x: 0, z: 9.5 },
+  villa: { x: 0, z: 8.2, yaw: 0 },
   pond: { x: 0, z: 11.5 },
   poultry: { x: 5, z: 8.5 },
   livestock: { x: -13, z: 5.5 },
   cultivation: { x: 0, z: 10.5 },
-  utilities: { x: -4, z: 7.5 },
+  /** In front of workshop door, facing −Z into the barn. */
+  utilities: { x: -4, z: 6.4, yaw: 0 },
   mobility: { x: 0, z: 42, yaw: 0 },
   buffer: { x: -40, z: 0, yaw: Math.PI / 2 },
 }

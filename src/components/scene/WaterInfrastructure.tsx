@@ -26,18 +26,13 @@ export function WaterValve({position,label}:{position:[number,number,number];lab
   </group>
 }
 export function WaterDistributionRoutes() {
-  // Schematic visual corridors only: no surveyed route, burial depth, diameter or hydraulic duty.
-  const pondRoute:[[number,number,number],[number,number,number],[number,number,number],[number,number,number]]=[
-    [30.5,.52,-19.9],[30.5,.52,-8.25],[-.6,.52,-8.25],[-.6,.52,2.1],
-  ]
+  // Schematic irrigation corridor only — pond supply is shown on the pond itself
+  // (inlet / outlet placeholders), not as a surface pipe on the access road.
   const greenhouseRoute:[[number,number,number],[number,number,number],[number,number,number],[number,number,number],[number,number,number]]=[
     [30.5,.52,-19.9],[48.5,.52,-19.9],[48.5,.52,-51.35],[-14.3,.52,-51.35],[-14.3,.52,-44.3],
   ]
   return <group>
-    <PipeRun points={pondRoute}/>
     <PipeRun points={greenhouseRoute} color="#668f78"/>
-    <WaterValve position={[30.5,.52,-8.25]} label="POND BRANCH VALVE · CONCEPT"/>
-    <WaterValve position={[-.6,.52,-8.25]} label="POND ISOLATION · CONCEPT"/>
     <WaterValve position={[-14.3,.52,-51.35]} label="IRRIGATION ZONE VALVE · CONCEPT"/>
   </group>
 }

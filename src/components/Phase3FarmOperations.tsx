@@ -1,4 +1,5 @@
 import { Html } from '@react-three/drei'
+import { HygieneEntryInterior } from './scene/HygieneEntryInterior'
 
 function Marker({children,position}:{children:string;position:[number,number,number]}) {
   return <Html center position={position} distanceFactor={30} style={{pointerEvents:'none',whiteSpace:'nowrap'}}>
@@ -53,19 +54,50 @@ export function FeedDistribution() {
   </group>
 }
 
+/** Walk-in hygiene vestibule at the hen-house approach (was a solid empty box). */
 export function PoultryBiosecurity() {
-  return <group position={[12,0,7.4]}>
-    <mesh position={[0,.1,0]} receiveShadow><boxGeometry args={[4.8,.2,3.4]}/><meshStandardMaterial color="#b9ad91" roughness={1}/></mesh>
-    <mesh position={[0,1.35,-.65]} castShadow><boxGeometry args={[3.6,2.5,1.8]}/><meshStandardMaterial color="#d0bd96" roughness={.9}/></mesh>
-    <mesh position={[0,2.65,-.65]}><boxGeometry args={[3.9,.16,2.1]}/><meshStandardMaterial color="#657a6b"/></mesh>
-    <mesh position={[0,1.05,.32]}><boxGeometry args={[1.0,2.0,.08]}/><meshStandardMaterial color="#6e5942"/></mesh>
-    <mesh position={[-1.18,.32,.78]}><boxGeometry args={[.8,.22,.52]}/><meshStandardMaterial color="#779a9b"/></mesh>
-    <mesh position={[1.18,.32,.78]}><boxGeometry args={[.8,.22,.52]}/><meshStandardMaterial color="#8c9b8c"/></mesh>
-    <mesh position={[0,.24,1.35]}><boxGeometry args={[2.4,.12,.48]}/><meshStandardMaterial color="#657a6b"/></mesh>
-    <Marker position={[0,3.25,-.6]}>POULTRY HYGIENE ENTRY · CONCEPT</Marker>
-    <Marker position={[-1.2,.8,.9]}>BOOT DIP</Marker>
-    <Marker position={[1.2,.8,.9]}>HANDWASH</Marker>
-  </group>
+  const w = 4.2
+  const d = 3.2
+  const h = 2.45
+  const doorW = 1.15
+  const front = d / 2
+  const wall = '#d0bd96'
+  return (
+    <group position={[12, 0, 7.4]}>
+      <mesh position={[0, 0.08, 0]} receiveShadow>
+        <boxGeometry args={[w + 0.2, 0.16, d + 0.2]} /><meshStandardMaterial color="#b9ad91" roughness={1} />
+      </mesh>
+      {([-1, 1] as const).map(s => (
+        <mesh key={s} position={[s * (w / 2 - 0.08), h / 2, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.16, h, d]} /><meshStandardMaterial color={wall} roughness={0.9} />
+        </mesh>
+      ))}
+      <mesh position={[0, h / 2, -front + 0.08]} castShadow receiveShadow>
+        <boxGeometry args={[w, h, 0.16]} /><meshStandardMaterial color={wall} roughness={0.9} />
+      </mesh>
+      {([-1, 1] as const).map(s => (
+        <mesh key={`f${s}`} position={[s * (doorW / 2 + (w - doorW) / 4), h / 2, front - 0.08]} castShadow>
+          <boxGeometry args={[(w - doorW) / 2, h, 0.16]} /><meshStandardMaterial color={wall} roughness={0.9} />
+        </mesh>
+      ))}
+      <mesh position={[0, h - 0.16, front - 0.08]}>
+        <boxGeometry args={[doorW + 0.2, 0.32, 0.18]} /><meshStandardMaterial color={wall} />
+      </mesh>
+      <group position={[doorW / 2 - 0.04, 0, front - 0.08]} rotation={[0, -1.05, 0]}>
+        <mesh position={[0.5, 1.0, 0]} castShadow>
+          <boxGeometry args={[1.0, 2.0, 0.06]} /><meshStandardMaterial color="#6e5942" roughness={0.82} />
+        </mesh>
+      </group>
+      <mesh position={[0, h + 0.08, 0]} castShadow>
+        <boxGeometry args={[w + 0.35, 0.16, d + 0.35]} /><meshStandardMaterial color="#657a6b" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 0.06, front + 0.55]} receiveShadow>
+        <boxGeometry args={[doorW + 1.0, 0.1, 0.9]} /><meshStandardMaterial color="#b9ad91" roughness={1} />
+      </mesh>
+      <HygieneEntryInterior />
+      <Marker position={[0, 3.1, 0]}>HYGIENE ENTRY · BOOT DIP / PPE / HANDWASH</Marker>
+    </group>
+  )
 }
 
 export function GreenhouseWorkstation() {
@@ -90,10 +122,6 @@ export function GreenhouseWorkstation() {
       <mesh position={[-10,.28,-1.0]}><boxGeometry args={[.65,.55,.5]}/><meshStandardMaterial color="#6c8378"/></mesh>
       <Marker position={[0,1.0,0]}>IRRIGATION HEADER + DRIP LATERALS · CONCEPT</Marker>
     </group>
-    <group position={[20.8,.0,2.2]}>
-      <mesh position={[0,.65,2.8]}><boxGeometry args={[2.4,1.3,.12]}/><meshStandardMaterial color="#8c9b8c"/></mesh>
-      <mesh position={[0,1.35,2.8]}><boxGeometry args={[2.8,.12,.7]}/><meshStandardMaterial color="#657a6b"/></mesh>
-      <Marker position={[0,2.0,2.8]}>WASH / PACK BENCH</Marker>
-    </group>
+    {/* Wash / pack moved inside CropHandlingShed — outdoor massing here was blocking the door. */}
   </group>
 }

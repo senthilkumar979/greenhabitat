@@ -1,3 +1,4 @@
+import { AirConditioner, CeilingFan, TubeLight, WallSocket } from './BuildingElectrics'
 import { Label } from './ScenePrimitives'
 
 export function CampusModule({angle,index}:{angle:number;index:number}) {
@@ -38,6 +39,14 @@ export function CampusModule({angle,index}:{angle:number;index:number}) {
     {/* A slim threshold strip clarifies the transition from courtyard path into the room. */}
     <mesh position={[0,.19,-depth/2-.24]}><boxGeometry args={[1.22,.08,.42]}/><meshStandardMaterial color="#9b8a6b" roughness={1}/></mesh>
     <mesh position={[0,3.22,0]} castShadow><boxGeometry args={[width+.22,.22,depth+.22]}/><meshStandardMaterial color="#657a6b" roughness={.8}/></mesh>
+    {/* Room electrics — wall tubes + fan + sockets + split AC */}
+    <TubeLight position={[-(width / 2 - 0.12), 2.9, -0.6]} length={1.35} rotationY={Math.PI / 2} />
+    <TubeLight position={[width / 2 - 0.12, 2.9, 0.5]} length={1.35} rotationY={-Math.PI / 2} />
+    <CeilingFan position={[0, 2.95, 0.4]} />
+    <AirConditioner position={[0, 2.55, depth / 2 - 0.2]} rotationY={Math.PI} width={0.9} />
+    <WallSocket position={[-(width / 2 - 0.12), 0.42, 0.6]} rotationY={Math.PI / 2} />
+    <WallSocket position={[width / 2 - 0.12, 0.42, -0.4]} rotationY={-Math.PI / 2} />
+    <WallSocket position={[0.8, 0.42, depth / 2 - 0.14]} rotationY={Math.PI} />
     <mesh position={[0,2.0,depth/2+.015]}><boxGeometry args={[1.8,.85,.045]}/><meshStandardMaterial color="#9fc6c3" metalness={.1} roughness={.22}/></mesh>
     {/* Exterior glazing receives a restrained frame and mullion grid; the wall remains closed. */}
     <group position={[0,2.0,depth/2+.052]}>

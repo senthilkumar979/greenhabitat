@@ -32,7 +32,7 @@ export const zones: Zone[] = [
     area: '540 m² allocation',
     dimensions: '30 × 18 m zone',
     detail:
-      'Compact single-storey family residence. The concept provides direct access to the shared main road; a private gate, privacy screening and separation from farm operations still need to be designed.',
+      'Compact single-storey family residence with a kids play area on the residual strip west of the villa plot (swings, slide, sandpit, see-saw). Direct access to the shared main road; a private gate and fuller privacy screening from farm operations still need to be designed.',
   },
   {
     id: 'pond',
@@ -57,9 +57,9 @@ export const zones: Zone[] = [
     name: 'Dairy & goat habitat',
     subtitle: 'Small-scale livestock',
     area: '1,240 m²',
-    dimensions: '49.592 × 25 m zone · 3 cows + 15 goats',
+    dimensions: '49.592 × 25 m zone · 10 cows + 15 goats',
     detail:
-      'Concept subzones now identify cattle and goat shelters, a handling yard, quarantine pen and manure pad. Stocking capacity, shelter sizing, isolation protocol, exercise area, feed storage, drainage and local welfare rules remain unvalidated.',
+      'Covered cattle and goat sheds with linked exercise pens, handling yard, quarantine pen and manure pad. Ten South Indian zebu cattle and fifteen black Indian goats use shed and pen pads with collar ID tags. Stocking capacity, shelter sizing, isolation protocol, drainage and local welfare rules remain unvalidated.',
   },
   {
     id: 'cultivation',

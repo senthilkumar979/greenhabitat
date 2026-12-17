@@ -20,19 +20,19 @@ export const ASSET_CATALOG: Record<SiteAssetId, AssetDetail> = {
   },
   'cattle-shelter': {
     name: 'Cattle shelter',
-    type: 'Open-sided livestock shelter',
+    type: 'Covered livestock shelter with open yard front',
     zone: 'livestock',
     description:
-      'Conceptual covered shelter associated with the initial three-cow scenario, with a trough and adjacent handling space.',
+      'Conceptual covered cattle shed for the ten South Indian zebu scenario, with a clear centre aisle, feed trough and linked exercise pen. Animals carry collar ID tags.',
     scope:
       'Ventilation, floor falls, drainage, shade, dimensions and animal-welfare requirements require local design review.',
   },
   'goat-shelter': {
     name: 'Goat shelter',
-    type: 'Open-sided livestock shelter',
+    type: 'Covered livestock shelter with open yard front',
     zone: 'livestock',
     description:
-      'Conceptual covered shelter associated with the initial fifteen-goat scenario, with a trough and raised platform placeholders.',
+      'Conceptual covered goat shed with solid lower walls, raised sleeping boards, feed trough and a linked exercise pen for the fifteen-goat scenario. Animals carry collar ID tags.',
     scope:
       'Stocking density, separation, flooring, ventilation and welfare requirements are not validated.',
   },
@@ -40,9 +40,10 @@ export const ASSET_CATALOG: Record<SiteAssetId, AssetDetail> = {
     name: 'Greenhouse',
     type: 'Protected cultivation',
     zone: 'cultivation',
-    description: 'A small conceptual greenhouse placed within the cultivation zone.',
+    description:
+      'Walk-in 10 × 6 m greenhouse with a front entrance, tomato raised beds and a drip header feeding laterals and emitters on each bed.',
     scope:
-      'Orientation, ventilation, crop selection, water supply and structural design are not validated.',
+      'Orientation, ventilation, crop selection, emitter sizing, filtration and structural design are not validated.',
   },
   'pond-aerator': {
     name: 'Pond aerator',

@@ -21,7 +21,7 @@ export type LocalRect = {
 export const OPERATIONAL_BUFFER_WIDTH_M = 2
 
 const livestock = [
-  { id:'cattle-shelter', zoneId:'livestock', x:4, y:4, width:14, depth:8, label:'Cattle shelter', kind:'facility', color:'#8eaa78' },
+  { id:'cattle-shelter', zoneId:'livestock', x:2, y:3, width:18, depth:10, label:'Cattle shelter', kind:'facility', color:'#8eaa78' },
   { id:'goat-shelter', zoneId:'livestock', x:26, y:4, width:12, depth:8, label:'Goat shelter', kind:'facility', color:'#b6c69d' },
   { id:'handling-yard', zoneId:'livestock', x:4, y:17, width:12, depth:6, label:'Handling yard', kind:'facility', color:'#c3b28e' },
   { id:'quarantine-pen', zoneId:'livestock', x:22, y:17, width:10, depth:6, label:'Quarantine pen', kind:'facility', color:'#d5a77e' },

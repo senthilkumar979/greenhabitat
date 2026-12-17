@@ -53,18 +53,26 @@ export function FarmAccessPath({points,width=1.8}:{points:Array<[number,number]>
 export function InternalAccessPaths() {
   // Conceptual pedestrian/service links only; route alignment and levels require site survey.
   return <group>
-    {/* Poultry: connect the candidate access-road edge to the existing hen-house entry apron. */}
-    <FarmAccessPath points={[[-2.5,10.5],[-15.3,10.5]]} width={1.8}/>
-    {/* Livestock: continuous service strip along the shelter fronts, clear of current animal placements. */}
-    <FarmAccessPath points={[[-2.5,23.8],[-47.3,23.8]]} width={1.8}/>
-    {/* Private villa: short direct approach to the existing building entrance. */}
-    <FarmAccessPath points={[[-2.5,-12.4],[-17.5,-12.4]]} width={1.6}/>
-    {/* Utilities: approach to the existing utility-building frontage, offset from tank placeholders. */}
-    <FarmAccessPath points={[[4.5,-14.9],[20.5,-14.9]]} width={1.6}/>
-    {/* Pond: follow the south-bank service margin to the existing inspection landing. */}
-    <FarmAccessPath points={[[4.5,-6.9],[14.5,-6.9]]} width={1.5}/>
-    {/* Cultivation: link the end of the candidate access road to the greenhouse door approach. */}
-    <FarmAccessPath points={[[0,-34.1],[-14.8,-40.8]]} width={1.8}/>
+    {/* Poultry hen house, hygiene entry, and egg-collection annex */}
+    <FarmAccessPath points={[[-2.5, 10.5], [-15.3, 10.5]]} width={1.8} />
+    <FarmAccessPath points={[[-15.3, 10.5], [-15.3, 9.2]]} width={1.5} />
+    <FarmAccessPath points={[[-15.3, 10.5], [-15.3, 2.2], [-7.2, 2.2]]} width={1.5} />
+    {/* Livestock shelters + feed / utility stores */}
+    <FarmAccessPath points={[[-2.5, 23.8], [-47.3, 23.8]]} width={1.8} />
+    <FarmAccessPath points={[[-16.3, 23.8], [-16.3, 16.0]]} width={1.5} />
+    <FarmAccessPath points={[[-47.3, 23.8], [-49.3, 23.8], [-49.3, 16.0]]} width={1.5} />
+    {/* Villa entrance + kids play area west of the plot */}
+    <FarmAccessPath points={[[-2.5, -12.4], [-17.5, -12.4]]} width={1.6} />
+    <FarmAccessPath points={[[-17.5, -12.4], [-17.5, -17.9], [-39.7, -17.9]]} width={1.5} />
+    {/* Utilities / storage workshop */}
+    <FarmAccessPath points={[[4.5, -14.9], [20.5, -14.9]]} width={1.6} />
+    {/* Pond south bank → equipment room on the north bank */}
+    <FarmAccessPath points={[[4.5, -6.9], [14.5, -6.9], [22.5, -6.9], [22.5, 12.0]]} width={1.5} />
+    {/* Cultivation: greenhouse door + potting / crop-handling shed */}
+    <FarmAccessPath points={[[0, -34.1], [-14.8, -40.8], [-14.3, -41.5]]} width={1.8} />
+    <FarmAccessPath points={[[-14.8, -40.8], [-6.5, -40.8], [-6.5, -34.5]]} width={1.5} />
+    {/* Campus sole south gate from the main-road edge */}
+    <FarmAccessPath points={[[2.5, 51.7], [22.5, 51.7]]} width={1.8} />
   </group>
 }
 
