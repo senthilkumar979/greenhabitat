@@ -135,3 +135,20 @@
 .tour-room-grid button span{font-size:8px;font-weight:800;color:#8a9a8b}
 .tour-courtyard{width:100%;margin-top:7px;padding:7px;font-size:9px;text-align:center}
 @media(max-width:560px){.tour-navigator{left:8px;top:106px;width:min(238px,calc(100% - 16px));max-height:calc(100% - 150px);padding:9px}.tour-nav-zones button{padding:6px;font-size:9px}.tour-room-grid button{font-size:8px}}
+
+
+/* Phase 7 refinement: immersive first-person presentation */
+.walk-workspace{grid-template-columns:78px minmax(0,1fr)}
+.walk-workspace .detail-panel{display:none}
+.walk-workspace .main-stage{padding-bottom:22px}
+.walk-scene-card{height:calc(100vh - 190px);min-height:480px;max-height:900px;background:#dbe5d7}
+.walk-scene-card .scene-wrap.walk-mode .scene-label{display:none!important}
+.walk-scene-card .scene-toolbar,.walk-scene-card .scene-hint,.walk-scene-card .scene-compass,.walk-scene-card .scene-scale{display:none!important}
+.walk-scene-card .walk-hud{left:16px;top:auto;bottom:16px;max-width:290px;padding:8px 11px;border:1px solid #ffffff36;border-radius:7px;background:#1f3029d9;box-shadow:0 4px 16px #15251c40;color:#e3eadf;font-size:9px;backdrop-filter:blur(8px)}
+.walk-scene-card .walk-hud strong{color:#f0f4e9;font-size:8px;letter-spacing:1px}
+.walk-scene-card .walk-hud span{color:#d2ddd0;font-size:8px}
+.tour-navigator-toggle{position:absolute;z-index:7;right:16px;top:16px;border:1px solid #ffffff55;border-radius:7px;background:#1f3029df;color:#f1f5ed;padding:9px 12px;font-size:10px;font-weight:700;box-shadow:0 4px 14px #15251c30;backdrop-filter:blur(8px);cursor:pointer}
+.tour-navigator-toggle:hover{background:#304b3b}
+.walk-scene-card .tour-navigator{left:auto;right:16px;top:58px;width:min(270px,calc(100% - 32px));max-height:calc(100% - 130px);background:#f8faf2f2;box-shadow:0 8px 28px #15251c35}
+@media(max-width:900px){.walk-workspace{grid-template-columns:64px minmax(0,1fr)}.walk-workspace .main-stage{padding:18px 14px}.walk-scene-card{height:calc(100vh - 170px);min-height:420px}}
+@media(max-width:560px){.walk-workspace{grid-template-columns:1fr}.walk-workspace .left-rail{display:none}.walk-workspace .main-stage{padding:12px 9px}.walk-scene-card{height:calc(100vh - 155px);min-height:380px;border-radius:8px}.walk-scene-card .walk-hud{left:9px;bottom:9px}.tour-navigator-toggle{right:9px;top:9px}.walk-scene-card .tour-navigator{right:9px;top:49px;width:min(245px,calc(100% - 18px))}}
