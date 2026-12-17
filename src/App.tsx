@@ -21,17 +21,16 @@ const colors: Record<ZoneId, string> = { campus: '#d8cdb5', villa: '#c5ad8a', po
 export default function App() {
   const [selected, setSelected] = useState<ZoneId>('campus')
   const [selectedAsset, setSelectedAsset] = useState<SiteAssetId|null>(null)
-  const [tourRoomIndex, setTourRoomIndex] = useState<number|null>(null)
   const [tourJumpKey, setTourJumpKey] = useState(0)
   const [tourNavigatorOpen, setTourNavigatorOpen] = useState(false)
   const asset = selectedAsset ? assetDetails[selectedAsset] : null
-  const selectAsset = (id:SiteAssetId) => { setSelectedAsset(id); setSelected(assetDetails[id].zone); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }
+  const selectAsset = (id:SiteAssetId) => { setSelectedAsset(id); setSelected(assetDetails[id].zone); setTourJumpKey(v=>v+1) }
   const [view, setView] = useState<View>('plan')
   const [panel, setPanel] = useState(true)
   const [legend, setLegend] = useState(false)
   const zone = useMemo(() => zones.find(z => z.id === selected)!, [selected])
   const Icon = icons[selected]
-  const reset = () => { setSelected('campus'); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1); setView('plan') }
+  const reset = () => { setSelected('campus'); setSelectedAsset(null); setTourJumpKey(v=>v+1); setView('plan') }
 
   return <main className="app-shell">
     <header className="topbar">
@@ -53,15 +52,15 @@ export default function App() {
       <section className="main-stage">
         <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : view === 'walk' ? 'Walk through GreenHabitat.' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Revised 2D/3D layout with a connected 5 m access road, parking reserve and turning head; vehicle suitability remains unverified.' : view === 'walk' ? 'Enter the scene, look around with your mouse and walk through the conceptual farm at human height.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
         <div className={`scene-card ${view === 'walk' ? 'walk-scene-card' : ''}`}>
-          {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={id=>{setSelected(id);setSelectedAsset(null);setTourRoomIndex(null);setTourJumpKey(v=>v+1)}} onAssetSelect={selectAsset} selectedAsset={selectedAsset} view={view} tourRoomIndex={tourRoomIndex} tourJumpKey={tourJumpKey}/>}
+          {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={id=>{setSelected(id);setSelectedAsset(null);setTourJumpKey(v=>v+1)}} onAssetSelect={selectAsset} selectedAsset={selectedAsset} view={view} tourJumpKey={tourJumpKey}/>}
           {view === 'walk' && <>
             <button className="tour-navigator-toggle" onClick={() => setTourNavigatorOpen(v => !v)}>{tourNavigatorOpen ? 'Close tour stops' : 'Tour stops'}</button>
             {tourNavigatorOpen && <div className="tour-navigator">
               <div className="tour-nav-heading"><strong>WALK FROM THE MAIN ENTRANCE</strong><span>{zone.name}</span></div>
-              <button className="tour-courtyard" onClick={() => { setSelected('campus'); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1); setTourNavigatorOpen(false) }}>Return to main entrance</button>
+              <button className="tour-courtyard" onClick={() => { setSelected('campus'); setSelectedAsset(null); setTourJumpKey(v=>v+1); setTourNavigatorOpen(false) }}>Return to main entrance</button>
               <div className="tour-room-section">
                 <div className="tour-room-title">OPTIONAL AREA SHORTCUTS <span>9 ZONES</span></div>
-                <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
+                <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
               </div>
             </div>}
             </div>}
