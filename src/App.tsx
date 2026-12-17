@@ -23,6 +23,7 @@ export default function App() {
   const [selectedAsset, setSelectedAsset] = useState<SiteAssetId|null>(null)
   const [tourRoomIndex, setTourRoomIndex] = useState<number|null>(null)
   const [tourJumpKey, setTourJumpKey] = useState(0)
+  const [tourNavigatorOpen, setTourNavigatorOpen] = useState(false)
   const asset = selectedAsset ? assetDetails[selectedAsset] : null
   const selectAsset = (id:SiteAssetId) => { setSelectedAsset(id); setSelected(assetDetails[id].zone); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }
   const [view, setView] = useState<View>('plan')
@@ -38,7 +39,7 @@ export default function App() {
       <div className="topbar-center"><span className="live-dot"/> CONCEPT ENVIRONMENT <span className="top-divider"/> DINDIGUL, TAMIL NADU</div>
       <div className="topbar-actions"><span className="version-tag">BATCH 26 · INTERACTIVE 3D ASSETS</span><button className="icon-btn" onClick={() => setLegend(v => !v)} title="Legend"><CircleHelp size={17}/></button><button className="icon-btn mobile-menu" onClick={() => setPanel(v => !v)} title="Toggle details"><Menu size={18}/></button></div>
     </header>
-    <section className="workspace">
+    <section className={`workspace ${view === 'walk' ? 'walk-workspace' : ''}`}>
       <aside className="left-rail">
         <div className="rail-label">EXPLORE</div>
         <button className={`rail-button ${view === 'plan' ? 'active' : ''}`} onClick={() => setView('plan')}><Compass size={18}/><span>2D plan</span></button>
@@ -51,18 +52,21 @@ export default function App() {
       </aside>
       <section className="main-stage">
         <div className="stage-heading"><div><div className="eyebrow">MASTERPLAN / SPATIAL OVERVIEW</div><h1>{view === 'plan' ? 'Dimensioned site plan' : view === 'walk' ? 'Walk through GreenHabitat.' : 'One campus. Many possibilities.'}</h1><p>{view === 'plan' ? 'Revised 2D/3D layout with a connected 5 m access road, parking reserve and turning head; vehicle suitability remains unverified.' : view === 'walk' ? 'Enter the scene, look around with your mouse and walk through the conceptual farm at human height.' : 'Explore the conceptual 3D reference model for the integrated farm, learning and technology campus.'}</p></div><button className="outline-button" onClick={() => setPanel(v => !v)}><Maximize2 size={15}/>{panel ? 'Hide details' : 'Show details'}</button></div>
-        <div className="scene-card">
+        <div className={`scene-card ${view === 'walk' ? 'walk-scene-card' : ''}`}>
           {view === 'plan' ? <SitePlan2D/> : <SiteScene selected={selected} onSelect={id=>{setSelected(id);setSelectedAsset(null);setTourRoomIndex(null);setTourJumpKey(v=>v+1)}} onAssetSelect={selectAsset} selectedAsset={selectedAsset} view={view} tourRoomIndex={tourRoomIndex} tourJumpKey={tourJumpKey}/>}
-          {view === 'walk' && <div className="tour-navigator">
-            <div className="tour-nav-heading"><strong>VIRTUAL TOUR</strong><span>{zone.name}</span></div>
-            <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
-            {selected === 'campus' && <div className="tour-room-section">
-              <div className="tour-room-title">CAMPUS INTERIORS <span>16 ROOMS</span></div>
-              <div className="tour-room-grid">{Array.from({length:16},(_,i)=><button key={i} className={tourRoomIndex===i?'active':''} onClick={()=>{setTourRoomIndex(i);setTourJumpKey(v=>v+1)}}><span>{String(i+1).padStart(2,'0')}</span>{i<7?'ODC workspace':i<9?'Training room':i===9?'Conference':i===10?'Reception':i===11?'Library':'Support room'}</button>)}</div>
-              <button className="tour-courtyard" onClick={()=>{setTourRoomIndex(null);setTourJumpKey(v=>v+1)}}>Return to campus courtyard</button>
+          {view === 'walk' && <>
+            <button className="tour-navigator-toggle" onClick={() => setTourNavigatorOpen(v => !v)}>{tourNavigatorOpen ? 'Close tour stops' : 'Tour stops'}</button>
+            {tourNavigatorOpen && <div className="tour-navigator">
+              <div className="tour-nav-heading"><strong>VIRTUAL TOUR</strong><span>{zone.name}</span></div>
+              <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
+              {selected === 'campus' && <div className="tour-room-section">
+                <div className="tour-room-title">CAMPUS INTERIORS <span>16 ROOMS</span></div>
+                <div className="tour-room-grid">{Array.from({length:16},(_,i)=><button key={i} className={tourRoomIndex===i?'active':''} onClick={()=>{setTourRoomIndex(i);setTourJumpKey(v=>v+1)}}><span>{String(i+1).padStart(2,'0')}</span>{i<7?'ODC workspace':i<9?'Training room':i===9?'Conference':i===10?'Reception':i===11?'Library':'Support room'}</button>)}</div>
+                <button className="tour-courtyard" onClick={()=>{setTourRoomIndex(null);setTourJumpKey(v=>v+1)}}>Return to campus courtyard</button>
+              </div>}
             </div>}
-          </div>}
-          {view !== 'plan' && <>
+          </>}
+          {view !== 'plan' && view !== 'walk' && <>
             <div className="scene-toolbar"><div className="view-pill"><span className="view-dot"/>{view === 'drone' ? 'DRONE PERSPECTIVE' : view === 'top' ? 'MASTERPLAN TOP VIEW' : 'FIRST-PERSON WALK'}</div><div className="scene-tools"><button onClick={() => setLegend(v => !v)}><Layers3 size={15}/> Zones</button><button onClick={reset}><RotateCcw size={15}/></button></div></div>
             {legend && <div className="legend-popover"><div className="legend-title">SITE ZONES <button onClick={() => setLegend(false)}><X size={14}/></button></div>{zones.map(z => <button key={z.id} onClick={() => { setSelected(z.id); setLegend(false) }}><i style={{ background: colors[z.id] }}/>{z.name}</button>)}</div>}
             <div className="scene-hint">{view === 'walk' ? <><span>WASD</span> walk <b>·</b> <span>MOUSE</span> look <b>·</b> <span>SHIFT</span> faster</> : <><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom <b>·</b> <span>CLICK</span> explore zones</>}</div>
