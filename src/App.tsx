@@ -44,7 +44,7 @@ export default function App() {
         <button className={`rail-button ${view === 'plan' ? 'active' : ''}`} onClick={() => setView('plan')}><Compass size={18}/><span>2D plan</span></button>
         <button className={`rail-button ${view === 'drone' ? 'active' : ''}`} onClick={() => setView('drone')}><Layers3 size={18}/><span>3D view</span></button>
         <button className={`rail-button ${view === 'top' ? 'active' : ''}`} onClick={() => setView('top')}><Compass size={18}/><span>Top view</span></button>
-        <button className={`rail-button ${view === 'walk' ? 'active' : ''}`} onClick={() => setView('walk')}><Trees size={18}/><span>Walk mode</span></button>
+        <button className={`rail-button ${view === 'walk' ? 'active' : ''}`} onClick={() => { setSelected('campus'); setSelectedAsset(null); setTourJumpKey(v=>v+1); setTourNavigatorOpen(false); setView('walk') }}><Trees size={18}/><span>Walk mode</span></button>
         <div className="rail-spacer"/>
         <button className="rail-button" onClick={reset}><RotateCcw size={17}/><span>Reset</span></button>
         <div className="rail-bottom"><span className="rail-avatar">GH</span><span>v0.3.0</span></div>
