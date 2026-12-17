@@ -14,7 +14,7 @@ import { BackupPowerSystem, BorewellAndTreatment, IrrigationManifold, LivestockD
 import { EmergencySafety, LivestockWaterSanitation, PerimeterSecurity, SiteLighting, WasteSegregation } from './Phase5SafetyReadiness'
 
 export type SiteAssetId='campus'|'cattle-shelter'|'goat-shelter'|'greenhouse'|'pond-aerator'|'water-storage'
-type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null;tourRoomIndex:number|null;tourJumpKey:number}
+type Props={selected:ZoneId;onSelect:(id:ZoneId)=>void;view:'drone'|'top'|'walk';onAssetSelect:(id:SiteAssetId)=>void;selectedAsset:SiteAssetId|null;tourJumpKey:number}
 type SceneRect={x:number;y:number;width:number;depth:number}
 
 function AssetTarget({id,position,size,onSelect,active=false}:{id:SiteAssetId;position:[number,number,number];size:[number,number,number];onSelect:(id:SiteAssetId)=>void;active?:boolean}) {
@@ -334,7 +334,7 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     {[-1,1].map(side=><mesh key={side} position={[side*(width/2-.08),1.65,0]}><boxGeometry args={[.16,3.05,depth]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
     {[-1,1].map(side=><mesh key={'inner-wall-'+side} position={[side*1.22,1.65,-depth/2+.08]}><boxGeometry args={[.96,3.05,.16]}/><meshStandardMaterial color="#d5d0c1"/></mesh>)}
     {/* Room doors face the shared internal courtyard; the outward-facing wall remains closed. */}
-    {/* Inward-facing door assembly: the leaf is shown partly open into the room, never toward the exterior. */}
+    {/* Inward-facing door leaf is swung fully into the room, keeping the courtyard doorway clear. */}
     <group position={[0,0,-depth/2+.02]}>
       {[-.55,.55].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,0]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
       <mesh position={[0,2.25,0]}><boxGeometry args={[1.2,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
@@ -948,7 +948,7 @@ function Site({selected,onSelect,onAssetSelect,selectedAsset}:{selected:ZoneId;o
 }
 
 
-function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId;tourRoomIndex:number|null;tourJumpKey:number}) {
+function FirstPersonWalker({selected,tourJumpKey}:{selected:ZoneId;tourJumpKey:number}) {
   const { camera, scene } = useThree()
   const keys = useRef(new Set<string>())
   const velocity = useRef(new THREE.Vector3())
@@ -972,18 +972,10 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
       buffer:{x:-8,z:0,yaw:Math.PI}
     }
     const offset=offsets[selected]
-    if (selected==='campus' && tourRoomIndex!==null) {
-      const angle=Math.PI*16/180+tourRoomIndex*(Math.PI*328/180/15)
-      camera.position.set(centre[0]+Math.sin(angle)*13.15,1.65,centre[2]+Math.cos(angle)*13.15)
-      camera.rotation.order = 'YXZ'
-      camera.up.set(0,1,0)
-      camera.rotation.set(0,angle,0)
-    } else {
-      camera.position.set(centre[0]+offset.x,1.65,centre[2]+offset.z)
-      camera.rotation.order = 'YXZ'
-      camera.up.set(0,1,0)
-      camera.rotation.set(0,offset.yaw,0)
-    }
+    camera.position.set(centre[0]+offset.x,1.65,centre[2]+offset.z)
+    camera.rotation.order = 'YXZ'
+    camera.up.set(0,1,0)
+    camera.rotation.set(0,offset.yaw,0)
     const onKeyDown = (event: KeyboardEvent) => {
       if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(event.code)) {
         event.preventDefault()
@@ -1000,7 +992,7 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', clearKeys)
     }
-  }, [camera,selected,tourRoomIndex,tourJumpKey])
+  }, [camera,selected,tourJumpKey])
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05)
@@ -1049,7 +1041,7 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
   return null
 }
 
-export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset,tourRoomIndex,tourJumpKey}:Props) {
+export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset,tourJumpKey}:Props) {
   const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.65,50.092]:[88,83,-104]
   const target:[number,number,number]=[0,0,0]
   return <div className={`scene-wrap ${view === 'walk' ? 'walk-mode' : ''}`}>
@@ -1061,7 +1053,7 @@ export default function SiteScene({selected,onSelect,view,onAssetSelect,selected
       <hemisphereLight args={['#eff8ee','#7b8d68',1.1]}/>
       <directionalLight position={[-38,92,-52]} intensity={2.15} castShadow shadow-mapSize={[2048,2048]}/>
       <Site selected={selected} onSelect={onSelect} onAssetSelect={onAssetSelect} selectedAsset={selectedAsset}/>
-      {view === 'walk' ? <><FirstPersonWalker selected={selected} tourRoomIndex={tourRoomIndex} tourJumpKey={tourJumpKey}/><PointerLockControls makeDefault/></> : <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>} 
+      {view === 'walk' ? <><FirstPersonWalker selected={selected} tourJumpKey={tourJumpKey}/><PointerLockControls makeDefault/></> : <OrbitControls makeDefault enableDamping dampingFactor={.08} minDistance={20} maxDistance={205} maxPolarAngle={Math.PI/2.04} target={target}/>} 
     </Canvas>
     {view !== 'walk' && <div className="scene-compass"><span>N</span><div className="compass-arrow"/></div>}
     {view === 'walk' && <div className="walk-hud"><strong>FIRST-PERSON WALKTHROUGH</strong><span>Click the scene to capture the mouse · Esc to release</span><span>W A S D / Arrow keys to walk · Shift to move faster · Mouse to look</span></div>}
