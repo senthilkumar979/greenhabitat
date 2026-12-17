@@ -338,7 +338,7 @@ function CampusModule({angle,index}:{angle:number;index:number}) {
     <group position={[0,0,-depth/2+.02]}>
       {[-.55,.55].map(side=><mesh key={'inner-door-jamb-'+side} position={[side,1.12,0]}><boxGeometry args={[.1,2.24,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>)}
       <mesh position={[0,2.25,0]}><boxGeometry args={[1.2,.14,.2]}/><meshStandardMaterial color="#536d5b"/></mesh>
-      <group position={[-.5,1.08,0]} rotation={[0,-.32,0]}>
+      <group position={[-.5,1.08,0]} rotation={[0,Math.PI/2,0]}>
         <mesh position={[.46,0,.045]} castShadow><boxGeometry args={[.9,2.0,.085]}/><meshStandardMaterial color="#806b50" roughness={.76}/></mesh>
         <mesh position={[.46,0,.092]}><boxGeometry args={[.72,1.78,.018]}/><meshStandardMaterial color="#927b5e" roughness={.82}/></mesh>
         <mesh position={[.82,0,.11]}><boxGeometry args={[.045,.16,.055]}/><meshStandardMaterial color="#c6ad72" metalness={.55} roughness={.32}/></mesh>
@@ -961,7 +961,7 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
   useEffect(() => {
     const centre = getSceneZoneCenter(selected)
     const offsets:Record<ZoneId,{x:number;z:number;yaw:number}> = {
-      campus:{x:0,z:17.4,yaw:Math.PI},
+      campus:{x:0,z:18.0,yaw:0},
       villa:{x:0,z:8,yaw:0},
       pond:{x:0,z:12,yaw:0},
       poultry:{x:12,z:7,yaw:0},
@@ -1050,7 +1050,7 @@ function FirstPersonWalker({selected,tourRoomIndex,tourJumpKey}:{selected:ZoneId
 }
 
 export default function SiteScene({selected,onSelect,view,onAssetSelect,selectedAsset,tourRoomIndex,tourJumpKey}:Props) {
-  const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.65,49.5]:[88,83,-104]
+  const camera=view==='top'?[0,145,.01]:view==='walk'?[22.5,1.65,50.092]:[88,83,-104]
   const target:[number,number,number]=[0,0,0]
   return <div className={`scene-wrap ${view === 'walk' ? 'walk-mode' : ''}`}>
     <Canvas shadows dpr={[1,1.6]} gl={{antialias:true}}>
