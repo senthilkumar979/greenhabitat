@@ -57,13 +57,13 @@ export default function App() {
           {view === 'walk' && <>
             <button className="tour-navigator-toggle" onClick={() => setTourNavigatorOpen(v => !v)}>{tourNavigatorOpen ? 'Close tour stops' : 'Tour stops'}</button>
             {tourNavigatorOpen && <div className="tour-navigator">
-              <div className="tour-nav-heading"><strong>VIRTUAL TOUR</strong><span>{zone.name}</span></div>
-              <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
-              {selected === 'campus' && <div className="tour-room-section">
-                <div className="tour-room-title">CAMPUS INTERIORS <span>16 ROOMS</span></div>
-                <div className="tour-room-grid">{Array.from({length:16},(_,i)=><button key={i} className={tourRoomIndex===i?'active':''} onClick={()=>{setTourRoomIndex(i);setTourJumpKey(v=>v+1)}}><span>{String(i+1).padStart(2,'0')}</span>{i<7?'ODC workspace':i<9?'Training room':i===9?'Conference':i===10?'Reception':i===11?'Library':'Support room'}</button>)}</div>
-                <button className="tour-courtyard" onClick={()=>{setTourRoomIndex(null);setTourJumpKey(v=>v+1)}}>Return to campus courtyard</button>
-              </div>}
+              <div className="tour-nav-heading"><strong>WALK FROM THE MAIN ENTRANCE</strong><span>{zone.name}</span></div>
+              <button className="tour-courtyard" onClick={() => { setSelected('campus'); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1); setTourNavigatorOpen(false) }}>Return to main entrance</button>
+              <div className="tour-room-section">
+                <div className="tour-room-title">OPTIONAL AREA SHORTCUTS <span>9 ZONES</span></div>
+                <div className="tour-nav-zones">{zones.map(z => <button key={z.id} className={selected === z.id ? 'active' : ''} onClick={() => { setSelected(z.id); setSelectedAsset(null); setTourRoomIndex(null); setTourJumpKey(v=>v+1) }}>{z.name}</button>)}</div>
+              </div>
+            </div>}
             </div>}
           </>}
           {view !== 'plan' && view !== 'walk' && <>
