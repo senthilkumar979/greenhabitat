@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   auditSiteGeometry,
   auditZoneAdjacencies,
+  getSceneZoneCenter,
+  getZoneAtScenePoint,
   rectangleIntersectionArea,
 } from './site.geometry'
 
@@ -22,6 +24,13 @@ describe('site.geometry', () => {
       expect(item.sharedBoundaryM).toBeGreaterThan(0)
     }
     expect(adjacencies.some(item => item.zoneA === 'campus' && item.zoneB === 'pond')).toBe(true)
+  })
+
+  it('resolves the zone under a scene-space point', () => {
+    const campus = getSceneZoneCenter('campus')
+    expect(getZoneAtScenePoint(campus[0], campus[2])).toBe('campus')
+    const pond = getSceneZoneCenter('pond')
+    expect(getZoneAtScenePoint(pond[0], pond[2])).toBe('pond')
   })
 
   it('computes rectangle intersection area', () => {

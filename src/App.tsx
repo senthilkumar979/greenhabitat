@@ -55,7 +55,6 @@ export default function App() {
   const selectAsset = (id: SiteAssetId) => {
     setSelectedAsset(id);
     setSelected(assetDetails[id].zone);
-    setTourJumpKey((v) => v + 1);
   };
   const [view, setView] = useState<View>("plan");
   const [panel, setPanel] = useState(true);
@@ -144,7 +143,7 @@ export default function App() {
           <button
             className={`rail-button ${view === "walk" ? "active" : ""}`}
             onClick={() => {
-              setSelected("campus");
+              setSelected("mobility");
               setSelectedAsset(null);
               setTourJumpKey((v) => v + 1);
               setTourNavigatorOpen(false);
@@ -204,7 +203,6 @@ export default function App() {
                 onSelect={(id) => {
                   setSelected(id);
                   setSelectedAsset(null);
-                  setTourJumpKey((v) => v + 1);
                 }}
                 onAssetSelect={selectAsset}
                 selectedAsset={selectedAsset}
@@ -229,7 +227,7 @@ export default function App() {
                     <button
                       className="tour-courtyard"
                       onClick={() => {
-                        setSelected("campus");
+                        setSelected("mobility");
                         setSelectedAsset(null);
                         setTourJumpKey((v) => v + 1);
                         setTourNavigatorOpen(false);

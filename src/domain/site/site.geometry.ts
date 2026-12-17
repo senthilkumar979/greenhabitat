@@ -42,6 +42,43 @@ export function getSceneZoneCenter(id: ZoneId): [number, number, number] {
   return getSceneRectCenter({x:zone.x,y:zone.y,width:zone.width,depth:zone.depth})
 }
 
+/** Convert centred Three.js X/Z back to SW-origin interior metres (X east, Y north). */
+export function scenePointToLocal(sceneX: number, sceneZ: number): { x: number; y: number } {
+  const half = SITE_GEOMETRY.sideM / 2
+  return {
+    x: sceneX + half - SITE_GEOMETRY.clearanceM,
+    y: half - sceneZ - SITE_GEOMETRY.clearanceM,
+  }
+}
+
+function pointInRect(
+  point: { x: number; y: number },
+  rect: { x: number; y: number; width: number; depth: number },
+): boolean {
+  return point.x >= rect.x && point.x <= rect.x + rect.width
+    && point.y >= rect.y && point.y <= rect.y + rect.depth
+}
+
+/** Resolve which programme zone contains a scene-space point, or the nearest zone. */
+export function getZoneAtScenePoint(sceneX: number, sceneZ: number): ZoneId {
+  const local = scenePointToLocal(sceneX, sceneZ)
+  const containing = SITE_GEOMETRY.zones.find(zone => pointInRect(local, zone))
+  if (containing) return containing.id
+
+  let nearest: ZoneId = SITE_GEOMETRY.zones[0].id
+  let best = Number.POSITIVE_INFINITY
+  for (const zone of SITE_GEOMETRY.zones) {
+    const cx = zone.x + zone.width / 2
+    const cy = zone.y + zone.depth / 2
+    const distance = Math.hypot(local.x - cx, local.y - cy)
+    if (distance < best) {
+      best = distance
+      nearest = zone.id
+    }
+  }
+  return nearest
+}
+
 export function rectangleGap(
   a: {x:number;y:number;width:number;depth:number},
   b: {x:number;y:number;width:number;depth:number},

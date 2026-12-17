@@ -111,11 +111,24 @@
 
 
 /* Phase 7: first-person farm walkthrough */
-.walk-hud{position:absolute;left:16px;top:66px;display:flex;flex-direction:column;gap:5px;max-width:min(390px,calc(100% - 32px));padding:11px 13px;border:1px solid #ffffffb8;border-radius:8px;background:#f8faf2e8;box-shadow:0 3px 12px #263b281c;color:#5e705e;font-size:9px;line-height:1.45;pointer-events:none}
-.walk-hud strong{font-size:9px;letter-spacing:1px;color:#35533b}
-.walk-hud span{font-size:9px}
+.walk-hud{position:absolute;left:16px;top:auto;bottom:16px;z-index:4;display:flex;flex-direction:column;gap:5px;max-width:min(320px,calc(100% - 32px));padding:11px 13px;border:1px solid #ffffff36;border-radius:8px;background:#1f3029d9;box-shadow:0 4px 16px #15251c40;color:#e3eadf;font-size:9px;line-height:1.45;pointer-events:none;backdrop-filter:blur(8px)}
+.walk-hud strong{font-size:8px;letter-spacing:1px;color:#f0f4e9}
+.walk-hud span{font-size:9px;color:#d2ddd0}
+.walk-hud-compact{padding:8px 11px;max-width:240px}
+.walk-orient{position:absolute;z-index:6;left:16px;top:16px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.walk-compass{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#1f3029df;box-shadow:0 3px 12px #15251c35;backdrop-filter:blur(8px)}
+.walk-compass-n{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;color:#cfe0c4;letter-spacing:.5px}
+.walk-compass-needle{position:absolute;left:50%;top:50%;width:2px;height:14px;margin-left:-1px;margin-top:-14px;background:linear-gradient(#e8c56a,#e8c56a 55%,#d7ddd0 55%);border-radius:1px;transform-origin:50% 100%}
+.walk-zone-chip{display:flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:8px;border:1px solid #ffffff45;background:#1f3029df;color:#eef3e9;box-shadow:0 3px 12px #15251c30;backdrop-filter:blur(8px);max-width:min(220px,55vw)}
+.walk-zone-chip strong{font-size:8px;letter-spacing:1px;color:#b7cbb0}
+.walk-zone-chip span{font-size:11px;font-weight:700;line-height:1.25;color:#f3f7ef}
+.walk-lock-cta{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 22px;border-radius:12px;border:1px solid #ffffff60;background:#1f3029e8;color:#f1f5ed;text-align:center;pointer-events:none;box-shadow:0 8px 28px #15251c55;backdrop-filter:blur(10px)}
+.walk-lock-cta strong{font:700 14px Manrope,sans-serif;letter-spacing:-.2px}
+.walk-lock-cta span{font-size:10px;color:#c9d5c8;max-width:240px;line-height:1.4}
+.walk-fade{position:absolute;inset:0;z-index:8;background:#0f1a14;opacity:0;pointer-events:none;transition:opacity .16s ease}
+.walk-fade.opaque{opacity:1}
 .scene-wrap canvas{touch-action:none}
-@media(max-width:560px){.walk-hud{top:62px;left:10px;padding:9px 10px}.walk-hud span{font-size:8px}}
+@media(max-width:560px){.walk-hud{left:9px;bottom:9px;padding:9px 10px}.walk-orient{left:9px;top:9px;gap:8px}.walk-zone-chip{padding:7px 9px}.walk-lock-cta{padding:12px 14px}.walk-lock-cta strong{font-size:12px}}
 
 
 /* Phase 7: location-based virtual tour navigation */
@@ -144,9 +157,7 @@
 .walk-scene-card{height:calc(100vh - 190px);min-height:480px;max-height:900px;background:#dbe5d7}
 .walk-scene-card .scene-wrap.walk-mode .scene-label{display:none!important}
 .walk-scene-card .scene-toolbar,.walk-scene-card .scene-hint,.walk-scene-card .scene-compass,.walk-scene-card .scene-scale{display:none!important}
-.walk-scene-card .walk-hud{left:16px;top:auto;bottom:16px;max-width:290px;padding:8px 11px;border:1px solid #ffffff36;border-radius:7px;background:#1f3029d9;box-shadow:0 4px 16px #15251c40;color:#e3eadf;font-size:9px;backdrop-filter:blur(8px)}
-.walk-scene-card .walk-hud strong{color:#f0f4e9;font-size:8px;letter-spacing:1px}
-.walk-scene-card .walk-hud span{color:#d2ddd0;font-size:8px}
+.walk-scene-card .walk-hud{left:16px;bottom:16px}
 .tour-navigator-toggle{position:absolute;z-index:7;right:16px;top:16px;border:1px solid #ffffff55;border-radius:7px;background:#1f3029df;color:#f1f5ed;padding:9px 12px;font-size:10px;font-weight:700;box-shadow:0 4px 14px #15251c30;backdrop-filter:blur(8px);cursor:pointer}
 .tour-navigator-toggle:hover{background:#304b3b}
 .walk-scene-card .tour-navigator{left:auto;right:16px;top:58px;width:min(270px,calc(100% - 32px));max-height:calc(100% - 130px);background:#f8faf2f2;box-shadow:0 8px 28px #15251c35}

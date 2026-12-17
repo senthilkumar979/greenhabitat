@@ -3,9 +3,39 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { SITE } from '../../data'
 import type { ZoneId } from '../../domain/types'
-import { getSceneZoneCenter } from '../../domain/site/site.geometry'
+import { getZoneAtScenePoint } from '../../domain/site/site.geometry'
+import { WALK_EYE_HEIGHT, getWalkSpawnPose } from './walkSpawns'
 
-export function FirstPersonWalker({selected,tourJumpKey}:{selected:ZoneId;tourJumpKey:number}) {
+export interface WalkFrameState {
+  headingRad: number
+  zoneId: ZoneId
+  locked: boolean
+  moving: boolean
+}
+
+interface FirstPersonWalkerProps {
+  selected: ZoneId
+  tourJumpKey: number
+  teleportReady: boolean
+  onStateChange?: (state: WalkFrameState) => void
+}
+
+const MOVE_CODES = [
+  'KeyW', 'KeyA', 'KeyS', 'KeyD',
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+  'ShiftLeft', 'ShiftRight',
+  'KeyQ', 'KeyE',
+] as const
+
+const COLLISION_DIST = 0.78
+const SIDE_RAY_ANGLE = 0.28
+
+export function FirstPersonWalker({
+  selected,
+  tourJumpKey,
+  teleportReady,
+  onStateChange,
+}: FirstPersonWalkerProps) {
   const { camera, scene } = useThree()
   const keys = useRef(new Set<string>())
   const velocity = useRef(new THREE.Vector3())
@@ -13,28 +43,28 @@ export function FirstPersonWalker({selected,tourJumpKey}:{selected:ZoneId;tourJu
   const forward = useRef(new THREE.Vector3())
   const right = useRef(new THREE.Vector3())
   const origin = useRef(new THREE.Vector3())
-  const direction = useRef(new THREE.Vector3())
+  const rayDir = useRef(new THREE.Vector3())
+  const bobPhase = useRef(0)
+  const lastReport = useRef({ zoneId: selected as ZoneId, locked: false, heading: 0, moving: false })
+  const reportAccum = useRef(0)
+  const sideDir = useRef(new THREE.Vector3())
 
   useEffect(() => {
-    const centre = getSceneZoneCenter(selected)
-    const offsets:Record<ZoneId,{x:number;z:number;yaw:number}> = {
-      campus:{x:0,z:18.0,yaw:0},
-      villa:{x:0,z:8,yaw:0},
-      pond:{x:0,z:12,yaw:0},
-      poultry:{x:12,z:7,yaw:0},
-      livestock:{x:-13,z:4,yaw:0},
-      cultivation:{x:13,z:2,yaw:0},
-      utilities:{x:-4,z:5,yaw:0},
-      mobility:{x:0,z:0,yaw:Math.PI},
-      buffer:{x:-8,z:0,yaw:Math.PI}
-    }
-    const offset=offsets[selected]
-    camera.position.set(centre[0]+offset.x,1.65,centre[2]+offset.z)
+    if (!teleportReady) return
+    const pose = getWalkSpawnPose(selected)
+    camera.position.set(...pose.position)
     camera.rotation.order = 'YXZ'
-    camera.up.set(0,1,0)
-    camera.rotation.set(0,offset.yaw,0)
+    camera.up.set(0, 1, 0)
+    camera.rotation.set(0, pose.yaw, 0)
+    velocity.current.set(0, 0, 0)
+    bobPhase.current = 0
+    // selected is read when a tour jump arms teleportReady; do not re-snap on mesh selection alone.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tourJumpKey/teleportReady gate the snap
+  }, [camera, teleportReady, tourJumpKey])
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(event.code)) {
+      if ((MOVE_CODES as readonly string[]).includes(event.code)) {
         event.preventDefault()
         keys.current.add(event.code)
       }
@@ -49,51 +79,103 @@ export function FirstPersonWalker({selected,tourJumpKey}:{selected:ZoneId;tourJu
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', clearKeys)
     }
-  }, [camera,selected,tourJumpKey])
+  }, [])
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05)
-    if (!document.pointerLockElement) {
-      velocity.current.set(0, 0, 0)
-      return
-    }
+    const locked = Boolean(document.pointerLockElement)
     const pressed = keys.current
-    const forwardInput = Number(pressed.has('KeyW') || pressed.has('ArrowUp')) - Number(pressed.has('KeyS') || pressed.has('ArrowDown'))
-    const sideInput = Number(pressed.has('KeyD') || pressed.has('ArrowRight')) - Number(pressed.has('KeyA') || pressed.has('ArrowLeft'))
+
+    const yawInput = Number(pressed.has('KeyE')) - Number(pressed.has('KeyQ'))
+    if (yawInput !== 0) camera.rotation.y -= yawInput * 1.6 * delta
+
     camera.getWorldDirection(forward.current)
     forward.current.y = 0
-    forward.current.normalize()
+    if (forward.current.lengthSq() > 0) forward.current.normalize()
     right.current.crossVectors(forward.current, camera.up).normalize()
-    direction.current.copy(forward.current).multiplyScalar(forwardInput).addScaledVector(right.current, sideInput)
-    if (direction.current.lengthSq() > 1) direction.current.normalize()
-    const speed = pressed.has('ShiftLeft') || pressed.has('ShiftRight') ? 5.2 : 2.8
-    velocity.current.lerp(direction.current.clone().multiplyScalar(speed), Math.min(1, delta * 11))
 
-    const canMove = (dx: number, dz: number) => {
+    const forwardInput = Number(pressed.has('KeyW') || pressed.has('ArrowUp'))
+      - Number(pressed.has('KeyS') || pressed.has('ArrowDown'))
+    const sideInput = Number(pressed.has('KeyD') || pressed.has('ArrowRight'))
+      - Number(pressed.has('KeyA') || pressed.has('ArrowLeft'))
+    sideDir.current
+      .copy(forward.current)
+      .multiplyScalar(forwardInput)
+      .addScaledVector(right.current, sideInput)
+    if (sideDir.current.lengthSq() > 1) sideDir.current.normalize()
+
+    const speed = pressed.has('ShiftLeft') || pressed.has('ShiftRight') ? 5.2 : 2.8
+    velocity.current.lerp(sideDir.current.clone().multiplyScalar(speed), Math.min(1, delta * 11))
+
+    const isBlocking = (dx: number, dz: number) => {
       const nextX = camera.position.x + dx
       const nextZ = camera.position.z + dz
       const limit = SITE.sideM / 2 - 3.2
-      if (Math.abs(nextX) > limit || Math.abs(nextZ) > limit) return false
+      if (Math.abs(nextX) > limit || Math.abs(nextZ) > limit) return true
       const distance = Math.hypot(dx, dz)
-      if (distance < 0.0001) return true
-      origin.current.set(camera.position.x, 0.9, camera.position.z)
-      direction.current.set(dx / distance, 0, dz / distance)
-      raycaster.current.set(origin.current, direction.current)
-      raycaster.current.far = 0.72
-      const hits = raycaster.current.intersectObjects(scene.children, true)
-      return !hits.some(hit => {
-        if (hit.distance > 0.72 || hit.point.y < 0.2 || hit.point.y > 1.65) return false
-        const material = (hit.object as THREE.Mesh).material
-        if (!material) return false
-        const materials = Array.isArray(material) ? material : [material]
-        return materials.some(item => !item.transparent || item.opacity > 0.08)
-      })
+      if (distance < 0.0001) return false
+
+      const moveX = dx / distance
+      const moveZ = dz / distance
+      const heights = [0.55, 1.15]
+      const angles = [-SIDE_RAY_ANGLE, 0, SIDE_RAY_ANGLE]
+
+      for (const height of heights) {
+        for (const angle of angles) {
+          const cos = Math.cos(angle)
+          const sin = Math.sin(angle)
+          const dirX = moveX * cos - moveZ * sin
+          const dirZ = moveX * sin + moveZ * cos
+          origin.current.set(camera.position.x, height, camera.position.z)
+          rayDir.current.set(dirX, 0, dirZ)
+          raycaster.current.set(origin.current, rayDir.current)
+          raycaster.current.far = COLLISION_DIST
+          const hits = raycaster.current.intersectObjects(scene.children, true)
+          const blocked = hits.some(hit => {
+            if (hit.distance > COLLISION_DIST || hit.point.y < 0.15 || hit.point.y > 1.85) return false
+            const material = (hit.object as THREE.Mesh).material
+            if (!material) return false
+            const materials = Array.isArray(material) ? material : [material]
+            return materials.some(item => !item.transparent || item.opacity > 0.08)
+          })
+          if (blocked) return true
+        }
+      }
+      return false
     }
+
     const dx = velocity.current.x * delta
     const dz = velocity.current.z * delta
-    if (canMove(dx, 0)) camera.position.x += dx
-    if (canMove(0, dz)) camera.position.z += dz
-    camera.position.y = 1.7
+    if (!isBlocking(dx, dz)) {
+      camera.position.x += dx
+      camera.position.z += dz
+    } else {
+      if (!isBlocking(dx, 0)) camera.position.x += dx
+      else velocity.current.x = 0
+      if (!isBlocking(0, dz)) camera.position.z += dz
+      else velocity.current.z = 0
+    }
+
+    const horizontalSpeed = Math.hypot(velocity.current.x, velocity.current.z)
+    const moving = horizontalSpeed > 0.15
+    if (moving) bobPhase.current += delta * 9
+    const bob = moving ? Math.sin(bobPhase.current) * 0.028 : 0
+    camera.position.y = WALK_EYE_HEIGHT + bob
+
+    const headingRad = Math.atan2(forward.current.x, forward.current.z)
+    const zoneId = getZoneAtScenePoint(camera.position.x, camera.position.z)
+    reportAccum.current += delta
+    const prev = lastReport.current
+    const changed = prev.zoneId !== zoneId
+      || prev.locked !== locked
+      || prev.moving !== moving
+      || Math.abs(prev.heading - headingRad) > 0.04
+    if (onStateChange && (changed || reportAccum.current > 0.2)) {
+      reportAccum.current = 0
+      lastReport.current = { zoneId, locked, heading: headingRad, moving }
+      onStateChange({ headingRad, zoneId, locked, moving })
+    }
   })
+
   return null
 }
