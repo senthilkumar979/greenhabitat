@@ -1,4 +1,4 @@
-import type { ZoneId } from '../../data'
+import type { ZoneId } from '../types'
 
 /**
  * Batch 08 candidate geometry. Coordinates are metres from the south-west

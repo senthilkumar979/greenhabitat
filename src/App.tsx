@@ -21,11 +21,15 @@ import {
   X,
   Sprout,
 } from "lucide-react";
-import SiteScene, { type SiteAssetId } from "./components/SiteScene";
+import SiteScene from "./components/SiteScene";
 import SitePlan2D from "./components/SitePlan2D";
 import OperationsLedger from "./components/OperationsLedger";
 import CropPlanningDashboard from "./components/CropPlanningDashboard";
+import { ASSET_CATALOG } from "./constants/assetCatalog";
+import { APP_BATCH_LABEL, APP_PHASE_LABEL, APP_VERSION } from "./constants/app";
+import { ZONE_COLORS } from "./constants/zoneTheme";
 import { metrics, zones, initialScenario, type ZoneId } from "./data";
+import type { SiteAssetId } from "./domain/types";
 
 type View = "drone" | "top" | "walk" | "plan";
 const icons: Record<ZoneId, typeof Building2> = {
@@ -39,82 +43,8 @@ const icons: Record<ZoneId, typeof Building2> = {
   mobility: Compass,
   buffer: Sprout,
 };
-const assetDetails: Record<
-  SiteAssetId,
-  {
-    name: string;
-    type: string;
-    zone: ZoneId;
-    description: string;
-    scope: string;
-  }
-> = {
-  campus: {
-    name: "ODC campus + courtyard",
-    type: "Learning & technology campus",
-    zone: "campus",
-    description:
-      "Sixteen conceptual room modules arranged around a shared courtyard. Seven ODC modules contain 28 desk placeholders.",
-    scope:
-      "Room count and desk placeholders are visual planning aids, not an occupancy or code-compliance assessment.",
-  },
-  "cattle-shelter": {
-    name: "Cattle shelter",
-    type: "Open-sided livestock shelter",
-    zone: "livestock",
-    description:
-      "Conceptual covered shelter associated with the initial three-cow scenario, with a trough and adjacent handling space.",
-    scope:
-      "Ventilation, floor falls, drainage, shade, dimensions and animal-welfare requirements require local design review.",
-  },
-  "goat-shelter": {
-    name: "Goat shelter",
-    type: "Open-sided livestock shelter",
-    zone: "livestock",
-    description:
-      "Conceptual covered shelter associated with the initial fifteen-goat scenario, with a trough and raised platform placeholders.",
-    scope:
-      "Stocking density, separation, flooring, ventilation and welfare requirements are not validated.",
-  },
-  greenhouse: {
-    name: "Greenhouse",
-    type: "Protected cultivation",
-    zone: "cultivation",
-    description:
-      "A small conceptual greenhouse placed within the cultivation zone.",
-    scope:
-      "Orientation, ventilation, crop selection, water supply and structural design are not validated.",
-  },
-  "pond-aerator": {
-    name: "Pond aerator",
-    type: "Aquaculture equipment placeholder",
-    zone: "pond",
-    description:
-      "A visual aerator placeholder in the pond. It does not represent a selected or sized equipment model.",
-    scope:
-      "Aeration capacity, dissolved oxygen, power demand and fish stocking suitability need engineering and aquaculture review.",
-  },
-  "water-storage": {
-    name: "Water storage tanks",
-    type: "Water infrastructure placeholder",
-    zone: "utilities",
-    description:
-      "Two conceptual vertical storage tanks shown in the utilities zone.",
-    scope:
-      "Tank volume, foundations, water quality, pipework and actual supply capacity are unspecified.",
-  },
-};
-const colors: Record<ZoneId, string> = {
-  campus: "#d8cdb5",
-  villa: "#c5ad8a",
-  pond: "#5babb2",
-  poultry: "#c7a46d",
-  livestock: "#9aaf83",
-  cultivation: "#7e9f63",
-  utilities: "#7895a0",
-  mobility: "#b4a991",
-  buffer: "#6f9567",
-};
+const assetDetails = ASSET_CATALOG;
+const colors = ZONE_COLORS;
 
 export default function App() {
   const [selected, setSelected] = useState<ZoneId>("campus");
@@ -158,11 +88,13 @@ export default function App() {
           <span className="top-divider" /> DINDIGUL, TAMIL NADU
         </div>
         <div className="topbar-actions">
-          <span className="version-tag">BATCH 26 · INTERACTIVE 3D ASSETS</span>
+          <span className="version-tag">{APP_PHASE_LABEL}</span>
           <button
             className="icon-btn"
             onClick={() => setLegend((v) => !v)}
             title="Legend"
+            aria-label="Toggle zone legend"
+            aria-pressed={legend}
           >
             <CircleHelp size={17} />
           </button>
@@ -170,19 +102,23 @@ export default function App() {
             className="icon-btn mobile-menu"
             onClick={() => setPanel((v) => !v)}
             title="Toggle details"
+            aria-label="Toggle site explorer panel"
+            aria-pressed={panel}
           >
             <Menu size={18} />
           </button>
         </div>
       </header>
       <section
-        className={`workspace ${view === "walk" ? "walk-workspace" : ""}`}
+        className={`workspace ${view === "walk" ? "walk-workspace" : ""} ${!panel || view === "walk" ? "panel-collapsed" : ""}`}
       >
-        <aside className="left-rail">
+        <aside className="left-rail" aria-label="View controls">
           <div className="rail-label">EXPLORE</div>
           <button
             className={`rail-button ${view === "plan" ? "active" : ""}`}
             onClick={() => setView("plan")}
+            aria-pressed={view === "plan"}
+            aria-label="2D plan view"
           >
             <Compass size={18} />
             <span>2D plan</span>
@@ -190,6 +126,8 @@ export default function App() {
           <button
             className={`rail-button ${view === "drone" ? "active" : ""}`}
             onClick={() => setView("drone")}
+            aria-pressed={view === "drone"}
+            aria-label="3D drone view"
           >
             <Layers3 size={18} />
             <span>3D view</span>
@@ -197,6 +135,8 @@ export default function App() {
           <button
             className={`rail-button ${view === "top" ? "active" : ""}`}
             onClick={() => setView("top")}
+            aria-pressed={view === "top"}
+            aria-label="Top orthographic view"
           >
             <Compass size={18} />
             <span>Top view</span>
@@ -210,18 +150,20 @@ export default function App() {
               setTourNavigatorOpen(false);
               setView("walk");
             }}
+            aria-pressed={view === "walk"}
+            aria-label="First-person walk mode"
           >
             <Trees size={18} />
             <span>Walk mode</span>
           </button>
           <div className="rail-spacer" />
-          <button className="rail-button" onClick={reset}>
+          <button className="rail-button" onClick={reset} aria-label="Reset view and selection">
             <RotateCcw size={17} />
             <span>Reset</span>
           </button>
           <div className="rail-bottom">
             <span className="rail-avatar">GH</span>
-            <span>v0.3.0</span>
+            <span>v{APP_VERSION}</span>
           </div>
         </aside>
         <section className="main-stage">
@@ -361,44 +303,41 @@ export default function App() {
                     ))}
                   </div>
                 )}
-                {/* <div className="scene-hint">
-                  {view === "walk" ? (
-                    <>
-                      <span>WASD</span> walk <b>·</b> <span>MOUSE</span> look{" "}
-                      <b>·</b> <span>SHIFT</span> faster
-                    </>
-                  ) : (
-                    <>
-                      <span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom{" "}
-                      <b>·</b> <span>CLICK</span> explore zones
-                    </>
-                  )}
-                </div> */}
+                <div className="scene-hint" role="note">
+                  <span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom{" "}
+                  <b>·</b> <span>CLICK</span> explore zones
+                </div>
               </>
             )}
           </div>
-          <div className="metrics-grid">
-            {metrics.map((m, i) => (
-              <div className="metric-card" key={m.label}>
-                <div className="metric-top">
-                  <span>{m.label}</span>
-                  {i === 0 ? (
-                    <MapPin size={16} />
-                  ) : i === 1 ? (
-                    <Fish size={16} />
-                  ) : i === 2 ? (
-                    <PawPrint size={16} />
-                  ) : (
-                    <Users size={16} />
-                  )}
+          {view === "plan" && (
+            <div className="metrics-grid">
+              {metrics.map((m, i) => (
+                <div className="metric-card" key={m.label}>
+                  <div className="metric-top">
+                    <span>{m.label}</span>
+                    {i === 0 ? (
+                      <MapPin size={16} />
+                    ) : i === 1 ? (
+                      <Fish size={16} />
+                    ) : i === 2 ? (
+                      <PawPrint size={16} />
+                    ) : (
+                      <Users size={16} />
+                    )}
+                  </div>
+                  <div className="metric-value">{m.value}</div>
+                  <div className="metric-note">{m.note}</div>
                 </div>
-                <div className="metric-value">{m.value}</div>
-                <div className="metric-note">{m.note}</div>
-              </div>
-            ))}
-          </div>
-          <OperationsLedger />
-          <CropPlanningDashboard />
+              ))}
+            </div>
+          )}
+          {view === "plan" && (
+            <>
+              <OperationsLedger />
+              <CropPlanningDashboard />
+            </>
+          )}
           <div className="bottom-note">
             <span>
               <Activity size={14} /> CONCEPT MODEL
@@ -409,14 +348,18 @@ export default function App() {
             </span>
           </div>
         </section>
-        {panel && (
-          <aside className="detail-panel">
+        {panel && view !== "walk" && (
+          <aside className="detail-panel" aria-label="Site explorer">
+            <div className="sr-only" role="status" aria-live="polite">
+              Selected zone: {zone.name}
+              {asset ? `. Selected asset: ${asset.name}` : ""}
+            </div>
             <div className="panel-header">
               <div>
                 <div className="eyebrow">SELECTED LOCATION</div>
                 <h2>Site explorer</h2>
               </div>
-              <button className="icon-btn" onClick={() => setPanel(false)}>
+              <button className="icon-btn" onClick={() => setPanel(false)} aria-label="Close site explorer">
                 <X size={17} />
               </button>
             </div>
@@ -533,7 +476,7 @@ export default function App() {
       </section>
       <footer className="app-footer">
         <span>
-          GREENHABITAT <b>·</b> BATCH 26 INTERACTIVE 3D ASSETS
+          GREENHABITAT <b>·</b> {APP_BATCH_LABEL}
         </span>
         <span>
           3-ACRE REFERENCE CONCEPT <b>·</b> DINDIGUL, TAMIL NADU

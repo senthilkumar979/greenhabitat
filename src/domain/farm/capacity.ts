@@ -1,4 +1,5 @@
-import { initialScenario } from '../../data'
+import type { HerdScenario } from '../types'
+import { DEFAULT_HERD_SCENARIO } from './scenario'
 import { getZoneRect } from '../site/site.geometry'
 import { getOperationalSubzones } from '../site/site.operations'
 
@@ -43,7 +44,7 @@ function annualRange(dailyMinKg: number, dailyMaxKg: number): Range {
  * It excludes harvest/storage losses, crop rotation, soil constraints,
  * irrigation limits, grazing, purchased feed and ration balancing.
  */
-export function auditFarmCapacity() {
+export function auditFarmCapacity(scenario: HerdScenario = DEFAULT_HERD_SCENARIO) {
   const cultivation = getZoneRect('cultivation')
   const pond = getZoneRect('pond')
   const cultivationAreaM2 = cultivation.width * cultivation.depth
@@ -53,13 +54,13 @@ export function auditFarmCapacity() {
   const fodderAreaHa = fodderAreaM2 / SQM_PER_HECTARE
   const pondAreaM2 = pond.width * pond.depth
 
-  const cattleDailyMin = initialScenario.cows *
+  const cattleDailyMin = scenario.cows *
     FARM_CAPACITY_ASSUMPTIONS.cattleDryFodderKgPerHeadDay.min
-  const cattleDailyMax = initialScenario.cows *
+  const cattleDailyMax = scenario.cows *
     FARM_CAPACITY_ASSUMPTIONS.cattleDryFodderKgPerHeadDay.max
-  const goatsDailyMin = initialScenario.goats *
+  const goatsDailyMin = scenario.goats *
     FARM_CAPACITY_ASSUMPTIONS.goatDryFodderKgPerHeadDay.min
-  const goatsDailyMax = initialScenario.goats *
+  const goatsDailyMax = scenario.goats *
     FARM_CAPACITY_ASSUMPTIONS.goatDryFodderKgPerHeadDay.max
 
   const annualDryFodderDemandTonnes = annualRange(
@@ -101,10 +102,10 @@ export function auditFarmCapacity() {
 
   return {
     herd: {
-      cows: initialScenario.cows,
-      adultGoats: initialScenario.goats,
-      hens: initialScenario.hens,
-      fish: initialScenario.fish,
+      cows: scenario.cows,
+      adultGoats: scenario.goats,
+      hens: scenario.hens,
+      fish: scenario.fish,
     },
     cultivationAreaM2,
     cultivationAreaHa,
@@ -118,7 +119,7 @@ export function auditFarmCapacity() {
     requiredCultivationAreaHa,
     harvestScenarios,
     pondAreaM2,
-    fishStockingPerHa: initialScenario.fish / pondAreaM2 * SQM_PER_HECTARE,
+    fishStockingPerHa: scenario.fish / pondAreaM2 * SQM_PER_HECTARE,
     roughageProxyCoversAllowanceUnderBaseline: baseline.coverage.min >= 1,
   }
 }

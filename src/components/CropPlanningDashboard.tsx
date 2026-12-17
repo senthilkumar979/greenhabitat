@@ -1,3 +1,4 @@
+import { APP_PHASE_LABEL } from '../constants/app'
 import { auditCropPlan } from '../domain/farm/crop-planning'
 
 const fmt = (value: number, digits = 1) => value.toLocaleString('en-IN', {
@@ -13,7 +14,7 @@ export default function CropPlanningDashboard() {
   return <section className="crop-planning">
     <div className="crop-planning-head">
       <div>
-        <div className="eyebrow">PHASE 6 · BATCHES 76–80</div>
+        <div className="eyebrow">{APP_PHASE_LABEL} · CROP PLANNING</div>
         <h2>Crop planning & cultivation</h2>
         <p>Hardcoded planning model based on the existing cultivation subzones. No live agronomy, weather or inventory data is connected.</p>
       </div>
